@@ -2,9 +2,11 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.VisualTree;
+using Aquavelle.UI.Features.Onboarding;
 using Aquavelle.UI.Features.Welcome;
 using Aquavelle.UI.Platform;
 using Aquavelle.UI.Shell;
+using System.ComponentModel;
 using Innvt.Framework.Avalonia.Presentation;
 
 namespace Aquavelle.UI.Views;
@@ -18,6 +20,7 @@ public partial class MainView : UserControl
     private object? _welcomeToken;
     private bool _welcomeRetiring, _completingWelcome, _welcomeComplete;
     private int _publishingSource;
+    private MainViewModel? _wave33SubscribedVm;
     public MainView(MainViewModel source) : this() => PublishSource(source);
 
     public void PublishSource(MainViewModel source)
@@ -59,6 +62,8 @@ public partial class MainView : UserControl
                         _welcomeCommands.Publish(token, Once);
                     if (!entered) Once(); // Never repeat an entered/throwing setter.
                 }, ViewLocator.CreateOwnedModule));
+            SyncWave33Subscription(source);
+            SyncWave33Overlays(source);
             if (failures.FailureCount != 0 || !ReferenceEquals(request, _sourceRequest)
                 || _welcomeToken is not { } originalToken || WelcomeCleanupHeld
                 || !ReferenceEquals(DataContext, source)) return;
@@ -149,6 +154,8 @@ public partial class MainView : UserControl
         DataContextChanged += (_, _) =>
         {
             SyncSpatialCompact();
+            SyncWave33Subscription(DataContext as MainViewModel);
+            SyncWave33Overlays(DataContext as MainViewModel);
             if (_welcomeSource is null || ReferenceEquals(DataContext, _welcomeSource)) return;
             var failures = new PresentationCleanup(); CloseWelcome(failures); failures.ThrowIfFailed();
         };
@@ -178,6 +185,10 @@ public partial class MainView : UserControl
         };
         DetachedFromVisualTree += (_, _) =>
         {
+            SyncWave33Subscription(null);
+            OnboardingHostPresenter.Content = null;
+            SettingsSheetPresenter.Content = null;
+            WhatsNewOverlayPresenter.Content = null;
             var attachedTopLevel = _attachedTopLevel;
             _attachedTopLevel = null;
             Workspace.SetOuterMotionTopLevel(null);
@@ -191,5 +202,87 @@ public partial class MainView : UserControl
             });
             failures.ThrowIfFailed();
         };
+    }
+
+    private void SyncWave33Subscription(MainViewModel? next)
+    {
+        if (ReferenceEquals(_wave33SubscribedVm, next)) return;
+        if (_wave33SubscribedVm is { } prev)
+            prev.PropertyChanged -= OnWave33VmPropertyChanged;
+        _wave33SubscribedVm = next;
+        if (next is not null)
+            next.PropertyChanged += OnWave33VmPropertyChanged;
+    }
+
+    private void OnWave33VmPropertyChanged(object? sender, PropertyChangedEventArgs args)
+    {
+        if (sender is not MainViewModel vm) return;
+        if (args.PropertyName is nameof(MainViewModel.ShowOnboarding)
+            or nameof(MainViewModel.ShowWhatsNew)
+            or nameof(MainViewModel.ShowBackupPreferencesSheet)
+            or nameof(MainViewModel.ShowTermsSheet)
+            or nameof(MainViewModel.HasSettingsSheet))
+        {
+            SyncWave33Overlays(vm);
+        }
+    }
+
+    private void SyncWave33Overlays(MainViewModel? vm)
+    {
+        if (vm is null || vm.Onboarding is null)
+        {
+            OnboardingHostPresenter.Content = null;
+            SettingsSheetPresenter.Content = null;
+            WhatsNewOverlayPresenter.Content = null;
+            return;
+        }
+
+        if (vm.ShowOnboarding)
+        {
+            OnboardingHostPresenter.Content ??= AquavelleOnboardingOverlayFactory.BuildOnboardingFlowHost(
+                vm.Onboarding,
+                vm.Appearance,
+                vm.IsVendorMode,
+                v => vm.IsVendorMode = v,
+#if !INNVT_FRAMEWORK_OPENSOURCE
+                args => vm.CompleteOnboarding(args));
+#else
+                (provider, path, cadence) => vm.CompleteOnboarding(provider, path, cadence));
+#endif
+        }
+        else
+        {
+            OnboardingHostPresenter.Content = null;
+        }
+
+        if (vm.ShowWhatsNew)
+        {
+            WhatsNewOverlayPresenter.Content ??= AquavelleOnboardingOverlayFactory.BuildWhatsNewDialog(
+                vm.Appearance,
+                () => vm.DismissWhatsNewCommand.Execute(null));
+        }
+        else
+        {
+            WhatsNewOverlayPresenter.Content = null;
+        }
+
+        if (vm.ShowBackupPreferencesSheet)
+        {
+            SettingsSheetPresenter.Content = AquavelleOnboardingOverlayFactory.BuildBackupPreferencesSheet(
+                vm.Onboarding,
+                vm.Appearance,
+                () => vm.DismissSettingsSheetCommand.Execute(null));
+        }
+        else if (vm.ShowTermsSheet)
+        {
+            SettingsSheetPresenter.Content = AquavelleOnboardingOverlayFactory.BuildTermsReviewSheet(
+                vm.Onboarding,
+                vm.Appearance,
+                () => vm.DismissSettingsSheetCommand.Execute(null));
+        }
+        else
+        {
+            SettingsSheetPresenter.Content = null;
+        }
     }
 }

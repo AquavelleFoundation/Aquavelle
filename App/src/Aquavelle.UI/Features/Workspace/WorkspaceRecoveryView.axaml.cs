@@ -22,6 +22,8 @@ public partial class WorkspaceRecoveryView : UserControl
         (ExportAction, source => source.ExportCommand, _ => null),
         (PreviewAction, source => source.PreviewCommand, _ => null),
         (RestoreAction, source => source.RestoreCommand, _ => null),
-        (CancelRestoreAction, source => source.CancelRestoreCommand, _ => null)
+        (CancelRestoreAction, source => source.CancelRestoreCommand, _ => null),
+        (ExportConfiguredPqcBackupAction, source => source.ExportConfiguredPqcBackupCommand, _ => null),
+        (ChangeBackupDestinationAction, source => source.ChangeBackupDestinationCommand, _ => null)
     ];
 }

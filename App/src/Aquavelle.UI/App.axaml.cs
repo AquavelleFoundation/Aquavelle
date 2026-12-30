@@ -5,6 +5,7 @@ using Aquavelle.Application.Interfaces.Platform;
 using Aquavelle.UI.Platform;
 using Aquavelle.UI.Features.Connected;
 using Aquavelle.UI.Localization;
+using Aquavelle.UI.Features.Onboarding;
 using Aquavelle.UI.Features.Profile;
 using Aquavelle.UI.Recovery;
 using Aquavelle.Application.Services;
@@ -149,6 +150,10 @@ public partial class App : Avalonia.Application
         var register = PlatformServiceRegistration
             ?? throw new InvalidOperationException("The platform must register local application services.");
         register(services);
+        services.AddSingleton(provider => new AquavelleOnboardingCoordinator(
+            provider.GetRequiredService<LocalStorageIdentity>(),
+            provider.GetService<IPqcWorkspaceArchiveService>(),
+            ct => provider.GetRequiredService<WorkspaceArchiveFiles>().PickBackupFolderAsync(ct)));
         var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
         _services = provider;
         var desktop = ApplicationLifetime as IClassicDesktopStyleApplicationLifetime;

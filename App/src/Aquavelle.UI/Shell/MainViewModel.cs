@@ -9,8 +9,15 @@ using Aquavelle.Presentation.Assistant;
 using Aquavelle.Presentation.Preferences;
 using Aquavelle.Presentation.Shell;
 using Aquavelle.UI.Features.Home;
+using Aquavelle.UI.Features.Onboarding;
 using Aquavelle.UI.Features.Profile;
 using Aquavelle.UI.Features.Welcome;
+#if !INNVT_FRAMEWORK_OPENSOURCE
+using Innvt.Framework.Abstractions.Onboarding;
+using Innvt.Framework.Avalonia.Controls;
+#else
+using Innvt.Framework.Contracts.Onboarding;
+#endif
 using CommunityToolkit.Mvvm.Input;
 using Aquavelle.UI.Localization;
 using Innvt.Framework.Avalonia.Presentation;
@@ -28,7 +35,12 @@ public sealed class MainViewModel : WorkspaceShellViewModel
     internal FormRecoverySession<LocalWorkspaceRawForm>? LocalWorkspaceForm { get; }
     internal FormRecoverySession<LanguageRawForm>? LanguageForm { get; }
     public WelcomeViewModel? Welcome { get; }
+    public AquavelleOnboardingCoordinator? Onboarding { get; }
     private bool _showWelcome;
+    private bool _showOnboarding;
+    private bool _showWhatsNew;
+    private bool _showBackupPreferencesSheet;
+    private bool _showTermsSheet;
     private bool _disposed;
     private bool _stopping;
     private bool _refreshPending;
@@ -129,11 +141,80 @@ public sealed class MainViewModel : WorkspaceShellViewModel
             {
                 if (_showWelcome == value) return;
                 OnPropertyChanging(nameof(ShowWelcome));
+                OnPropertyChanging(nameof(IsWorkspaceShellVisible));
                 _showWelcome = value;
                 OnPropertyChanged(nameof(ShowWelcome));
+                OnPropertyChanged(nameof(IsWorkspaceShellVisible));
             });
         }
     }
+
+    public bool ShowOnboarding
+    {
+        get => _showOnboarding;
+        private set
+        {
+            PublishShellChange(() =>
+            {
+                if (_showOnboarding == value) return;
+                OnPropertyChanging(nameof(ShowOnboarding));
+                OnPropertyChanging(nameof(IsWorkspaceShellVisible));
+                _showOnboarding = value;
+                OnPropertyChanged(nameof(ShowOnboarding));
+                OnPropertyChanged(nameof(IsWorkspaceShellVisible));
+            });
+        }
+    }
+
+    public bool IsWorkspaceShellVisible => !ShowWelcome && !ShowOnboarding;
+
+    public bool ShowWhatsNew
+    {
+        get => _showWhatsNew;
+        private set
+        {
+            if (_showWhatsNew == value) return;
+            OnPropertyChanging(nameof(ShowWhatsNew));
+            _showWhatsNew = value;
+            OnPropertyChanged(nameof(ShowWhatsNew));
+        }
+    }
+
+    public bool ShowBackupPreferencesSheet
+    {
+        get => _showBackupPreferencesSheet;
+        private set
+        {
+            if (_showBackupPreferencesSheet == value) return;
+            OnPropertyChanging(nameof(ShowBackupPreferencesSheet));
+            OnPropertyChanging(nameof(HasSettingsSheet));
+            _showBackupPreferencesSheet = value;
+            OnPropertyChanged(nameof(ShowBackupPreferencesSheet));
+            OnPropertyChanged(nameof(HasSettingsSheet));
+        }
+    }
+
+    public bool ShowTermsSheet
+    {
+        get => _showTermsSheet;
+        private set
+        {
+            if (_showTermsSheet == value) return;
+            OnPropertyChanging(nameof(ShowTermsSheet));
+            OnPropertyChanging(nameof(HasSettingsSheet));
+            _showTermsSheet = value;
+            OnPropertyChanged(nameof(ShowTermsSheet));
+            OnPropertyChanged(nameof(HasSettingsSheet));
+        }
+    }
+
+    public bool HasSettingsSheet => ShowBackupPreferencesSheet || ShowTermsSheet;
+
+    public IRelayCommand OpenWhatsNewCommand { get; }
+    public IRelayCommand OpenTermsCommand { get; }
+    public IRelayCommand OpenBackupPreferencesCommand { get; }
+    public IRelayCommand DismissWhatsNewCommand { get; }
+    public IRelayCommand DismissSettingsSheetCommand { get; }
     protected override string CommonLabel(string key) => Workspace?.Locale.ResolveCommon(key).Value.Text ?? base.CommonLabel(key);
     public override string StorageLabel => Workspace?.Locale["local"] ?? base.StorageLabel;
     public override string OpenAssistantLabel => Workspace?.Locale["openAssistant"] ?? base.OpenAssistantLabel;
@@ -158,13 +239,71 @@ public sealed class MainViewModel : WorkspaceShellViewModel
         PublishShellBatch(original); // Same Main owner, before the original locale backing/resources.
     }
 
-    public MainViewModel(LocalProfileViewModel profile, AppearanceViewModel appearance, PlatformWorkspace? workspace = null) : base(appearance)
+    public MainViewModel(
+        LocalProfileViewModel profile,
+        AppearanceViewModel appearance,
+        PlatformWorkspace? workspace = null,
+        AquavelleOnboardingCoordinator? onboarding = null) : base(appearance)
     {
-        Profile = profile; Workspace = workspace;
+        Profile = profile; Workspace = workspace; Onboarding = onboarding;
         LocalProfileForm = profile.FormRecovery;
         LocalWorkspaceForm = workspace?.Local.FormRecovery;
         LanguageForm = workspace?.Language.FormRecovery;
-        if (workspace is not null) { Welcome = new(profile, appearance, workspace.Locale, () => { if (Profile.IsReady) ShowWelcome = false; }, isVendor => IsVendorMode = isVendor); ShowWelcome = true; }
+
+        OpenWhatsNewCommand = new RelayCommand(() =>
+        {
+            if (_disposed || _stopping || Onboarding is null) return;
+            ShowBackupPreferencesSheet = false;
+            ShowTermsSheet = false;
+            ShowWhatsNew = true;
+        });
+        OpenTermsCommand = new RelayCommand(() =>
+        {
+            if (_disposed || _stopping || Onboarding is null) return;
+            ShowBackupPreferencesSheet = false;
+            ShowWhatsNew = false;
+            ShowTermsSheet = true;
+        });
+        OpenBackupPreferencesCommand = new RelayCommand(() =>
+        {
+            if (_disposed || _stopping || Onboarding is null) return;
+            ShowTermsSheet = false;
+            ShowWhatsNew = false;
+            ShowBackupPreferencesSheet = true;
+        });
+        DismissWhatsNewCommand = new RelayCommand(() =>
+        {
+            if (_disposed || _stopping) return;
+            Onboarding?.MarkWhatsNewSeen();
+            ShowWhatsNew = false;
+        });
+        DismissSettingsSheetCommand = new RelayCommand(() =>
+        {
+            if (_disposed || _stopping) return;
+            ShowBackupPreferencesSheet = false;
+            ShowTermsSheet = false;
+        });
+
+        if (workspace is not null)
+        {
+            Welcome = new(profile, appearance, workspace.Locale, () => { if (Profile.IsReady) ShowWelcome = false; }, isVendor => IsVendorMode = isVendor);
+            if (onboarding is not null)
+            {
+                var route = onboarding.EvaluateStartupRoute(hasReleaseHighlights: true);
+#if !INNVT_FRAMEWORK_OPENSOURCE
+                _showOnboarding = route == InnvtStartupRouteDecision.FirstTimeOnboarding;
+                _showWhatsNew = route == InnvtStartupRouteDecision.WhatsNewUpdate;
+#else
+                _showOnboarding = route == InnvtContractStartupRoute.FirstTimeOnboarding;
+                _showWhatsNew = route == InnvtContractStartupRoute.WhatsNewUpdate;
+#endif
+                _showWelcome = false;
+            }
+            else
+            {
+                ShowWelcome = true;
+            }
+        }
         BodyFontSize = profile.BodyFontSize;
         Modules = [new("home", AppText.Get("home"), Aquavelle.UI.Localization.AppText.Get("ui.a.calm.place.to.begin"), new HomeViewModel(this, profile), "home"),
             new("profile", AppText.Get("profile"), Aquavelle.UI.Localization.AppText.Get("ui.preferences.that.stay.on.this.device"), profile, "profile"),
@@ -239,7 +378,8 @@ public sealed class MainViewModel : WorkspaceShellViewModel
         catch (Exception error) { publications.Attempt(() => System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(error).Throw()); }
         publications.ThrowIfFailed();
         if (_disposed || _stopping) return;
-        ShowWelcome = workspace is not null && !Profile.IsReady;
+        if (Onboarding is null)
+            ShowWelcome = workspace is not null && !Profile.IsReady;
         if (_disposed || _stopping) return;
         // Cloud discovery and restored sign-in never delay the local first usable view.
         if (workspace is not null) await workspace.Session.InitializeAsync();
@@ -251,18 +391,18 @@ public sealed class MainViewModel : WorkspaceShellViewModel
         w.Local.CaptureWatchParentScope = () =>
         {
             var originalProfile = Profile; var originalInput = originalProfile.FormRecovery;
-            if (_disposed || _stopping || !originalProfile.IsReady || ShowWelcome || !ReferenceEquals(w, Workspace)
+            if (_disposed || _stopping || !originalProfile.IsReady || !IsWorkspaceShellVisible || !ReferenceEquals(w, Workspace)
                 || !originalInput.TryGetOwnedInputStamp(out var captured)) return null;
             var version = captured.InputVersion;
             return () => !_disposed && !_stopping && ReferenceEquals(w, Workspace) && ReferenceEquals(Profile, originalProfile)
-                && originalProfile.IsReady && !ShowWelcome && originalInput.TryGetOwnedInputStamp(out var current)
+                && originalProfile.IsReady && IsWorkspaceShellVisible && originalInput.TryGetOwnedInputStamp(out var current)
                 && current.InputVersion == version;
         };
-        w.Local.WatchParentCurrent = () => !_disposed && !_stopping && Profile.IsReady && !ShowWelcome
+        w.Local.WatchParentCurrent = () => !_disposed && !_stopping && Profile.IsReady && IsWorkspaceShellVisible
             && ReferenceEquals(w, Workspace) && SelectedModule?.Id == "workspace";
         w.Local.WatchContinueOriginal = () =>
         {
-            if (_disposed || _stopping || !Profile.IsReady || ShowWelcome || !ReferenceEquals(w, Workspace)) return false;
+            if (_disposed || _stopping || !Profile.IsReady || !IsWorkspaceShellVisible || !ReferenceEquals(w, Workspace)) return false;
             Navigate("workspace"); return !_disposed && !_stopping && SelectedModule?.Id == "workspace";
         };
         var home = Modules.FirstOrDefault(module => module.Id == "home")?.ViewModel as HomeViewModel ?? new HomeViewModel(this, Profile);
@@ -334,7 +474,12 @@ public sealed class MainViewModel : WorkspaceShellViewModel
         w.Moderation.Ingestion.CanOpenDraft = kind => DraftEditor(kind) is { HasDraft: false };
         w.Moderation.Ingestion.OpenDraft = item =>
         { var editor = DraftEditor(item.Kind); var opened = editor?.TryEditDraft(item) == true; if (opened) Navigate(ReferenceEquals(editor, w.Stream) ? "home" : ReferenceEquals(editor, w.Bloom) ? "bloom" : "atlas"); return Task.FromResult(opened); };
-        var profileHub = new ProfileHubViewModel(Profile, w.Session, w.People, w.Weather, Navigate);
+        w.Recovery.AttachOnboarding(Onboarding, Onboarding is null ? null : () => OpenBackupPreferencesCommand.Execute(null));
+        var profileHub = new ProfileHubViewModel(
+            Profile, w.Session, w.People, w.Weather, Navigate,
+            openBackupPreferences: Onboarding is null ? null : () => OpenBackupPreferencesCommand.Execute(null),
+            openWhatsNew: Onboarding is null ? null : () => OpenWhatsNewCommand.Execute(null),
+            openTerms: Onboarding is null ? null : () => OpenTermsCommand.Execute(null));
         Modules = [new("home", locale["home"], locale["stream"], home, "home"),
             new("community", locale["community"], locale["grove"], w.Grove, "group-filled"),
             new("create", locale["create"], locale["nav.create.short"], create, "add-circle-filled"),
@@ -351,7 +496,12 @@ public sealed class MainViewModel : WorkspaceShellViewModel
             new("recovery", locale["recovery"], locale["nav.recovery.description"], w.Recovery, "save", "profile"),
             new("appearance", locale["appearance"], locale["nav.appearance.description"], Appearance, "appearance", "profile"),
             new("language", locale["language"], locale["nav.language.description"], w.Language, "appearance", "profile"),
-            new("about", locale["about"], locale["nav.about.description"], new AboutViewModel(), "help", "profile")];
+            new("about", locale["about"], locale["nav.about.description"],
+                new AboutViewModel(
+                    openWhatsNew: Onboarding is null ? null : () => OpenWhatsNewCommand.Execute(null),
+                    openTerms: Onboarding is null ? null : () => OpenTermsCommand.Execute(null),
+                    getTermsAcceptanceSummary: Onboarding is null ? null : () => Onboarding.TermsAcceptanceSummary),
+                "help", "profile")];
         CompactModules = Modules.Take(5).ToArray();
         SelectedModule = Modules.FirstOrDefault(module => module.Id == selected) ?? Modules[0];
         if (_disposed || _stopping) return;
@@ -467,8 +617,27 @@ public sealed class MainViewModel : WorkspaceShellViewModel
         }
         if (_disposed || _stopping) return;
         if (args.PropertyName is nameof(Profile.IsReady) or nameof(Profile.IsInitializing))
-        { Assistant.RefreshAvailability(); if (_disposed || _stopping) return; if (Workspace is not null && Profile.IsReady) ShowWelcome = false; }
+        { Assistant.RefreshAvailability(); if (_disposed || _stopping) return; if (Onboarding is null && Workspace is not null && Profile.IsReady) ShowWelcome = false; }
     }
+
+#if !INNVT_FRAMEWORK_OPENSOURCE
+    public void CompleteOnboarding(InnvtOnboardingCompletionArgs args)
+    {
+        ArgumentNullException.ThrowIfNull(args);
+        if (_disposed || _stopping || Onboarding is null) return;
+        Onboarding.CompleteOnboarding(args.BackupProvider, args.BackupCustomPath, args.BackupCadence);
+        (Modules.FirstOrDefault(m => m.Id == "about")?.ViewModel as AboutViewModel)?.NotifyTermsAcceptanceChanged();
+        ShowOnboarding = false;
+    }
+#else
+    public void CompleteOnboarding(InnvtContractBackupProvider provider, string? customPath, InnvtContractBackupCadence cadence)
+    {
+        if (_disposed || _stopping || Onboarding is null) return;
+        Onboarding.CompleteOnboarding(provider, customPath, cadence);
+        (Modules.FirstOrDefault(m => m.Id == "about")?.ViewModel as AboutViewModel)?.NotifyTermsAcceptanceChanged();
+        ShowOnboarding = false;
+    }
+#endif
     public override void Dispose()
     {
         if (_disposed) return; _disposed = true; _stopping = true;

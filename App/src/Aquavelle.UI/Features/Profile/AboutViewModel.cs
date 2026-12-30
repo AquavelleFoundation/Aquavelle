@@ -1,16 +1,39 @@
 // SPDX-License-Identifier: MPL-2.0
+using System.ComponentModel;
 using System.Reflection;
 using System.Text.Json.Nodes;
+using CommunityToolkit.Mvvm.Input;
 
 namespace Aquavelle.UI.Features.Profile;
 
-public sealed class AboutViewModel
+public sealed class AboutViewModel : INotifyPropertyChanged
 {
+    private readonly Func<string>? _getTermsAcceptanceSummary;
+    private readonly string? _staticTermsAcceptanceSummary;
+
     public string Version { get; } = typeof(AboutViewModel).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "0.4.4";
     public string CorrespondingSource { get; }
     public string Notices { get; }
-    public AboutViewModel()
+    public string? TermsAcceptanceSummary => _getTermsAcceptanceSummary?.Invoke() ?? _staticTermsAcceptanceSummary;
+    public bool HasWhatsNewReentry { get; }
+    public bool HasTermsReentry { get; }
+    public IRelayCommand OpenWhatsNewCommand { get; }
+    public IRelayCommand OpenTermsCommand { get; }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    public AboutViewModel(
+        Action? openWhatsNew = null,
+        Action? openTerms = null,
+        string? termsAcceptanceSummary = null,
+        Func<string>? getTermsAcceptanceSummary = null)
     {
+        _staticTermsAcceptanceSummary = termsAcceptanceSummary;
+        _getTermsAcceptanceSummary = getTermsAcceptanceSummary;
+        HasWhatsNewReentry = openWhatsNew is not null;
+        HasTermsReentry = openTerms is not null;
+        OpenWhatsNewCommand = new RelayCommand(() => openWhatsNew?.Invoke(), () => openWhatsNew is not null);
+        OpenTermsCommand = new RelayCommand(() => openTerms?.Invoke(), () => openTerms is not null);
         string Read(string name)
         {
             using var stream = typeof(AboutViewModel).Assembly.GetManifestResourceStream("Aquavelle.UI.Notices." + name)
@@ -29,4 +52,7 @@ public sealed class AboutViewModel
                 .Select(name => name["Aquavelle.UI.Notices.".Length..]).OrderBy(name => name, StringComparer.Ordinal))
             .Select(name => name + "\n" + Read(name)));
     }
+
+    public void NotifyTermsAcceptanceChanged() =>
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(TermsAcceptanceSummary)));
 }

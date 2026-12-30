@@ -2,7 +2,7 @@
 <UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:shared="using:Aquavelle.Presentation.Controls" xmlns:innvt="using:Innvt.Framework.Avalonia.Controls" xmlns:vm="using:Aquavelle.UI.Shell" FontFamily="{DynamicResource AquaUiFontFamily}" Background="Transparent" x:Class="Aquavelle.UI.Views.MainView" x:DataType="vm:MainViewModel">
  <Grid Classes.compact-touch="{Binding IsSpatialCompact}">
   <innvt:InnvtSpatialShell x:Name="SpatialShell"
-                           IsVisible="{Binding !ShowWelcome}"
+                           IsVisible="{Binding IsWorkspaceShellVisible}"
                            AppName="Aquavelle"
                            AppIconId="droplet"
                            ActiveNavId="{Binding ActiveSpatialNavId, Mode=OneWay}"
@@ -57,5 +57,8 @@
    <shared:WorkspaceShell x:Name="Workspace" DataContext="{x:Null}" SuppressOuterChrome="True" />
   </innvt:InnvtSpatialShell>
   <innvt:ExplicitTemplatePresenter x:Name="WelcomePresenter" IsVisible="{Binding ShowWelcome}" />
+  <ContentControl x:Name="OnboardingHostPresenter" IsVisible="{Binding ShowOnboarding}" />
+  <ContentControl x:Name="SettingsSheetPresenter" IsVisible="{Binding HasSettingsSheet}" />
+  <ContentControl x:Name="WhatsNewOverlayPresenter" IsVisible="{Binding ShowWhatsNew}" />
  </Grid>
 </UserControl>

@@ -6,6 +6,7 @@ using Innvt.Framework.Core.Lifetime;
 using Innvt.Framework.Avalonia.Presentation;
 using Aquavelle.Application.Interfaces;
 using Aquavelle.Application.Interfaces.Platform;
+using Aquavelle.UI.Features.Onboarding;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -80,6 +81,75 @@ public partial class WorkspaceRecoveryViewModel(IWorkspaceArchiveService archive
         OnPropertyChanged(nameof(CanImportProtectedSnapshotLocally));
         return BusyCurrent(operation);
     }
+    private AquavelleOnboardingCoordinator? _onboarding;
+    private Action? _openBackupPreferences;
+
+    public bool HasOnboardingBackupCoordinator => _onboarding is not null;
+    public bool CanChangeBackupDestination => _onboarding is not null && _openBackupPreferences is not null;
+    public string ActiveBackupSummary => _onboarding?.CurrentBackupSummary ?? "Local device only (Daily)";
+
+    public void AttachOnboarding(AquavelleOnboardingCoordinator? onboarding, Action? openBackupPreferences = null)
+    {
+        if (ReferenceEquals(_onboarding, onboarding) && Equals(_openBackupPreferences, openBackupPreferences))
+        {
+            OnPropertyChanged(nameof(ActiveBackupSummary));
+            return;
+        }
+
+        if (_onboarding is not null)
+        {
+            _onboarding.StateChanged -= OnOnboardingStateChanged;
+        }
+
+        _onboarding = onboarding;
+        _openBackupPreferences = openBackupPreferences;
+
+        if (_onboarding is not null)
+        {
+            _onboarding.StateChanged += OnOnboardingStateChanged;
+        }
+
+        OnPropertyChanged(nameof(HasOnboardingBackupCoordinator));
+        OnPropertyChanged(nameof(CanChangeBackupDestination));
+        OnPropertyChanged(nameof(ActiveBackupSummary));
+        ExportConfiguredPqcBackupCommand.NotifyCanExecuteChanged();
+        ChangeBackupDestinationCommand.NotifyCanExecuteChanged();
+    }
+
+    private void OnOnboardingStateChanged(object? sender, EventArgs e)
+    {
+        if (_disposed || _stopping) return;
+        OnPropertyChanged(nameof(ActiveBackupSummary));
+        ExportConfiguredPqcBackupCommand.NotifyCanExecuteChanged();
+        ChangeBackupDestinationCommand.NotifyCanExecuteChanged();
+    }
+
+    [RelayCommand(CanExecute = nameof(HasOnboardingBackupCoordinator))]
+    private Task ExportConfiguredPqcBackupAsync() => RunAsync(async ct =>
+    {
+        if (_onboarding is null) return;
+        try
+        {
+            var result = await _onboarding.ExportPqcBackupToConfiguredDestinationAsync(ct: ct);
+            if (_disposed || _stopping) return;
+            Message = $"CNSA 2.0 backup sealed ({result.ProviderLabel} · {result.CadenceLabel}): {Path.GetFileName(result.BackupFilePath)}";
+        }
+        catch (InvalidOperationException ex)
+        {
+            if (!_disposed && !_stopping)
+            {
+                Message = ex.Message;
+            }
+        }
+    });
+
+    [RelayCommand(CanExecute = nameof(CanChangeBackupDestination))]
+    private void ChangeBackupDestination()
+    {
+        if (_disposed || _stopping) return;
+        _openBackupPreferences?.Invoke();
+    }
+
     [ObservableProperty] private bool _hasPreview;
     [ObservableProperty] private string _previewDescription = string.Empty;
     [ObservableProperty] private string _message = Aquavelle.UI.Localization.AppText.Get("ui.encrypted.recovery.contains.only.local.projects.entries.and.optional.name.currency.preferences.keep");
@@ -275,6 +345,10 @@ public partial class WorkspaceRecoveryViewModel(IWorkspaceArchiveService archive
     {
         if (_disposed) return;
         _disposed = true; _stopping = true;
+        if (_onboarding is not null)
+        {
+            _onboarding.StateChanged -= OnOnboardingStateChanged;
+        }
         var cleanup = new PresentationCleanup();
         cleanup.Attempt(() => _operations.CloseAdmission());
         ClearPrivateRecoveryState(cleanup);

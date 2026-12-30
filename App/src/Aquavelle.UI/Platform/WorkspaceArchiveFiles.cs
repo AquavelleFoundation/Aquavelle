@@ -171,6 +171,29 @@ public sealed class WorkspaceArchiveFiles(Func<IStorageProvider?>? getStoragePro
             throw;
         }
     }
+
+    public async Task<string?> PickBackupFolderAsync(CancellationToken ct = default)
+    {
+        ct.ThrowIfCancellationRequested();
+        var provider = StorageProvider;
+        if (provider is null || !provider.CanPickFolder) return null;
+        var folders = await provider.OpenFolderPickerAsync(new()
+        {
+            Title = "Choose Encrypted Backup Folder",
+            AllowMultiple = false,
+        });
+        if (folders.Count == 0) return null;
+        try
+        {
+            ct.ThrowIfCancellationRequested();
+            var path = folders[0].TryGetLocalPath();
+            return string.IsNullOrWhiteSpace(path) ? null : path;
+        }
+        finally
+        {
+            folders[0].Dispose();
+        }
+    }
     public async Task<LocalAttachmentExportResult> SaveAttachmentAsync(string fileName, Stream completedContent, CancellationToken ct = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(fileName);

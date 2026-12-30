@@ -19,6 +19,9 @@ public partial class ProfileHubView : UserControl
         (OpenRecoveryAction, source => source.OpenRecoveryCommand, _ => null),
         (OpenAppearanceAction, source => source.OpenAppearanceCommand, _ => null),
         (OpenLanguageAction, source => source.OpenLanguageCommand, _ => null),
+        (OpenBackupPreferencesAction, source => source.OpenBackupPreferencesCommand, _ => null),
+        (OpenWhatsNewAction, source => source.OpenWhatsNewCommand, _ => null),
+        (OpenTermsAction, source => source.OpenTermsCommand, _ => null),
         (OpenAboutAction, source => source.OpenAboutCommand, _ => null),
         (OpenProjectsAction, source => source.OpenProjectsCommand, _ => null),
         (OpenModerationAction, source => source.OpenModerationCommand, _ => null)

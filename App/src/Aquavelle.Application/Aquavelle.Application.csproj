@@ -22,6 +22,7 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="Aquavelle.Infrastructure.Tests" />
+    <InternalsVisibleTo Include="Aquavelle.UI.Tests" />
   </ItemGroup>
 
 </Project>

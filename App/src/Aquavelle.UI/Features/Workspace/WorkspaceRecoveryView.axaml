@@ -95,5 +95,17 @@
         </StackPanel>
       </StackPanel>
     </Border>
+    <Border Classes="aqua-spatial-card" Padding="18" IsVisible="{Binding HasOnboardingBackupCoordinator}">
+      <StackPanel Spacing="10" IsEnabled="{Binding !IsBusy}">
+        <TextBlock Classes="micro" Foreground="{DynamicResource AquaAccentBrush}" Text="04 · BACKUP DESTINATION &amp; CNSA 2.0 SCHEDULE" />
+        <TextBlock Text="Automatic &amp; On-Demand Encrypted Backup Destination" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <TextBlock Classes="secondary" Text="{Binding ActiveBackupSummary}" TextWrapping="Wrap" />
+        <TextBlock Classes="caption" Text="Sealed locally with ML-KEM-1024 + AES-256-GCM (INNVTKE1) and signed with ML-DSA-87 alongside an innvt-backup.manifest.v1.json descriptor. Selected cloud drive folders sync the sealed ciphertexts directly." TextWrapping="Wrap" />
+        <WrapPanel>
+          <Button Classes="primary" x:Name="ExportConfiguredPqcBackupAction" Margin="0,0,8,8" Content="Seal &amp; Back Up Now" />
+          <Button Classes="subtle" x:Name="ChangeBackupDestinationAction" Margin="0,0,8,8" Content="Change Backup Destination" />
+        </WrapPanel>
+      </StackPanel>
+    </Border>
   </StackPanel>
 </UserControl>
