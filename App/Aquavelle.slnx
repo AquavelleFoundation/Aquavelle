@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/shared/">
+    <Project Path="../Shared/src/Aquavelle.Presentation/Aquavelle.Presentation.csproj" />
+    <Project Path="../Shared/src/Aquavelle.Assistant.Core/Aquavelle.Assistant.Core.csproj" />
+    <Project Path="../Shared/tests/Aquavelle.Assistant.Core.Tests/Aquavelle.Assistant.Core.Tests.csproj" />
+    <Project Path="../Shared/tests/Aquavelle.Platform.Tests/Aquavelle.Platform.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Aquavelle.Application/Aquavelle.Application.csproj" />
+    <Project Path="src/Aquavelle.Domain/Aquavelle.Domain.csproj" />
+    <Project Path="src/Aquavelle.Infrastructure/Aquavelle.Infrastructure.csproj" />
+    <Project Path="src/Aquavelle.Platform.Desktop/Aquavelle.Platform.Desktop.csproj" />
+    <Project Path="src/Aquavelle.Platform.Android/Aquavelle.Platform.Android.csproj" />
+    <Project Path="src/Aquavelle.Platform.iOS/Aquavelle.Platform.iOS.csproj" />
+    <Project Path="src/Aquavelle.UI/Aquavelle.UI.csproj" />
+  </Folder>
+  <Folder Name="/tests/unit/">
+    <Project Path="tests/unit/Aquavelle.Application.Tests/Aquavelle.Application.Tests.csproj" />
+    <Project Path="tests/unit/Aquavelle.Domain.Tests/Aquavelle.Domain.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/integration/">
+    <Project Path="tests/integration/Aquavelle.Infrastructure.Tests/Aquavelle.Infrastructure.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/ui/">
+    <Project Path="tests/ui/Aquavelle.UI.Tests/Aquavelle.UI.Tests.csproj" />
+  </Folder>
+</Solution>

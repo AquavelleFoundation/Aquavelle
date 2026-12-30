@@ -1,0 +1,3641 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": ".githooks/pre-push",
+      "sha256": "323e22f8a4993636d718604300ccd9b87608f0c3c681297b0adf52e3b4b6e83c"
+    },
+    {
+      "path": ".github/CODEOWNERS",
+      "sha256": "c8073f45e20e2a99a6c727073e3c855fc8ca691673613233e1f1f5720713913d"
+    },
+    {
+      "path": ".github/workflows/zero-leak-ci.yml",
+      "sha256": "11bc0da0d5631267967385dde90cade71a7b14bfdf28ba959024f5117f7c07b5"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "0895120d6066e4e766b10f0c5d3276484b9ac2971652c62594f5268efca9eaa4"
+    },
+    {
+      "path": ".gitleaks.toml",
+      "sha256": "08233cf570f92c0895013243ac92ee50eaa5a6f5120ce5d9d28c5eadf490583d"
+    },
+    {
+      "path": "Directory.Build.props",
+      "sha256": "6e33ad37a1ece9e3c79b1c7fc0f266c5de2b808910d1a5831d1dcbfc502aea5b"
+    },
+    {
+      "path": "Directory.Packages.props",
+      "sha256": "a58ee8413840cdfe46e65483fbb4c5bcdd91d2b76f47bbfc6fe73aeb5bcc30c2"
+    },
+    {
+      "path": "Innvt.Framework.slnx",
+      "sha256": "5f10411d9a350d2eae5944eeecb32a57f3fc3f2f354daa28b896c08d1100342d"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "4448d521ee24bd9477f49f4e0eb55a19fb803f109633da93910bfc011919572f"
+    },
+    {
+      "path": "LICENSES/Apache-2.0.txt",
+      "sha256": "53972ee964d7bdff22e3157775e31a506e5989580ef25f98b97484657181df6e"
+    },
+    {
+      "path": "LICENSES/Kanakkupilla-MIT.txt",
+      "sha256": "b940cc45ee68687b95227b56b9fa9ce9d58b3783e46685a410bdcbf354ff2246"
+    },
+    {
+      "path": "LICENSES/MPL-2.0.txt",
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+    },
+    {
+      "path": "LICENSES/Microsoft.Build.NoTargets.txt",
+      "sha256": "27ebda9d51f0a56b7e281ccd8230a27236dcb51c05f64b07869ecf6e965d68b0"
+    },
+    {
+      "path": "LICENSES/SqlCipher-Producer-MIT.txt",
+      "sha256": "b940cc45ee68687b95227b56b9fa9ce9d58b3783e46685a410bdcbf354ff2246"
+    },
+    {
+      "path": "LICENSES/Unicode-3.0.txt",
+      "sha256": "743308f92225393665b0722b73418b4d4061fd2163e8e9c38b3368904acf19d6"
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "c2086e7e7200b1746b5bb9d4c7645c938494516a1bd90fc9758f5c53ab2a7ac1"
+    },
+    {
+      "path": "NOTICES/Ava-Native-FFI.txt",
+      "sha256": "ecc18ea3b4b51610b1a9c102bbffcb92c22f32b3a2688b291ee9063a3861141a"
+    },
+    {
+      "path": "NOTICES/Ava.txt",
+      "sha256": "e36d917bb0e436e8d6875ba140108f86bf24159d206414a1c2f7c48830476ecb"
+    },
+    {
+      "path": "NOTICES/FrameworkRootSelector.txt",
+      "sha256": "054d0035d589eae01cf584b85d1c4d875061a6fe6d374400a517117608127dc0"
+    },
+    {
+      "path": "NOTICES/Microsoft.Build.NoTargets.txt",
+      "sha256": "656de5318df2f06bcdfcf7611d09d4f7b5f80b00f9255664624eb898a2aa472c"
+    },
+    {
+      "path": "NOTICES/PublicSourceDelivery.txt",
+      "sha256": "fdadc961ba4717810618af25dbb92d359f6f19f117aa10a35d806a82b5c46123"
+    },
+    {
+      "path": "NOTICES/Tapal.txt",
+      "sha256": "209eb0f1a76f8956ebca724b21ea5e250813d0c340ea34500973007b0aa66501"
+    },
+    {
+      "path": "NOTICES/Unicode-CLDR.txt",
+      "sha256": "c12cce14144f9122dd42b76f36bc788e8e18ad99bbbe1b9fa926a14761eb89ac"
+    },
+    {
+      "path": "README.md",
+      "sha256": "b6ac3ae3f851dec2941bc85703c57a8998b9fbc7d70c785c457b10337f2c2910"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "4ebbae3cdcb28a6f46a6928517c8cc97f3ee8f78ce51dfaf777956c7a497bfc2"
+    },
+    {
+      "path": "bindings/rust/innvt-framework-form-recovery/Cargo.toml",
+      "sha256": "3a89bb889dcde8b7f8edc3cbf042f75a6a5ed720fd7d2204bc4078a8c038601d"
+    },
+    {
+      "path": "bindings/rust/innvt-framework-form-recovery/PROVENANCE.md",
+      "sha256": "56ba5ebfe8b29bb94360f725231a480c615c8d070d1b5a55c3e4b701c4f1ebbd"
+    },
+    {
+      "path": "bindings/rust/innvt-framework-form-recovery/src/conditional.rs",
+      "sha256": "3debf240f342c3752ca3e2154288871dd448b31c65c714021850034a0c5db733"
+    },
+    {
+      "path": "bindings/rust/innvt-framework-form-recovery/src/lib.rs",
+      "sha256": "465acf140241259b00bb8cc9c2356b6e10d14d3eca05c25e478d078431c0ea2e"
+    },
+    {
+      "path": "bindings/rust/innvt-framework-form-recovery/src/session.rs",
+      "sha256": "14622c63f4fd004ab63015c83e0b0e0b6a070aa3b987e0a6da5bebcef1aeb280"
+    },
+    {
+      "path": "bindings/rust/innvt-framework-form-recovery/src/state.rs",
+      "sha256": "c0cb54d98f6cdf931aa47669ad3a885610a069709bae4a70a2418e9d1956afd9"
+    },
+    {
+      "path": "design/icons.json",
+      "sha256": "f7f7b199e8156e63bad61b2efb6ddc9b2f523ab867f1fe47cd3de5096ed78d10"
+    },
+    {
+      "path": "design/icons.json.license",
+      "sha256": "2a5197ac1a61e06def11ac09cac341627c833c476cd88d07117ce5e9b9ede2d5"
+    },
+    {
+      "path": "design/sources/material-icons/LICENSE.txt",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    {
+      "path": "design/sources/material-icons/NOTICE.md",
+      "sha256": "61f6835e66ef99b19fdaac9b8c3f627ae89c21a2aacd65d74741143495393580"
+    },
+    {
+      "path": "design/sources/material-icons/NOTICE.md.license",
+      "sha256": "072d4dfe9ea3de3644c93ee55975c2be2d54e015a169c9f7c9270d783f8dd21e"
+    },
+    {
+      "path": "design/sources/material-icons/PROVENANCE.json",
+      "sha256": "d6a1091798e262e8030e71171c0ad1143922bc593e1c1d1ced5efd969c349512"
+    },
+    {
+      "path": "design/sources/material-icons/PROVENANCE.json.license",
+      "sha256": "d01cc07b720db2d8f57057d3e8ee2af8c98f26f458a26f56233475ad5f5a9b83"
+    },
+    {
+      "path": "design/sources/material-icons/action/account_balance/materialicons/24px.svg",
+      "sha256": "deddc57df82824032d8016dbaf5277f55e7cb6bbb1ccb53a4866be9bc167d84b"
+    },
+    {
+      "path": "design/sources/material-icons/action/account_balance_wallet/materialicons/24px.svg",
+      "sha256": "0b9a955051b23d039a1d996881455b32db8eedb07f56db6317683d71a2b94075"
+    },
+    {
+      "path": "design/sources/material-icons/action/assignment/materialicons/24px.svg",
+      "sha256": "3ce31b6a2e03cca453e2c4aa53d1f3b2d00b359d18034e6b4ca04b29bff18dc2"
+    },
+    {
+      "path": "design/sources/material-icons/action/autorenew/materialicons/24px.svg",
+      "sha256": "faf9cad796f312adb9a721b25e94a82b75b5738851aa4f8ae66a6b48f0d9c2b7"
+    },
+    {
+      "path": "design/sources/material-icons/action/balance/materialicons/24px.svg",
+      "sha256": "04dae3910032748ce7be47e3cf90203a5f082d582c560e805460303d9ea9e335"
+    },
+    {
+      "path": "design/sources/material-icons/action/card_giftcard/materialicons/24px.svg",
+      "sha256": "a31a8fa803fde3fc03bb157b64218fe6a27c9556ff4d84b6b025469da308608f"
+    },
+    {
+      "path": "design/sources/material-icons/action/credit_card/materialicons/24px.svg",
+      "sha256": "5de884d7f81a2ffc03ff846e520a7ca122f723c03831dc60345e4e7c33e86768"
+    },
+    {
+      "path": "design/sources/material-icons/action/description/materialicons/24px.svg",
+      "sha256": "ffe4041194ad06a93b1dd035c807578c85aa64262ba9e9892001d518a4f6521b"
+    },
+    {
+      "path": "design/sources/material-icons/action/home/materialicons/24px.svg",
+      "sha256": "99da329970f65dbf03ce2450ac8c613caac4ca53523fd2da1be4421a49f376a3"
+    },
+    {
+      "path": "design/sources/material-icons/action/lock/materialicons/24px.svg",
+      "sha256": "33b9bc04d9e69c5f4eb8ea5d49b240c4fdc1da973c7571235cbca1fa6f80394d"
+    },
+    {
+      "path": "design/sources/material-icons/action/percent/materialicons/24px.svg",
+      "sha256": "1996362d9c0ea462e9aed69fbf68d3d720d99a5bed478a88bceb989194fc5ef8"
+    },
+    {
+      "path": "design/sources/material-icons/action/savings/materialicons/24px.svg",
+      "sha256": "e0e3f5f25e24deda57a88afdd12cc66945dc9689eabb96f741e4c866920462db"
+    },
+    {
+      "path": "design/sources/material-icons/action/shopping_bag/materialicons/24px.svg",
+      "sha256": "39db3530d443479c01855c8f70961b588b635dfd1ab7d834e58888372ecf8fef"
+    },
+    {
+      "path": "design/sources/material-icons/action/shopping_cart/materialicons/24px.svg",
+      "sha256": "57f06f2618919db6870326539808e0bc8725a2f1db9914c9847d1060d71df038"
+    },
+    {
+      "path": "design/sources/material-icons/action/swap_horiz/materialicons/24px.svg",
+      "sha256": "f5e0fd61476f77200ded0a25f708f8a2b3e8c30312a39bf09f9d91d42a4843ff"
+    },
+    {
+      "path": "design/sources/material-icons/action/trending_up/materialicons/24px.svg",
+      "sha256": "8e8a53e1d83fe24e44fc5681383ba0dc5215d45db4279606d00d9b8217e436f7"
+    },
+    {
+      "path": "design/sources/material-icons/action/verified_user/materialicons/24px.svg",
+      "sha256": "776b777deab1dcb069c834d6e5d58aaf01a45ac4a5ab97f1c9a0b04f8b8b9a02"
+    },
+    {
+      "path": "design/sources/material-icons/action/work/materialicons/24px.svg",
+      "sha256": "a2bc0736f0d1eeb74fe485b1462533f26946908ab19601d1f9068ebd3b088dd1"
+    },
+    {
+      "path": "design/sources/material-icons/av/movie/materialicons/24px.svg",
+      "sha256": "1da0dc880238a06b28535533e7aa4d0886da2fb4d230925faada3ffeea2078be"
+    },
+    {
+      "path": "design/sources/material-icons/av/speed/materialicons/24px.svg",
+      "sha256": "87513955a17064ada69e0bc6b42d080064779a909a5b18c9a6b44ad552a748c5"
+    },
+    {
+      "path": "design/sources/material-icons/communication/key/materialicons/24px.svg",
+      "sha256": "d51e2d789f77a78b33a3fa1dacb46166ba71b0b1941be638f7f907f41682a8cf"
+    },
+    {
+      "path": "design/sources/material-icons/content/add_circle/materialicons/24px.svg",
+      "sha256": "ac71da049a1dd7105131eeabf7e7341eb81a61ab8b33a503b04f6561fc756bef"
+    },
+    {
+      "path": "design/sources/material-icons/content/calculate/materialicons/24px.svg",
+      "sha256": "e169e65fa9d60d5712c4fcf5c6455bae69f36b698def5816765c1614425977a4"
+    },
+    {
+      "path": "design/sources/material-icons/content/reply/materialicons/24px.svg",
+      "sha256": "5c1de44566257ccdb39a06e39db3a527cdf9c4f4ae4bc8464c981d04492a997f"
+    },
+    {
+      "path": "design/sources/material-icons/content/weekend/materialicons/24px.svg",
+      "sha256": "ab49558ab54eed08a4ea8e144a94d86a922d082e84e8549873530aa4dd49819d"
+    },
+    {
+      "path": "design/sources/material-icons/editor/insert_chart/materialicons/24px.svg",
+      "sha256": "818e0c78c0b1468f1c26f15f9b800c9aca8ddc6c7e9e13ad4145735e479b15bf"
+    },
+    {
+      "path": "design/sources/material-icons/editor/show_chart/materialicons/24px.svg",
+      "sha256": "017ac8017446bdab190be21cb68d69aac5e869727945af55d628f5c1b8370452"
+    },
+    {
+      "path": "design/sources/material-icons/hardware/phone_android/materialicons/24px.svg",
+      "sha256": "43d60f162bf5539ff21e26c23c13a73daa64529dad3e199ad3d10745d66c01b1"
+    },
+    {
+      "path": "design/sources/material-icons/hardware/smartphone/materialicons/24px.svg",
+      "sha256": "6d77ff5a5d4a95c51a0d93f859388f21ec73bf06ba09e70b0b73643e69dc9830"
+    },
+    {
+      "path": "design/sources/material-icons/image/flash_on/materialicons/24px.svg",
+      "sha256": "b69aff95580efb09c79bf002656b6a8e62a2a451998faf117f78462b46f78f45"
+    },
+    {
+      "path": "design/sources/material-icons/image/receipt_long/materialicons/24px.svg",
+      "sha256": "7865b6afb2ea9355157795debd60e1ddff18bdcf52fb382bd3c661f05188402c"
+    },
+    {
+      "path": "design/sources/material-icons/maps/category/materialicons/24px.svg",
+      "sha256": "2ed90fa986cf28ce7877521ff84a34829adbbc1feeffbdb9acc287e4b4f79df4"
+    },
+    {
+      "path": "design/sources/material-icons/maps/diamond/materialicons/24px.svg",
+      "sha256": "bb7753485aa3373d7e6d19a4d1d89094d7424d0e21b09f8afab634ecf092ffbb"
+    },
+    {
+      "path": "design/sources/material-icons/maps/directions_bus/materialicons/24px.svg",
+      "sha256": "3bfcb6d79b4c7267cd66b1c065ad3788630ea5707250e66ba098c54c8f24ae79"
+    },
+    {
+      "path": "design/sources/material-icons/maps/flight/materialicons/24px.svg",
+      "sha256": "4068331ce30d09e07ef7c88123dfd90a0a36f4f3127208e6a6e66711060c6df7"
+    },
+    {
+      "path": "design/sources/material-icons/maps/local_gas_station/materialicons/24px.svg",
+      "sha256": "bb27da4a41b2e13eb8401362a19f38dae1df1c42fd9a7391fc31152b18d61072"
+    },
+    {
+      "path": "design/sources/material-icons/maps/local_hospital/materialicons/24px.svg",
+      "sha256": "9b22a0a742f9e476d1f91eae7e333650cd0737703d06545f87f2610329032e66"
+    },
+    {
+      "path": "design/sources/material-icons/maps/menu_book/materialicons/24px.svg",
+      "sha256": "05b74ea83dccc734c8c1e4c37b3f49e263766ccb1eef9c8609db3410d1587268"
+    },
+    {
+      "path": "design/sources/material-icons/maps/restaurant/materialicons/24px.svg",
+      "sha256": "a14dbf47a076d6a50bc7e1f5fc312fd22c6c6fb2c7ba68c0d0cae572bade8592"
+    },
+    {
+      "path": "design/sources/material-icons/navigation/more_horiz/materialicons/24px.svg",
+      "sha256": "e98c48cbb8a16a5f548ccc43acb78c42e61a3699cc61852d9b16c4a431a86e5f"
+    },
+    {
+      "path": "design/sources/material-icons/places/beach_access/materialicons/24px.svg",
+      "sha256": "1fb14473650c9602ec29441bcd63ce340c155de719cd2e3ec4c6ee84b1a63ad4"
+    },
+    {
+      "path": "design/sources/material-icons/places/house/materialicons/24px.svg",
+      "sha256": "63d7e0003539da6af51206fa8b2b88447dd22f57fa11486b38298b0d5484e327"
+    },
+    {
+      "path": "design/sources/material-icons/places/spa/materialicons/24px.svg",
+      "sha256": "b54f0d7e770c6456edd88b3ec36632cc5146bee406563229552ed54319b7eebe"
+    },
+    {
+      "path": "design/sources/material-icons/places/umbrella/materialicons/24px.svg",
+      "sha256": "3853ce243fdfbc5caaca91a9c7b3db62b6710ffc95e6cbff1128beca81761a6c"
+    },
+    {
+      "path": "design/sources/material-icons/social/group/materialicons/24px.svg",
+      "sha256": "fe20812d24378184bcf8f42344a5521ac716f865a8774a5b8a386203c0ce9e95"
+    },
+    {
+      "path": "design/sources/material-icons/social/school/materialicons/24px.svg",
+      "sha256": "7860891046e6fc49681f4cb0a0ad4d47a621150cc1037b20e7a8a49212da077b"
+    },
+    {
+      "path": "design/tokens.json",
+      "sha256": "75f6e6a4ae973c4622d500d299fe78c7809448becfc717072b198aa8029176dd"
+    },
+    {
+      "path": "design/tokens.json.license",
+      "sha256": "e97e792e10f417a536fd7c4bc711217d57f429a833e40df088c0a1608396fac2"
+    },
+    {
+      "path": "docs/PRIVATE_FRAMEWORK_OSS_BOUNDARY_PLAN.md",
+      "sha256": "cbd8119132e1530f42adbcb5362898d9f53a3d54d524f2b75ebfb6e1c63b228d"
+    },
+    {
+      "path": "docs/absolute-web-address-analysis.md",
+      "sha256": "51e65252dea8993dc4ed29f284d10df100afdc907cf2d1195b53c83d24608be1"
+    },
+    {
+      "path": "docs/adaptive-shell-modal-input-and-focus-audit.md",
+      "sha256": "1add418040f57f71a408e7c5c6d45684481ba0ac55153e1c28964722de00ccdd"
+    },
+    {
+      "path": "docs/admitted-http-provider-work.md",
+      "sha256": "77f3411b091db860224986d5d999cf461d7ccbd873b327bc43a448f1bc3ed317"
+    },
+    {
+      "path": "docs/ai/harness-review-values.md",
+      "sha256": "75caa0c3283d664ececb479d580d2165edd8e5dd85268ba982db51d0ceb863cb"
+    },
+    {
+      "path": "docs/android-native-profile-call-source.md",
+      "sha256": "f0fc5d8a9873cafa9263c93ce6dce0170e9dc8d820a3ef8c960792a2ea4db99a"
+    },
+    {
+      "path": "docs/architecture/ADR-001-ava-abi1-multimodal-media-artifact-path-contract.md",
+      "sha256": "456075a2f986f4b54ca24c3a60e2fc284af113673c71266579c7622208273dd6"
+    },
+    {
+      "path": "docs/ava-compiled-library-boundary.md",
+      "sha256": "9441e41846faaee0d9e33c432dfd1f9a7d9febde098f2cdb94e51a794945bbb1"
+    },
+    {
+      "path": "docs/borrowed-array-comparison.md",
+      "sha256": "d8e52e307a691b62d4b353fd07f914b73ca2809cb94ff7d2e2fa537f68f9fd5b"
+    },
+    {
+      "path": "docs/bounded-raster-admission.md",
+      "sha256": "b45c8b58ae9648e2e54b3698707821b6373bcd24eb078635640c5f0b4a2903c8"
+    },
+    {
+      "path": "docs/darwin-profile-composition.md",
+      "sha256": "5cb4353ccf96b1b8dc76fa031cfe13d55c3fb57fe2aefa1c161d4aada0165b23"
+    },
+    {
+      "path": "docs/darwin-profile-lifetime.md",
+      "sha256": "eff324249f323c5bed8f5bfc2363b39fa250f6ec8d1af4be1bf5829c75d15f1e"
+    },
+    {
+      "path": "docs/darwin-queued-continuing-profile-operations.md",
+      "sha256": "c2ed09fa4dd13112f44e2fde38ed0f6c07a024aeae26b59acd3c1d13b0a9b420"
+    },
+    {
+      "path": "docs/design-token-and-figma-manifest-bridge.md",
+      "sha256": "dd78f840eb867aced80734c5411bf409a8103da3618355c7f5718a6612360e6e"
+    },
+    {
+      "path": "docs/existing-private-diagnostic-root-construction.md",
+      "sha256": "ca39fb623c82ec0a14369982434413c1507973443b3cc37cbb57b9a628cbecec"
+    },
+    {
+      "path": "docs/form-recovery.md",
+      "sha256": "d4c93f382243f6adf9f0b6627a2a862342480c5d2f07b7c7f87403a163f45249"
+    },
+    {
+      "path": "docs/frozen02-provider-metadata.md",
+      "sha256": "27be717e789c8efc22a639539385af7a4ecfe5c521308755805e2395af7a2765"
+    },
+    {
+      "path": "docs/json-structural-scanning.md",
+      "sha256": "7bf6c8dbd9591c35f1ce1e223e8318aff676d350e58d8fac25f0e1e866f39a2e"
+    },
+    {
+      "path": "docs/matrix-upstream-boundary-and-advisories.md",
+      "sha256": "a6a19aba9eeca8831747f20da23328f5af5f1fc57a6236216cef30d0427f129d"
+    },
+    {
+      "path": "docs/mobile-profile-native-supplier-audit.md",
+      "sha256": "d20c4ad5455aeea5b5f1c4996f850227dd90086836ee083691ff93d671cd0945"
+    },
+    {
+      "path": "docs/multi-device-wearable-spatial-target-audit.md",
+      "sha256": "17065cc0930347176fe9306f9452df52045f5e8f95ccb4f82590a3acd2cce391"
+    },
+    {
+      "path": "docs/multiline-text-input-policy.md",
+      "sha256": "7d6763ab02923ee4d8910545006a407d095df18e6a108887c97351656728de37"
+    },
+    {
+      "path": "docs/observed-http-response.md",
+      "sha256": "fd40f40ef450e50f24343bb5c49f320d48a33faa3e0c8398c94d80fc242e4f64"
+    },
+    {
+      "path": "docs/operation-admission-invocation.md",
+      "sha256": "ce4d2f935509b5d3c4094098f67e8f8de652f4bfff6cb0dbcccdda4d534f8db6"
+    },
+    {
+      "path": "docs/original-synchronous-loop-lifetime.md",
+      "sha256": "5a4e59e3ef4c1b44f6552116ec0d2be27de152511bf37311d6431d0a39016934"
+    },
+    {
+      "path": "docs/original-task-await.md",
+      "sha256": "9d74f3bc753cade0f0024f39bcd4d99e5b24270da410a88683311bb27d584cc6"
+    },
+    {
+      "path": "docs/owned-write.md",
+      "sha256": "27cfa9fbb9db9c7eaa0634bc276c4a93e473442b6c1f3af342792a30792db348"
+    },
+    {
+      "path": "docs/password-container.md",
+      "sha256": "fec5ec11ee6c3f82c304a507f855f3d290553e20fc5ae2c1db108452b550efc4"
+    },
+    {
+      "path": "docs/peer-chat-call-rtc-boundary.md",
+      "sha256": "ee4b03d8150473dc8cdecd9e443712c02030ce569791c50ebbe72cbc81de5168"
+    },
+    {
+      "path": "docs/peer-chat-governance-and-capability-policy.md",
+      "sha256": "579341ffef533655522b0f70eb40c2991a019c8901c9d3f5f3ce7f688f632ef3"
+    },
+    {
+      "path": "docs/phase20-cross-repo-contracts-and-d1-disposition.md",
+      "sha256": "4dbcbb80b713243c4e878436cec745c4766d225a27a3d813e8698d07a5be8755"
+    },
+    {
+      "path": "docs/phase9-packaging-update-and-cache-lifecycle.md",
+      "sha256": "6465d30bfd55942d27b11cafabba13c71b266c513439295de1a47c50d22c63a7"
+    },
+    {
+      "path": "docs/portable-byte-protection-v1.md",
+      "sha256": "beb9269fd266ab17cc45c676801cf31f77366f3ac7ada5d8ced1ab71370bf3d0"
+    },
+    {
+      "path": "docs/presentation-activity-order.md",
+      "sha256": "6f834760634a4078e486e5c3e5e0cb9f652aa92068031b6da0e31ed27d8c31d4"
+    },
+    {
+      "path": "docs/presentation-callback-owner.md",
+      "sha256": "b1d212870b2a5f1a96a12ebfa65b05649dea28def44732a942240169a68234f5"
+    },
+    {
+      "path": "docs/productivity-task-and-journal-boundary.md",
+      "sha256": "a9233db259b1f97fcd2791da54227a84898f73de95c506bc7acf11f15354767a"
+    },
+    {
+      "path": "docs/profile-lifetime.md",
+      "sha256": "a29d6eb68c9b875b6092de1961d5c89d9d010c8f19cf1027847f970cd899d803"
+    },
+    {
+      "path": "docs/protected-profile-admission.md",
+      "sha256": "ac4cea0e3351f7c568c87b65416a2ab25f6f1864077c8f2f92c47d8d309a1a44"
+    },
+    {
+      "path": "docs/python-bundle-reconciliation.md",
+      "sha256": "3f32df75e0345b6246dd738bc06c6ddc3a95355a2b3535b76622356d417533bc"
+    },
+    {
+      "path": "docs/query-paging-and-draft-lifecycle.md",
+      "sha256": "0c3944afc1f6f766a8049b7d2c3d9590427e3bfbca3b38088f0a4ada30ce6dec"
+    },
+    {
+      "path": "docs/r767-sdk-pkcs-and-mobile-dependency-disposition.md",
+      "sha256": "09783d4852ead2edf104cf3e0f28902fd8f135a7688cfdb337d5ad5b21a748d3"
+    },
+    {
+      "path": "docs/rust-form-recovery.md",
+      "sha256": "f588e2e158b23d83b680c098f79eeb114bdc642d134190e0fbd3c8a0e12992b5"
+    },
+    {
+      "path": "docs/script-direction.md",
+      "sha256": "e4bd6aec3e044c4a69b2fced6d2a84b2bdb01f5c3c47c776d2c06e698e8b3dae"
+    },
+    {
+      "path": "docs/secure-storage-request-text-boundary.md",
+      "sha256": "4d9a316ee216dcc1f85541c89e56d2b4a202bda280aea38d2f65631c472afb8a"
+    },
+    {
+      "path": "docs/self-host-deployment-operations-and-server-boundary.md",
+      "sha256": "e1fd30d0abcbe8704825f1863f5b739fd15eeb632c97f56e7013328df7fad520"
+    },
+    {
+      "path": "docs/service-provider-selection.md",
+      "sha256": "a8ed40a67ea1a2551dc8d9688ad8063fea0ef27320a14d8b6bad8cfa336e6c96"
+    },
+    {
+      "path": "docs/sovereign-open-source-and-self-host-baseline.md",
+      "sha256": "7b0f608ee683970d6bd9a24f63149503058f6abc55bbf11f02113453158b232b"
+    },
+    {
+      "path": "docs/sovereign-public-readiness-and-operations.md",
+      "sha256": "c414cd45d99f4410530363afb4b0e7b74f41d842bb60e6e3886be9b64f400886"
+    },
+    {
+      "path": "docs/wave12f-contract-correspondence-review.md",
+      "sha256": "46d425a895d8cf9f4ac0bb6eb13d6762af54df855e3b6f7993b2e9148c4c13df"
+    },
+    {
+      "path": "docs/wave12g-contract-correspondence-review.md",
+      "sha256": "6195e1ca029a61d7d1b161345ea69788cb2e697af7f3c17d10dcbd034b388dfb"
+    },
+    {
+      "path": "docs/wave12h-contract-correspondence-review.md",
+      "sha256": "e51a523091796797dd0d3b32d3d62977371da3332d1e68d68cdbc6053823ba8a"
+    },
+    {
+      "path": "docs/wave12i-pure-framework-ceiling-review.md",
+      "sha256": "601bc8ca50c6ecfdac085931e3d3340617e3bfde62130fec70b8148c4ce2a826"
+    },
+    {
+      "path": "docs/workspace-principal-ownership-boundary.md",
+      "sha256": "7ba1cc61c37a1ee92b24c7ac678a3e2039c946975052ff2a7784665bbbb09a83"
+    },
+    {
+      "path": "eng/AppleToolchain.targets",
+      "sha256": "80c5cbe52c39fe98553308f1683207fb0d65156fdc43a8d124389fe6319da80e"
+    },
+    {
+      "path": "eng/ApplicationNotices.props",
+      "sha256": "6c96b2c0616727d0f80a72c5712bdd36d88abf42570262355daffce569ab5ba9"
+    },
+    {
+      "path": "eng/Ava.Native.MacosPrune.targets",
+      "sha256": "80ddd39f62f22cb0894e7ef76e463671f516d7f8f4695b8b17889d55da2adec0"
+    },
+    {
+      "path": "eng/Ava.Native.Mobile.targets",
+      "sha256": "d5be8926be361b740491363cf9de78d5f82f6d8e2bc49283bc47bb08e4669ad9"
+    },
+    {
+      "path": "eng/Ava.Native.targets",
+      "sha256": "211cef44da995f1f235fbb78e2d5c17736c9a8e3da4ab07a3846e52db2977371"
+    },
+    {
+      "path": "eng/AvaloniaResources.targets",
+      "sha256": "9cbb78091da1366677b5d7ca5a12de4778af5c96a20656a9796dcbe7004443b0"
+    },
+    {
+      "path": "eng/BuildOutputs.props",
+      "sha256": "3b67b9ae215c718099e45fca2e94ffbfe8938f62b1c62efbc47de4396bcd5f7e"
+    },
+    {
+      "path": "eng/Consumer.props",
+      "sha256": "b8b2471ddb1786df4c86a89d65a50b9217066ad1bbb5abdb9a438036d1ba0591"
+    },
+    {
+      "path": "eng/Graphics.targets",
+      "sha256": "7c3849eb288b6fec49ee8998ca7cabef4d84567be2e103227834563d064cf888"
+    },
+    {
+      "path": "eng/Innvt.ConsumerMode.props",
+      "sha256": "7d36de7e24ec4cf0b577ff549302d03abba081a2da6e7d2dd17985bf8ed5ceb6"
+    },
+    {
+      "path": "eng/NativeSourceDependencies.json",
+      "sha256": "2fc3531884fd6dec4b4c186e0ad6229a8ecfcd51dc1d1135ad5002d52e2cba72"
+    },
+    {
+      "path": "eng/Packages.props",
+      "sha256": "ab40684ede84241bb84ebfdba5382025bd3514feee1ab693605b53ee46ffa0f6"
+    },
+    {
+      "path": "eng/Profile.Native.targets",
+      "sha256": "8bbad10c77c4798ead895fef371abfd25e5b83713c9a1522b4861372bad77143"
+    },
+    {
+      "path": "eng/SdkBuildArtifacts.targets",
+      "sha256": "3020e421a0fa0563338a2c96123c0f78a4d4a40adbf714dcc8deb59a08c76602"
+    },
+    {
+      "path": "eng/SqlCipher.Native.targets",
+      "sha256": "b5d66ad921d62f5a5bf81bc4d7b7e2ce9cfef513e5a8154c07bbbceb0ca2da95"
+    },
+    {
+      "path": "eng/Versions.props",
+      "sha256": "b88cabf5e424683d11ab8b0966a2ed68e8f0bbc7c3c5983403b79fb9c7bd8c7e"
+    },
+    {
+      "path": "global.json",
+      "sha256": "de03be572db96ccca219859b25f64ebdc475b154e93cf77551a4a40520d31f1f"
+    },
+    {
+      "path": "patches/avalonia-native/macos-live-region-nil-announcement-guard.PROVENANCE.md",
+      "sha256": "9751ce075fcefa1908aa3377cc49e32c7431f795b0f2fbceabd416f532454752"
+    },
+    {
+      "path": "patches/avalonia-native/macos-live-region-nil-announcement-guard.patch",
+      "sha256": "dad0fdac6d8be9f1c14481c550352c44b0d95921b4bf13703da86c73b2674499"
+    },
+    {
+      "path": "patches/avalonia-native/macos-native-leaf-publication.PROVENANCE.md",
+      "sha256": "0a45483d8ab642cd4ce5874f10eaa6f95435bff31db0cb923f99a44cbb7af5aa"
+    },
+    {
+      "path": "patches/avalonia-native/macos-native-surface-registration.patch",
+      "sha256": "d511d65368985e6f078b3be30a6f8b54909b206e16480e8c2258877c594b7133"
+    },
+    {
+      "path": "scripts/application_notices.py",
+      "sha256": "3d0533a40c265e5968d4f17250d95d78c467377b244d42b978bef19cab7e228b"
+    },
+    {
+      "path": "scripts/bootstrap-owned-sdk.py",
+      "sha256": "9c824c7e979ddc449bb0ee78114345c77e34779a6184a3835929b492f9d6fff3"
+    },
+    {
+      "path": "scripts/design/README.md",
+      "sha256": "0a0dec0f35576680d59258aedeeba9fbd86759d99e2fc566ca8c83d1bb7c9415"
+    },
+    {
+      "path": "scripts/design/design_engine.py",
+      "sha256": "9654c51fda2bd3f89df834e0b171b62755c5445006b830c116ec46c030b45c79"
+    },
+    {
+      "path": "scripts/design/generate-design.py",
+      "sha256": "fcdeedaa2f52107fcdae3b84f1c94d024a437c885c3e270d16697bf32513d247"
+    },
+    {
+      "path": "scripts/design/tests/test_brand_overlay.py",
+      "sha256": "223e029084e7fd89f6b09af004e281c92eb14c0e92f29aa2815900c633fca2c0"
+    },
+    {
+      "path": "scripts/design/tests/test_icon_host_map.py",
+      "sha256": "53dfd92771b75269ac400a8d491c80607350e016443f67a30671229ef6a6e97a"
+    },
+    {
+      "path": "scripts/framework_root.py",
+      "sha256": "64da79fa368425b7294885a8957c90d143647f6dc51b66ef04d7e2078bdec5d7"
+    },
+    {
+      "path": "scripts/native/android/verify-native-page-alignment.py",
+      "sha256": "7771db2c300d112c8f538e29b376bc1d251be39af74e613d4b79ea5a15449750"
+    },
+    {
+      "path": "scripts/native/android/verify_android_profile_io.py",
+      "sha256": "7e4ccff624c3e50e742f4a3cb1f978208d31a8d218928d619b61446285f664cf"
+    },
+    {
+      "path": "scripts/native/profile-darwin/README.md",
+      "sha256": "4e750fdc2c4ad63d480265ea21885ce889ad8cb432f3d7a1858b9c77b9360941"
+    },
+    {
+      "path": "scripts/native/profile-darwin/build_profile_darwin.py",
+      "sha256": "9bdc25e835e0608581255ba8cf903c37dddc68688981e0af5ef55bdd14db9e46"
+    },
+    {
+      "path": "scripts/native/profile-darwin/profile_descriptor.c",
+      "sha256": "3ae5b9144bd58d9f7ec486c31ff30aea9568d5a4f36328545783ad8f832a6f83"
+    },
+    {
+      "path": "scripts/native/profile-darwin/profile_descriptor.h",
+      "sha256": "9f7de65b5ab45970438295665c2a4cc2ec0b0db24ebf875bf039a5a49ca8f9ef"
+    },
+    {
+      "path": "scripts/native/profile-darwin/profile_existing_entry.c",
+      "sha256": "2e6ff4b5f92fa3fe1510ab2ccef91ca90b0a93717630719922b08782a34e05ad"
+    },
+    {
+      "path": "scripts/native/profile-darwin/profile_existing_entry.h",
+      "sha256": "9943d68bccfba895a5ec8f419a85bc25c40e953b0d690bd3e81fd4938762f2d3"
+    },
+    {
+      "path": "scripts/native/profile/build_profile_native.py",
+      "sha256": "7cac106309a33a4e6f10436183c5701718b327bcb49bb044414a74a9cc3ce462"
+    },
+    {
+      "path": "scripts/native/sqlcipher/README.md",
+      "sha256": "08955c73ff4e53f9a741afd310269e19cbbe299b6b3e0b74e68b7696c8bf73e4"
+    },
+    {
+      "path": "scripts/native/sqlcipher/build_sqlcipher.py",
+      "sha256": "8ccc8e81b50a3cd80b4d2213aee937a1d095db654051d03865b2e2d186c8dd39"
+    },
+    {
+      "path": "scripts/native/sqlcipher/innvt_sqlite_static_exports.c",
+      "sha256": "859aa825a8ffbdc51a314f7fac1307a34ae9694e423a2b745db21655a6e406a9"
+    },
+    {
+      "path": "scripts/native/sqlcipher/innvt_sqlite_static_exports.h",
+      "sha256": "2d537abeb6acc13fcdbb9f921378e82a954c5b57358ae8b286832d778c1c9773"
+    },
+    {
+      "path": "scripts/native/sqlcipher/os_entropy.c",
+      "sha256": "bfbfe90fff7b78290d8d3bc79b82c43789678d2c5423b50e7abeefd8898501c1"
+    },
+    {
+      "path": "scripts/native/sqlcipher/sources.json",
+      "sha256": "c53576fb79eee355814749f86a89b808fb130d5065ae4da110a50f2cda70ec8e"
+    },
+    {
+      "path": "scripts/native/sqlcipher/windows_sqlcipher.py",
+      "sha256": "a901793b12b912afa2c255e4719bcb231dfaf5368a062ee5283140d60a6bbde2"
+    },
+    {
+      "path": "scripts/native/windows_toolchain.py",
+      "sha256": "5ebcb8f8ce8dad8b417bffd9085bd54b39d19e3f3b53f3c5293db40c54d5f447"
+    },
+    {
+      "path": "scripts/owned_process.py",
+      "sha256": "dc8e1efa895608176f5b4130597e678a686bfd0c5ba55be1d27c066c49fb8e82"
+    },
+    {
+      "path": "scripts/owned_windows.py",
+      "sha256": "344a98a856a8588742ac90b0e15d8565f8bfe1d37374238aa66f66bc13d2ab08"
+    },
+    {
+      "path": "scripts/project-framework-source.py",
+      "sha256": "f11778a3257d9386e3840ca9eeb9f9e5165d4fd84f03021ff94c37a3590667f0"
+    },
+    {
+      "path": "scripts/public_source.py",
+      "sha256": "ec500e088b7341bfc9e70a1b7265a905f32f83f735dc834f81200ed7c10526c9"
+    },
+    {
+      "path": "scripts/run-dotnet.py",
+      "sha256": "752c1a9e94a18dc653d202592565b196f59c6bdf6470dc7f32b72bd034e553e7"
+    },
+    {
+      "path": "scripts/sdk-build-output.py",
+      "sha256": "8b3c062344d00f7248318cb06698c7311d818a9e35b394a5bf5be5d6994c8c4e"
+    },
+    {
+      "path": "scripts/sdk_phase.py",
+      "sha256": "5a08b422952b36568d69ba43e9d2f7e81161d5c6c588a4cd0ef4de7626c58644"
+    },
+    {
+      "path": "scripts/sync-toolchain.py",
+      "sha256": "a7b79ad7ce01553a1c5aab1f7e2de741054e57e5529afe8cd4a200ff5f7a0880"
+    },
+    {
+      "path": "scripts/verify-public-source-readiness.py",
+      "sha256": "0f479d1edab3dc2d220a006c21e41506bab16c6c9b08f12e25599228ee956ab5"
+    },
+    {
+      "path": "scripts/verify-shared-mobile-workloads.py",
+      "sha256": "8e6d83c44ae9a53283138058745c77c9799c7178211ad26d064be9916bbc6344"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/FirecrawlContracts.cs",
+      "sha256": "3103b3ad748aa897f69610d15f73141571798d1531a8e942ebd5b7a9d23e5dec"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/Frozen02Metadata.cs",
+      "sha256": "675d0b1bfeddd6bd0397891dc0c5fa7a68693dfb3356863477225ba25fdc1ba1"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/Frozen02MetadataValue.cs",
+      "sha256": "95e7944454115602a0f41d36dc4cdcd0e9d60ce12002669c31a2454380d8e664"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/Frozen02ValidationContext.cs",
+      "sha256": "878193932c1c4df420e5755ac2eebde2d6dc79f2af3085e4dc3cd98dab5805be"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/Harness/HarnessProgressContracts.cs",
+      "sha256": "b6c5d67c98f01c6c0b61daeb5ccf2aa3020e65bf46ecf04011494cd131d5db20"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/Harness/HarnessReviewPrimitives.cs",
+      "sha256": "ac7472f818ff0295773b62d4beab430b383f1db4ded2383105a0181beca5d792"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/Harness/HarnessReviewProjection.cs",
+      "sha256": "7ecc131f9f1b6194c5d64cc20c022bd583e02e33cb6a6b1875ee8e6738140d12"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/Harness/HarnessReviewValues.cs",
+      "sha256": "5958bb3a1dfc2e7587b106cbc00bbccc63f1202234827eaa3ed8575adcc98def"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/Harness/HarnessReviewWorkspaceReducer.cs",
+      "sha256": "73060021ffe2f39dd637557c9765ac2bcf879b12a8d3e6fc32d4f74e512079e4"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/IProviderCapabilitySource.cs",
+      "sha256": "d677ea5bac3853575c21484e802e31754adec312f50feb48aceee3bb7e12a992"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/Innvt.Framework.AI.Abstractions.csproj",
+      "sha256": "8e5a6c5d0cc4b4ee77b12b0bc88ad286092b7ab182b50859d8b33da8d527ee2d"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/Internal/Frozen02Reader.cs",
+      "sha256": "b60353fd21529d0a74a25aef86bc7b9406fa2331e0c4bf4eab83ebbc44c2bbfb"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/Internal/Frozen02Rules.cs",
+      "sha256": "f0f700ff6428d1957212181cca6bbae073c2945ac015c562c4608db9f8bf5055"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/MemKernelContracts.cs",
+      "sha256": "8a9ccc2aea10069854177d57a60d3bee40911c1993f99a43378180a9c39c0e9c"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/PROVENANCE.md",
+      "sha256": "b72d355c1091618cbb4c3e73703fad37fa5af9318839779824a5c37689033db0"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/ProviderCapabilityMetadata.cs",
+      "sha256": "50617b9a926c051821a72657e4f28f65f85ab811a540acd44a93a7ff0f2c369e"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/ProviderModelProvenance.cs",
+      "sha256": "1a61b850182cbc6862f38ab2de2d8f00ae13cd3fd5913a400a5d8d92d4c0c3df"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/UnifiedAiChatAndEmbeddingContracts.cs",
+      "sha256": "b1adde947f06e47c49ee7d711281d8aabf1778f21976d8829dbce018c1fd9870"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/UnifiedAiGovernanceContracts.cs",
+      "sha256": "2426172d39b32a34bdec17cded054ac3eee1e0515323fce17726052b0c03193a"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/UnifiedAiMediaArtifactContracts.cs",
+      "sha256": "0fc109ab3d589ad0c3463b8365ffd666838a75aba92542d19478f54242d24b0c"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/UnifiedAiOwnerPublicationContracts.cs",
+      "sha256": "847f6c76e016a67fcccfdb98b5d619fe3250098515ee3daa0ff2d8699a90ebab"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/UnifiedAiRoutingContracts.cs",
+      "sha256": "3678d950dece5daaa20b6650500c0d695ff0ae9822a2ac60be1528e12743afbc"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/UnifiedAiSafetyAndHardwareContracts.cs",
+      "sha256": "d3542b72493f8b86d3f91950fd8d417b2d3f310dffadd53baa83bc559c44d9cf"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Abstractions/UnifiedAiTextTransformContracts.cs",
+      "sha256": "7ccf1dce1fbaff7fd787b931f7d8799d2fccb9a4cdb9691ed0cc00ea914c9e1a"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/AvaAbi1ImageSelection.cs",
+      "sha256": "fc13ccba065fb810822ba5f97e48a6f282bb49870f854f30e531d7383891a114"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/AvaAbi1ModuleFrame.cs",
+      "sha256": "b9ae012c8590983a14b8fc16d288d78c69c7fe8c244016e335f9bfe95b958015"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/AvaAbi1NativeSignatures.cs",
+      "sha256": "afdb6a4b46328b493135bb9d46706888c5e96eec323dc1f0474816f70c2924c5"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/AvaAbi1Observations.cs",
+      "sha256": "c0e5fa19632bb20df5911416e5072a8aac45b862ac08bfadce040f1d3aa84a21"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/AvaAbiConstants.cs",
+      "sha256": "10f614edf04e599064f38d4abdacf70af0b7f37932b4ca4c133b1c90b4e03310"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/AvaCapabilitiesProtocol.cs",
+      "sha256": "c24609d6f6c9607748bcd3aaf5de2ba485771701cc58134abd59b385344e0c15"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/AvaFirecrawlEngine.cs",
+      "sha256": "279107ea157b7b1c526a22e639e58e738a14deaadfc6328578dc5e4616327c3e"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/AvaLocalModelCachePathResolver.cs",
+      "sha256": "6e79ecde0465eb95e1c4af0d69d31b1afc2d530aaa5234ada44335598a884b2c"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/AvaManagedSessionEvents.cs",
+      "sha256": "1c3e90e1d0be435ece96f59053fd4adb58d92379ba6490e030d4f117fd9a8673"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/AvaManagedSessionHost.cs",
+      "sha256": "782320f945418e90e213eb84accbb6afcadc82abad95875f2ed3d69a9c551d3e"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/AvaManagedSessionOptions.cs",
+      "sha256": "fd214ae7e21d8fd32c189bee8026d96449f376fb3326627dc42fbb47e0a64629"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/AvaMemKernelStore.cs",
+      "sha256": "6c41ce1649b7d59221e587075c9915f1fe18ee33028050cea8e3f96fc7f05123"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/AvaNativeBuffer.cs",
+      "sha256": "bb1680c030ed2f0bd1cbd456c4a4a6eb2743d36541a52939138caa734c734600"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/AvaNativeLibraryApi.cs",
+      "sha256": "9535218a4398ff0d2ae0d471d82f73368ddd3782d3253bbf59bf4223b39ec5fc"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/AvaNativeManifest.cs",
+      "sha256": "d68bec0a52f46083c73003ed4fe6f8647da18322f755f85649ab74ef4d182773"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/AvaOwnerPublicationBridge.cs",
+      "sha256": "7b3881d8e9a0be4577a3521f47be5afe88f6ca1ca0b387b379240c6de2fdd642"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/AvaProtocolV1.cs",
+      "sha256": "3c0f0eae1f6fa7ebd866f7d48547ee863ae8eab28f57c94135e04fa73903439f"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/AvaRuntimeClient.cs",
+      "sha256": "bfd83c71711cfd166602a5d6f587d67e4803d2986dec85eeb8938d6d4f6abb0c"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/AvaRuntimeSmokeRunner.cs",
+      "sha256": "ed6e68ac477ba14337cb144118653f982998fba367a1660de125698ab98775f3"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/AvaStatelessTextTransformClient.cs",
+      "sha256": "9eef9f1bf73372f125ffa206a5bb9da125f79efdada93286d585f68ddb0d42e9"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/AvaStatus.cs",
+      "sha256": "e835f46142d9ba45ddd36965b102a7f61a786944589ce660d4c5ae00f1afee13"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/AvaSystem1BaselineSafetyGuard.cs",
+      "sha256": "8f8084fcc92653716456fc37d1aeba8f99fc238e54e48a6e06d912f3938a981a"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/AvaUnifiedAiClient.cs",
+      "sha256": "f93c0759aab1a677dd0c1173f3d38a20b25bc8e8a5b7d9b7616f7d1f9ce28226"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/IAvaFirecrawlNativeApi.cs",
+      "sha256": "420caf6ac75e6b0b4dac6ae8f0e2e4d806f8fe7d05dfb51d92f50f8271f9bed2"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/IAvaMemKernelNativeApi.cs",
+      "sha256": "7caf41236e22dd037295a6857c2056b853fb936baabc8bf0038a111d2c6dd233"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/IAvaNativeApi.cs",
+      "sha256": "0d4c5c35d75c93f7b7924fc5f7f0a8f0002fee40941b53b8c27d1975b48d6f92"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/Innvt.Framework.AI.Ava.csproj",
+      "sha256": "e989568fa682be7f73ac1f99f24a8223ca0ef5350618cdcbb6d50b5d3e429705"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/Native/LICENSE",
+      "sha256": "d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/Native/ava.h",
+      "sha256": "eab2e0c1f55cb7604f5fc9e2c111393945280e3aa92cf1af28d072caac27fd98"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/PROVENANCE.md",
+      "sha256": "f0911c2e8a88fc68960d126143586e914467bc8e977da6426ddd8fda65c30444"
+    },
+    {
+      "path": "src/Innvt.Framework.AI.Ava/UnifiedAiHostFactory.cs",
+      "sha256": "8a0438cabfc38a4f7d94728c0c741e7ec31b20972ef774990c568d9c4699d1a5"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Buffers/IFixedCapacityByteBuffer.cs",
+      "sha256": "17dc2b1d8a3426e9a48bed8bc264ddc4d6cc048ea453b21374772845b3bc48d8"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Collections/ReadOnlyArrayView.cs",
+      "sha256": "4df9d63e5efd22a800dc2fb92b3146fdac1cad185f0438a8c25a2ac163ca0282"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Innvt.Framework.Abstractions.csproj",
+      "sha256": "ce38d15e5e3095e2a6c4f699512eb01a821091c7f69607c15f8ac9ad47a5b088"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Lifecycle/AndroidNotificationColdAdmissionContracts.cs",
+      "sha256": "ffbd4c273b5653377f5c18b90ff8e3eb1814b6f6f86ad7e36680e3c0ab0bb171"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Lifecycle/AppLifecycleTransitionContracts.cs",
+      "sha256": "0e3f23dea5388e277943aa0dcf336148cd0b45f9067f75c027c59f7fdc74c6dd"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Lifecycle/AppReleaseUpdateContracts.cs",
+      "sha256": "59ef48d0aa0aa1c28a473d6faf30b4c1b760570eec128d270367519c74ba6a25"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Lifecycle/AppUninstallContracts.cs",
+      "sha256": "be1bddbe967764126539a1d3f835615827821ae2f8f7dd33760053c774d8a912"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Lifecycle/ContinuityTransportRoutingContracts.cs",
+      "sha256": "d753640b8980364a7fff87206c708c1d340f333c999c44adb926a2b80f439872"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Lifecycle/CrossDeviceContinuityHandoffContracts.cs",
+      "sha256": "9e2d2ff8b4971aae282f81ae47722656f28a632f955f373ab57834f0dc2f3fe7"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Lifecycle/IOriginalColdStartupCapture.cs",
+      "sha256": "d228d151bafeeb371b964a22c2165449c681d5d2b77685e468c7103ff786fbdc"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Lifecycle/IOriginalProfileBaselineDiscoveryInputs.cs",
+      "sha256": "bb2d0ad656157c37ae4fc71d134141c6db3bb3db1dbbdf35150709c57af90d7e"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Lifecycle/IOriginalProfileBaselineInputs.cs",
+      "sha256": "dc3ed6767b40374e0ef73a14b0acace4d1bfcda955b4d6e6a7f26c1276fd8997"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Lifecycle/IOriginalProfileOperationParentLoan.cs",
+      "sha256": "6f8a97fbf415b1877bb9411d0989fad930c5480398b8b1a0acda342888844230"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Lifecycle/IOriginalRequestCapture.cs",
+      "sha256": "a7a2bd89459cd2cd353e6d4cbb4d1f7997ca236457fb0971a755c7814b1be319"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Lifecycle/IProcessProfileLease.cs",
+      "sha256": "16ef93298d484f3c2b9f18c3b18ea26ff26bdb39fe311583110fcce36de592b6"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Lifecycle/IProfileLeaseAdmissionBinding.cs",
+      "sha256": "1d75bf948338e3b3c0a51f68c39d76efa4cf367a6cb1f3ed0205aeeb9034f28e"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Lifecycle/IProfileLeaseFrameUseBinding.cs",
+      "sha256": "7d72f08b06b0664af27e49c3f8937e7178562100a35f1138b3c7ae4325c0685d"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Lifecycle/InnvtAppIdentity.cs",
+      "sha256": "7c82933634c372c785408235c1b8da7adb94900e5e823f7b1592d65baba4faf8"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Lifecycle/InnvtDesktopLifecycleContracts.cs",
+      "sha256": "bbce834dc03ae6124b15429d1c59a4af1882089016f91829da741ff50f8a0cb5"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Lifecycle/LocalInstanceRole.cs",
+      "sha256": "5317fe2a941d278b81777db5dd778c6bc61b82850beb4ee4c8c96e2e7d2b1738"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Lifecycle/OriginalProfileMigrationContracts.cs",
+      "sha256": "3bbf5475b2da59126ddf690ba4d008a18f62890a55ca5c2dadd37145ce939387"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Lifecycle/ProtectedProfileAdmissionContracts.cs",
+      "sha256": "5abc4b6a317569187e834a38d1aec33db640f24385710ef1b23b0d0580653df9"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Lifecycle/StagedCellRetirementContracts.cs",
+      "sha256": "bf76713ba1558b7a3de87760749c65f184e3dbf95851bbdf1e4a97d5f2f79895"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Lifecycle/WorkspacePrincipalOwnershipContracts.cs",
+      "sha256": "7c58bb0a2e1796f3f6764f3351b0804a6bfa0aad0fc860fe9c456f23d4fcf5d2"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Media/BoundedRasterContracts.cs",
+      "sha256": "887e4b2e13eeecef70e173acdbcd6f9f308934a2afaa5bafa97ea527881d1c7a"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Onboarding/InnvtOnboardingContracts.cs",
+      "sha256": "b78a4b593f4a156a58542e52ec6a8870fa4ab23a99abc3723941972d856d9c25"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/PROVENANCE.md",
+      "sha256": "8ae652ed173ac7ea27f880e77dc70b8bf1a4c70569d83e6af913291ec9a6b43d"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Persistence/DocumentOperationEvidence.cs",
+      "sha256": "e0f47fe79f2cea9487f6107e4d7c8c07041fb229b67ba75776cd7a447a7fab9b"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Persistence/IConditionalDocumentStore.cs",
+      "sha256": "91f56230cd3923937bee14a4b05977f06d0258aa6c3461277aef6ab1d4224386"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Presentation/AdaptivePostureNavigationContracts.cs",
+      "sha256": "58cf5df04b1778f8bce60e8612a8a5ae78dffac9d36ea7377f71bd4279034601"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Presentation/DesignTokenManifestContracts.cs",
+      "sha256": "fc6ee2942b05449a2a7741735f7f1cd09cb1e6a5c308077e31372409a70f8929"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Presentation/FigmaCompleteResultContracts.cs",
+      "sha256": "b0483d699643a59b1d4fb68418771c1034eb04c2a2f0abacbd1ce68b837a67d5"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Presentation/GlanceProjectionContracts.cs",
+      "sha256": "87e1c79acdaea021e649fea4f74950abcf093780ee9f67c565cb2023af50ae35"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Presentation/HighContrastPolicyContracts.cs",
+      "sha256": "2142cb91d935d14256ad16f52425eb7c6ae35ff0b9b87a60a6a7a03b419863fb"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Presentation/INativeSurfaceLeafPublicationBackend.cs",
+      "sha256": "fd59016a08bb1a0d44896dfcce33ecb5762d56967803b74fe2c5a48fc441bf85"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Presentation/INativeSurfaceRegistrationBackend.cs",
+      "sha256": "51ad8e9d3e82e1bfe23965ce109316257291e99458687e20706da017449c7bdc"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Presentation/ISystemPresentationPreferencesSource.cs",
+      "sha256": "ca81760295de7cb249724bfbb310d65744d5df698f4d623ad6bbb08b47341413"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Presentation/ModalOverlayInputPolicyContracts.cs",
+      "sha256": "382c63459dea9a8a99512e37234156dceae1c809a90fad35df46bcc4ba89ed53"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Presentation/MultimodalInputAndMaterialContracts.cs",
+      "sha256": "8deb8e963ec779f4b0262ac258d32d5f90e462fc804dd4719e32b2dd072b5eac"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Presentation/QueryPagingAndDraftContracts.cs",
+      "sha256": "fa2cb94140a77f95872b62d2be465325c52c202b3c86b73dbe7287d49172b371"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Presentation/QueryPresentationState.cs",
+      "sha256": "bd179f63c460fe6e40cffc0de66f37410e771851b0323bd06bfa5eeb3f9d78cc"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Presentation/QueryReadFeedbackContracts.cs",
+      "sha256": "78a90ad2e34495e902aff2134b3a269f548401404f4e90a0f6920c618fc3b813"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Presentation/SharedAccessibilityContracts.cs",
+      "sha256": "c64fd81c62812f834bee16331a9302119e3910322e93d75d1901d732947187e3"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Presentation/SystemPresentationPreferencesSnapshot.cs",
+      "sha256": "35d19377ac64a8a77743ef1b632af2dd13a0ec2d464babb9faf1ef9f379065f3"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Presentation/WindowRegionCapabilityContracts.cs",
+      "sha256": "e8a3bff583543680111d0eef273744454e49eed1864ff4e3a59201ff722d5473"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Presentation/WristControlPresentationContracts.cs",
+      "sha256": "62b1963d0961d05c5a885aac790ca582876b9134f0c10e02094c01998a11b8e6"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Productivity/TaskAndJournalContracts.cs",
+      "sha256": "a51f5249144ba8ce7d9a5485959e59612fa65d07ad246933efdf9c6bc4351e42"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Recovery/FormRecoverySavedHistoryContracts.cs",
+      "sha256": "3edc3f117c2b837c842cbfd88cb0669b7cffd00d667a37859d0deba185c25c74"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Recovery/FormRecoveryState.cs",
+      "sha256": "af88cfa264b1b74ffd6385257e89016f3ff4569734c259080e93e188dc30ecf6"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Security/IOriginalCompoundProviderOperation.cs",
+      "sha256": "5d3cedc4cafa7534759233fd11f8042ad3782039a07104d473537910c6ee0f27"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Security/IOriginalProtectedProviderInterval.cs",
+      "sha256": "4456f0f5e4a85b0077350c09db035684f98130aed2f10dd387ad50762557e35e"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Security/IOriginalProtectedProviderWork.cs",
+      "sha256": "dd5c801f1c85de25f2b9a538101fee696fbd7b0f03a4c07888c1b04cc78108ea"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Security/ISecureStorageService.cs",
+      "sha256": "49c6fb22914deae77a4edb81fb79567f3fc5a7e15f249f015aef3c7573361411"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Security/InnvtSecureStorageContracts.cs",
+      "sha256": "9ca818284fe5617b327555461167cd212780243eaca7654c88cb2fe39dca97f1"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Security/README.md",
+      "sha256": "9ad207fb30a879fb569e517c818e71fac225f3e124027ad7d74f58e9815d54ce"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Security/SecureStorageRequestText.cs",
+      "sha256": "be9490aaff5ed036c7e0d45082342c7a54797ea676724d2b65a2596334cab4a6"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Services/ServiceProviderSelectionContracts.cs",
+      "sha256": "38c5034bede22fac2ab2846e946cc4e8c711be28f7a9abf135c162a92eca2072"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Services/SovereignFoundationContracts.cs",
+      "sha256": "e6580c17c397a6e20a61449dec0832b63ab409be3cbc162b3d98d0272be58021"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Services/SovereignWave12GContracts.cs",
+      "sha256": "c0bac72532227eb8cd5f2952bf25b6ef86c0a01a2eda6c8db06acec3cc188f99"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Storage/ExistingPrivateDiagnosticReadContracts.cs",
+      "sha256": "1b5e7068da9f03cb36887c94775d398c025c7fd252e97e48365fc2cf6e279aaf"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Storage/ExistingPrivateDiagnosticRootContracts.cs",
+      "sha256": "0d0b49676910a55f8497ca0c176a7f964ac2cd5a5f8012f9bdad53142167ec9a"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Storage/RetainedFileHandoffContracts.cs",
+      "sha256": "796f2a65d42b87fb1584299398a3595ee684a629e81d76b5af1c5c6371ff54b3"
+    },
+    {
+      "path": "src/Innvt.Framework.Abstractions/Transport/AdmittedHttpContracts.cs",
+      "sha256": "e5f08fbf8a9130c9f76acf1199ddc89be1a819fd9578c9eafafe19c089964523"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia.Desktop/Innvt.Framework.Avalonia.Desktop.csproj",
+      "sha256": "32a3c925b5b16d732753125dc29595f8a0fcf2f9066826fb77b3af85365091d0"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia.Desktop/InnvtDesktopBootstrap.cs",
+      "sha256": "5079d57cc8a963f94de0a5e0564fcfbe6e51729dd84332ea090f048427a09f2f"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia.Desktop/InnvtDesktopLifecycleCoordinator.cs",
+      "sha256": "a3892c4869299a1d07086a565d4c29c6500ed9481ac782aee0b5e75ec8bb7b3b"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia.Desktop/PROVENANCE.md",
+      "sha256": "64fe7440d0e775cc3de7f3a3924ceb2f5e9e67dc8e8ab115d4d1cd3593a7a956"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/ActionLabel.cs",
+      "sha256": "78f845eba2c1fba8a9c5bb69a77f1a2bb1af3051fda1ad02447bf47358ea6925"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/AdaptiveShell.cs",
+      "sha256": "3d0a4ab8aceb060c42c77a378f0ecc1666efbb0a1a1cb68c892823d85d7a3fbd"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/AlertToast.cs",
+      "sha256": "9b892b44fb3ced9fad4b21d8f5b25ee8781496e19a686a5e43eca5d8df2176ae"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/Avatar.cs",
+      "sha256": "cd83335126c4918e451007b0936d523356c92c1aec71ede56a0f0cf41a037294"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/CopyActionButton.cs",
+      "sha256": "9c99ef05caa4d7fa4929b093ca16af6768a791d9ecf6dac5a1d7b30595a916a1"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/DateTimeField.cs",
+      "sha256": "c597efdd57621990d6065aad24d13b01693e2de49284ed0172ad7fe2aad62ce3"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/DeferredContentControl.cs",
+      "sha256": "82957e211b95a947411a01d149b049c008f38d5bef7de4db73901e283c07325f"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/DialogSurface.cs",
+      "sha256": "f69cc89af2e818cfbaea0db6742d19c32aa90ff1b9d79ced1c56063eff379468"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/ExplicitTemplatePresenter.cs",
+      "sha256": "8370b2ff04587581019b47c5329c71b1bd58a12c64d20b13111a170f1d5e9122"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/FindReplaceBar.cs",
+      "sha256": "4aa081f63241d6c5d11c6b01dc8ed9d9a9e37dbe82086415bf8f133c98bd98f4"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/FormRecoveryBanner.cs",
+      "sha256": "82d9476425672b76844d2fdf9eeba6588ae5be35adea76796b2f6df94bca6358"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/GlassSurface.cs",
+      "sha256": "1dffbb72e010319c003fcd3e48547af13e564eec85abe718d918f66bc3b5f29f"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/IconView.cs",
+      "sha256": "8cfca27542cfc65ddd655486f0c867a22453e1b616d632125ecdc3d99f7265ba"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/InnvtBrandMarks.cs",
+      "sha256": "763cebaef2c6dfaaf58f7a2863d5154f4c39575b873d0955dd2a9303b4a00bc4"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/InnvtSpatialShell.cs",
+      "sha256": "522d1c8ab62abe2f1b95ac0716eded2e43260bd8ab88f53b1155bb989c269a49"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/InnvtStartupRecoveryHost.cs",
+      "sha256": "6bdb0f8f273ceb4d47a3e9ce28660807e5e30d7cf67cf5631ebc0e34f8f193f5"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/Internal/ExplicitViewSlot.cs",
+      "sha256": "714ac84987187bb9395f9dd15be67b9f404c9bc6eda817fc34787fbe75487bcb"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/Internal/VisualAncestorWatch.cs",
+      "sha256": "d0734f7613705994b68e5f1c503ed15772fddaf386e2863d1fced5d79a990501"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/LabeledTextField.cs",
+      "sha256": "4e96688848a9352ae745f1c87dbd3e78ab0482c1caa2c763ec5a34e502753d21"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/LiveTextBlock.cs",
+      "sha256": "be3c0fd693179003b4ecda984efb74137c116868a5f78239a55d082fea99d419"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/MenuContentSurface.cs",
+      "sha256": "25438e7e11b6c7ad1709e1774eb8a744acf193add571d8e7f87039e4124d0a55"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/NavigationBar.cs",
+      "sha256": "2ad43478b2220f83dfc7f4ab3c0aca4d57cda29e205a87a21ab6cfc2d052a33a"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/NavigationItem.cs",
+      "sha256": "5b1589fa873c4d9c31bccb294185814b68a196e7ba6338241ce465e8636edb79"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/Onboarding/InnvtBackupPreferenceStep.cs",
+      "sha256": "2625737ae48e6d642a9aa49bd7279750a23c3a2e5ff911e70ed2852ad79f657b"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/Onboarding/InnvtExpandableAgreementCard.cs",
+      "sha256": "61d3da7775632298b1c9db600b8c54bf42d0a01b37979dafddc9b5cbf24aa8af"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/Onboarding/InnvtOnboardingFlowHost.cs",
+      "sha256": "c2ca90596ea1d728a11ad50cb74ee43fcad8b6bcdb9b02a08f21aa0d93df3e29"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/Onboarding/InnvtVisualWelcomeStep.cs",
+      "sha256": "c4c8d1c00af10d4a923dc7b57a09a98a561a906d919be2f2624cf8f69a833e7a"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/Onboarding/InnvtWhatsNewDialog.cs",
+      "sha256": "f48522b6743a2e34aef8b3382e5c1cf0dc6b0bc6e0f766c402af3f1244fc5804"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/Onboarding/InnvtWhatsNewView.cs",
+      "sha256": "b4f1ceec7de37aa8ae9ac6a6f94cccd20348edc85e531db64771b0b3ced69e1c"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/PasswordField.cs",
+      "sha256": "7e41ec7a9a824cc28dec555db1ddd0e32cd533261ef883d3cb51553ec59392d7"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/ProgressStatusBar.cs",
+      "sha256": "9ab4476d0f3d1bb734fd809fa183646853fd079a87900bf7da5013b40e25aae5"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/QueryReadFeedbackBanner.cs",
+      "sha256": "cae8cb0e331170c26df29ee7409fb226d73d7721f95f89d15ebb3aad8bab98f4"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/ResourceTextBlock.cs",
+      "sha256": "233d371a602aa0f5ecd462e1b179c076d4fdb73d471dc971bbaccb255209d0ee"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/ResponsiveTable.cs",
+      "sha256": "7ef3d473a542bb4c0773e9fc8901d86d9bdbee51dabaee3970e0e97518769f1c"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/SelectionComboBox.cs",
+      "sha256": "c6bea04005d4946fdb22772e9c3ee092ec3489f4a7ae071e75866f0e1502122c"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/ServiceChoiceSurface.cs",
+      "sha256": "cd2d363333886ec09e229e6a67a99204744fb63676b294196499e97c35936cc4"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/SpatialNavItem.cs",
+      "sha256": "3c597370535a5ffc4eb4464f32ac4fb20701d2c24a9e7ad1e2f8540790cb6843"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Controls/StatusTag.cs",
+      "sha256": "d1bbd8ccfd6e727b7c14590c68bf3c093b9d7f3b91ae2c0b1702411c68bf6b5d"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Innvt.Framework.Avalonia.csproj",
+      "sha256": "71f8c80457a9975a39cdb66d7c2ba577f9fd6fd3d6186468aea8e7d0db9d1bdf"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/PROVENANCE.md",
+      "sha256": "d87fc8d9d72fc461255af6c34f456b74c79dc841875c2f2607141bf665de147f"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Presentation/InnvtApplicationConfigurator.cs",
+      "sha256": "ce20d3966f2cd48fb246ffdaf59844f9637b77eed3b8979d3537a36d11897a11"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Presentation/InnvtWindowChrome.cs",
+      "sha256": "a3dca9db273f68639fdff59beb50e493ebe1701c78bffeb74546bc9551fb4346"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Presentation/KeyboardViewportReflowHelper.cs",
+      "sha256": "2250f9a19f7dd2c6ece22522dfc39fccd21e291f546129d253f8911470515198"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Presentation/NativeSurfaceGeometry.cs",
+      "sha256": "bfc71289d246c7c79c4847435744b5cfb607fdea3af8d2c8ae1e4c719f6db374"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Presentation/NativeSurfaceRetirement.cs",
+      "sha256": "7775884ac66f3a073e33418edab7eae297d70dfe57106165992fdd4eea9cd571"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Presentation/PresentationCallbackOwner.cs",
+      "sha256": "fff8c36b76cacbcc1e04867fb761f63f80bbeb8da0f7349f4170f764d7122022"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Presentation/PresentationCleanup.cs",
+      "sha256": "2fba7cccaa0632c83c5ae4d0773242abfb4ac1d5825bcfc1438dcaad5d98cbe3"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Presentation/PresentationCommandScope.cs",
+      "sha256": "87e2c5f9241c6e01cebc82513312817091066e805eeb0ca1f53736d2b2b951d7"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Presentation/PresentationCommandSlot.cs",
+      "sha256": "9684f7bf1334f820a10d3fab4544bb657d688a5846972527af31996b8e66ffa4"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Presentation/PresentationGeometry.cs",
+      "sha256": "1c7bbfd951429a04bdd13d616aa1573fc8244c3a9e70b0cc40d8f308ad81b38d"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Presentation/PresentationSubscriptions.cs",
+      "sha256": "7f50b020033ad940cb876be6522e0c1df521396efb42d9962c03a16501f014a3"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Presentation/PresentationTemplateParent.cs",
+      "sha256": "0884f2c8a93c72a2487bb258aefa4fc1a5fe65f0b6e53f53593cfdb71bfb65c9"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Presentation/PresentationTemplatePublication.cs",
+      "sha256": "f86d362692e1b1a049e1b739f50ea827b6c5bf15679688f7c51ea711e41d6171"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Presentation/SharedAccessibilityVerifier.cs",
+      "sha256": "6a528804e9b8eed39a692497c4a3c073ad21cb19c06a6184a585dff015b35194"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Presentation/SystemPresentationPreferencesPresenter.cs",
+      "sha256": "aff9555324f40817e90cbccb89d1c534459d1a5169f3f33b1ffa44f0288e3a5a"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Themes/AdaptiveShell.axaml",
+      "sha256": "55150bbbf346e846c1cc2c8597f7877ad88040657e183caf726583edb6f43347"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Themes/AlertToast.axaml",
+      "sha256": "2a31871ead88a00a8d8a782df25ecb1b0437ab6553cbe434d4c0267a05bf8f75"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Themes/Avatar.axaml",
+      "sha256": "2f03536e76cf1bf997167feb5886d415c6c1f6588478fec73115a0f53fb6bf91"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Themes/CopyActionButton.axaml",
+      "sha256": "620dcf0b6baa739d5cace4643ed69b8d52939d1e5183327045e482be252fe6a8"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Themes/DialogSurface.axaml",
+      "sha256": "c2a5ab67d1ae8a74ea1032a2ed29475b4586c3a3433d340342e75049ba541d55"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Themes/DisclosureAndNotice.axaml",
+      "sha256": "25f751f7c84d2c311de308fd17f318e219f58abad48bcf445754f6e341a08b27"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Themes/FindReplaceBar.axaml",
+      "sha256": "db568bf6991726054cdddfdcd0804c2cfc57d2cc826cd97048c716f6b3089291"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Themes/FormRecoveryBanner.axaml",
+      "sha256": "c1d4083fbfc9c958ab8bf8aa61eaf0459752685599dccafb105331aa451d4878"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Themes/IconView.axaml",
+      "sha256": "6e65cf8e782a6d8d2ed34ea7c24cb54bec585a4b17134b0d80f7ebcaa4f9d759"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Themes/InnvtSpatialShell.axaml",
+      "sha256": "57a84f7ecc4e2364f9b2d8ec61aad1f8c40ea70fd8387b7e154f82c4914e0f31"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Themes/LabeledTextField.axaml",
+      "sha256": "eef19b7db973b1bfc6d650db75d036230102f64675ed94e00743a6665d12d51e"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Themes/MenuContentSurface.axaml",
+      "sha256": "a63bda546c64fec8ff963736ca14ccc238addfb39c7d9688f3b8e3e43edd2d3a"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Themes/NavigationBar.axaml",
+      "sha256": "0c04380b5240d35049341b49f0f3c016c981224de306e5f7919cd680d8a2fa87"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Themes/PasswordField.axaml",
+      "sha256": "be0efe41032395e5443e7f90cf39f1b7a07b1e31adbc30901b2347306cf1cd88"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Themes/ProgressStatusBar.axaml",
+      "sha256": "6f9f9a3fb37c39beb9a65c4a83e0925294f5f67523428206bf55632341a68e6a"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Themes/QueryReadFeedbackBanner.axaml",
+      "sha256": "9c54def4f77a2b28030829b800178a1a3e471d4d38a74915478a1cc00bf13765"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Themes/ResponsiveTable.axaml",
+      "sha256": "8d7477db5a927553795aef933fb50e99f9849cf20bc00503f10b3f94bf9d5b71"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Themes/ServiceChoiceSurface.axaml",
+      "sha256": "8db7463248af428638947ee7447143ab6b768ffa0711bd1c1f33f40f4a54404f"
+    },
+    {
+      "path": "src/Innvt.Framework.Avalonia/Themes/StatusTag.axaml",
+      "sha256": "4e308555a1e5212c3131452043b22d35a672ccb755b4ddb4fb9fe41ce4e3ff3e"
+    },
+    {
+      "path": "src/Innvt.Framework.Calendar.Core/CalendarBrowseProjectionHelper.cs",
+      "sha256": "15533a5cd2ba1ef3928aea2836ac417c7001bd5625aab731c9821efdc193f648"
+    },
+    {
+      "path": "src/Innvt.Framework.Calendar.Core/CalendarBrowseState.cs",
+      "sha256": "ef4ae4c98787fceb91a0e8bc2f187b078c8026a4b0f09f595771e9f3224bdda9"
+    },
+    {
+      "path": "src/Innvt.Framework.Calendar.Core/CalendarCivilRange.cs",
+      "sha256": "e7b787743db2ffe4c2bba9d812c8ffeeb49149840ec3ffdf1b803385b7b417db"
+    },
+    {
+      "path": "src/Innvt.Framework.Calendar.Core/CalendarCivilRecurrence.cs",
+      "sha256": "d72804b7e5dec0b5665a5265a08e03d10165f75c9ab5503b0ab4b284c8393799"
+    },
+    {
+      "path": "src/Innvt.Framework.Calendar.Core/Innvt.Framework.Calendar.Core.csproj",
+      "sha256": "05e332cbe839895150fa01672887a019775efcbafed1014f02ced89502ad0bc9"
+    },
+    {
+      "path": "src/Innvt.Framework.Calendar.Core/PROVENANCE.md",
+      "sha256": "a2ecb9dee0575d1fbdf990578938b4585da7f0207b9945411bd79e262a8932b9"
+    },
+    {
+      "path": "src/Innvt.Framework.Chat.Abstractions/Innvt.Framework.Chat.Abstractions.csproj",
+      "sha256": "35f56d434a2169c856b13f2ea6769d5205436f59017336c73cebbe6702a8fe75"
+    },
+    {
+      "path": "src/Innvt.Framework.Chat.Abstractions/PROVENANCE.md",
+      "sha256": "944ca0ae9b4d25828b668df86fdbef552e81bb4a145f4ef059485e6bba41ba97"
+    },
+    {
+      "path": "src/Innvt.Framework.Chat.Abstractions/PeerChatCallSessionContracts.cs",
+      "sha256": "675db76ca23ed0dcde7fe6168fee9500d6f080573b183529257535f92ee3b60d"
+    },
+    {
+      "path": "src/Innvt.Framework.Chat.Abstractions/PeerChatCallSessionPolicyEvaluator.cs",
+      "sha256": "0e3faf1ae35b96921a5a5659a70823893afd42ff48d6f04f2f1f1479b458a6d3"
+    },
+    {
+      "path": "src/Innvt.Framework.Chat.Abstractions/PeerChatExtendedContracts.cs",
+      "sha256": "eaf5fad0b5c824373989370ff26def0b73d3aeccccafed0571cad3f13a3f0f8a"
+    },
+    {
+      "path": "src/Innvt.Framework.Chat.Abstractions/PeerChatHistoryContracts.cs",
+      "sha256": "144ddd083c2ae1dbe3a627c65bf0812e900229e5b19991d9c438a778ab0928f1"
+    },
+    {
+      "path": "src/Innvt.Framework.Chat.Abstractions/PeerChatInputFormats.cs",
+      "sha256": "c49c2f1f5ffec2df2cdd975f16a3ae15d9ee8f356fbe464db9a6ac5c9e111935"
+    },
+    {
+      "path": "src/Innvt.Framework.Chat.Abstractions/PeerChatPolicyEvaluators.cs",
+      "sha256": "5f7bef529e18168476f38714555bfff984d7d8d21fedc433ab932e0e18cd96bd"
+    },
+    {
+      "path": "src/Innvt.Framework.Chat.Matrix/Innvt.Framework.Chat.Matrix.csproj",
+      "sha256": "9ed34bdd681987876e548689141783e823f7b89fa4e3cb680acc35f50e1290a0"
+    },
+    {
+      "path": "src/Innvt.Framework.Chat.Matrix/MatrixAdvisoryRegressionGuards.cs",
+      "sha256": "5a79a543859fa2bed79f879525bfc29dd5f22fc572d415f97d3291fc6b19ccd5"
+    },
+    {
+      "path": "src/Innvt.Framework.Chat.Matrix/MatrixOutboxReconciler.cs",
+      "sha256": "23595ba78c2013cf51041fdd85066d1bc7dae6426a48713f5cc937fe33d047d1"
+    },
+    {
+      "path": "src/Innvt.Framework.Chat.Matrix/MatrixPeerChatSyncSource.cs",
+      "sha256": "706064743510664fa54fb9ce21cd715396490282935e691682dcc27cf5628b7a"
+    },
+    {
+      "path": "src/Innvt.Framework.Chat.Matrix/MatrixSessionPorts.cs",
+      "sha256": "665dcd1645374e5e648cf3771c0002deae0c44dd0a840be1e68dd1391c8b6bae"
+    },
+    {
+      "path": "src/Innvt.Framework.Chat.Matrix/MatrixTextMessageSendContracts.cs",
+      "sha256": "30aafd8c4f082ecfb8459ca3e4128a3653e6d19e4deff87eb00213005966c20c"
+    },
+    {
+      "path": "src/Innvt.Framework.Chat.Matrix/MatrixWireClient.cs",
+      "sha256": "1943bfacaa03937521bb18cb747cddffb7bef028d85a1aa334cf1a38d35043d8"
+    },
+    {
+      "path": "src/Innvt.Framework.Chat.Matrix/MatrixWireCodec.cs",
+      "sha256": "2af5f5dfc00b19e5522465d6411bf9ab1fb153345423d98132132ea5f70a4a2f"
+    },
+    {
+      "path": "src/Innvt.Framework.Chat.Matrix/PROVENANCE.md",
+      "sha256": "532afd0e46d45466fd27787698cbc39d599ab34efbcd129945bf791e4152adbe"
+    },
+    {
+      "path": "src/Innvt.Framework.Contracts.Avalonia/Innvt.Framework.Contracts.Avalonia.csproj",
+      "sha256": "3103596685aae4be1366d5a48cfa74051fb95f4259dfed09a9ca487a37fc208d"
+    },
+    {
+      "path": "src/Innvt.Framework.Contracts.Avalonia/InnvtOssOnboardingView.cs",
+      "sha256": "c7ce23713754886ca285c76ec0873cf2e66a72404e929f63795bd3e3c079ea57"
+    },
+    {
+      "path": "src/Innvt.Framework.Contracts.Avalonia/InnvtOssShellView.cs",
+      "sha256": "22709f621a65f0eae9d2551a946b155c4390812a90f31079ad3a8b040d088709"
+    },
+    {
+      "path": "src/Innvt.Framework.Contracts.Avalonia/PROVENANCE.md",
+      "sha256": "0c5b9c906c345e25c73821cf19fd7a27e389ffe150181c644a3850c1218bd017"
+    },
+    {
+      "path": "src/Innvt.Framework.Contracts.Crypto/BouncyCastlePqcCryptoProvider.cs",
+      "sha256": "c1e162396e5b91914fa02f169f245eedae6e5b1f4e51ad98a7a5151238b36cf1"
+    },
+    {
+      "path": "src/Innvt.Framework.Contracts.Crypto/IPqcCryptoProvider.cs",
+      "sha256": "3186ad29e1fcd5df442cba6786ae23c3cf10a2064ed39620ba19f6d3f6491241"
+    },
+    {
+      "path": "src/Innvt.Framework.Contracts.Crypto/Innvt.Framework.Contracts.Crypto.csproj",
+      "sha256": "be2c744ca39131a0ffbe0b1e335177d142390680d4a752b64dc5fac4ad0a5586"
+    },
+    {
+      "path": "src/Innvt.Framework.Contracts.Crypto/PROVENANCE.md",
+      "sha256": "adee1e29bb503aeb7bf4fe333e4e1fa1b36674066c01cf6da742248aaa86bb17"
+    },
+    {
+      "path": "src/Innvt.Framework.Contracts.Crypto/PqcCryptoServiceCollectionExtensions.cs",
+      "sha256": "3ddca6a2301513aee6fd5f308b2857fa183cd7a9987fb3cefa692c901ac1d206"
+    },
+    {
+      "path": "src/Innvt.Framework.Contracts/Ai/IContractAiRuntime.cs",
+      "sha256": "096a5c43c65c80da53c8c756f75d360ba4e6bee6148e150b1b3d428991d0ebf5"
+    },
+    {
+      "path": "src/Innvt.Framework.Contracts/Identity/InnvtContractIdentity.cs",
+      "sha256": "d9d80f1965c55c7620993253a6e60f2a2607d0316587f98a3c90538226076f55"
+    },
+    {
+      "path": "src/Innvt.Framework.Contracts/Innvt.Framework.Contracts.csproj",
+      "sha256": "e65e1fb9360e04c83a3717d9914cdfd18db17dd6bf27835873d3ce84543bfad2"
+    },
+    {
+      "path": "src/Innvt.Framework.Contracts/Native/ava.h",
+      "sha256": "f2a25b3eb28680fa637385166370b5a77bca33922351ddae1b0b5e6ade420f1b"
+    },
+    {
+      "path": "src/Innvt.Framework.Contracts/Onboarding/InnvtContractOnboarding.cs",
+      "sha256": "e7aa25426db3d5c07c609340887a234fb3f9a737fe818b9139d130dd9481a889"
+    },
+    {
+      "path": "src/Innvt.Framework.Contracts/PROVENANCE.md",
+      "sha256": "b22380fb28dec7e2dfd843652dab1db991999dad9609d9d94cd7e1c009b854a1"
+    },
+    {
+      "path": "src/Innvt.Framework.Contracts/Security/IContractSecureStorage.cs",
+      "sha256": "239a6d17242f4880b097d2666905df1c070ef1377563e22b2bef89db6a8ba0a2"
+    },
+    {
+      "path": "src/Innvt.Framework.Contracts/ServiceCollectionExtensions.cs",
+      "sha256": "2739a9c6f20e23b28904f48e89cd095cbd57507e3222c580f499cbb353690334"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Archives/PROVENANCE.md",
+      "sha256": "94198679bc3b6f0cfbcf290611878a44852582dd8ef4ae8288d40136cd7cae40"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Archives/PasswordContainerFormat.cs",
+      "sha256": "f2ed63a5ea79eadd3d2061dc195aa2fc3c48ea827b50220f33721672aeba3fcb"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Archives/PasswordContainerOperation.cs",
+      "sha256": "de4c2da5c6df71c22e289df0b8eca061772cbd9e0efe3c7a5d3b58ad2c47c86e"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Archives/ProtectedContainerStreamTransfer.cs",
+      "sha256": "be775dcd515e38a7bdc6f43e81a30d459fa71b5ff5e593fda8cccc5a64ffa3ab"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Buffers/BorrowedArrayComparison.cs",
+      "sha256": "0b0ff71ce993a984c11f89246c90dac7eb11b320dea6069c8ee203f15c030b36"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Buffers/FixedCapacityByteBuffer.cs",
+      "sha256": "a9aa74a1e3404abf3dc4c69102f43894e4d5b6d3eb8c6b86b03f36761a631e37"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Buffers/FixedCapacityByteStream.cs",
+      "sha256": "943e817e7d080ece2fc33d07f7e16453526349eb4736e592158fcf5237b6d0b5"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Capabilities/AssistantResult.cs",
+      "sha256": "8b0343692a73c28b01025a95ef38aa0d18a3257aa056609e932031653bb947f7"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Capabilities/AssistantResultStatus.cs",
+      "sha256": "b37f02c169c0f2b23b23d9feb2b066d7fd1d5cf6b11c369cea651387ac60925f"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Capabilities/AssistantSnapshot.cs",
+      "sha256": "f63699f1d29ea67ca17efa2076db0ea3300fbbcf3fc7bbfe339449267789cb4c"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Capabilities/AssistantSnapshotChangedEventArgs.cs",
+      "sha256": "5b70a0564e93a04283db8bcd12ce126492f98cd51402189734e262667f4baf58"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Capabilities/AssistantState.cs",
+      "sha256": "aeb27852cdd5a3fd4632347326386a6f2e666294eb1348219737db3825f03853"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Capabilities/CapabilityAvailability.cs",
+      "sha256": "172332fedbc9a755123c38803364076cd364b3dbf0d06530f55385dbfcc6d088"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Capabilities/CapabilityDescriptor.cs",
+      "sha256": "13497a2463075cce3b3a0c42a98843ff9d46bb656cb48af706aeb4df42db8f2e"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Capabilities/CapabilityMessageKind.cs",
+      "sha256": "a254ab6b392188d0f2a57b7c56149f4d903c8f748b2a9de204831ccebdacc098"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Capabilities/CapabilityRegistry.cs",
+      "sha256": "0d43eb6f287f1153b5f04c09235fcb1579b667b9af5d50edccfe08acd45de386"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Capabilities/CapabilityResult.cs",
+      "sha256": "36ab8633df6c72fbdfd42bdf36e28f08b330849267ac3bdaaf08430193d655e9"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Capabilities/CapabilitySession.cs",
+      "sha256": "cfbc60a794eb401abfebac85b2ea360ceeec7140e9c5156c8dbfebece902f7ce"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Capabilities/DelegateCapabilityHandler.cs",
+      "sha256": "42bc889a7b7044040878050d3bd1cb10e818ae6f44e32ab9c79fc929fa2d22c9"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Capabilities/ICapabilityHandler.cs",
+      "sha256": "a185e6ff3e47de155ccc2038b60fa45bfaa75a40aacd1bf9d57e066966eb03d5"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Innvt.Framework.Core.csproj",
+      "sha256": "ad5bd250e67796c48319136282109862538b643a9e4f9e31c9f64ce5a47b6ad0"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Layout/AdaptiveLayoutBreakpoints.cs",
+      "sha256": "62a218c3928d6a2aee8d322d732dcc7cb0b9101eb1da6bb769bc234a7c53957b"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Layout/AdaptiveLayoutPolicy.cs",
+      "sha256": "81461e011f3ca38212b192754249ed78d57d176a0a0a941cf8ebfd294ec2c66f"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Layout/AdaptivePostureNavigationPlanner.cs",
+      "sha256": "c1b26ccde96c0d175bebed8269a1b1a8b4d577c261446c845c6f2f86f1e38ef0"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Layout/MultiDeviceContinuity.cs",
+      "sha256": "0786fda649ba0691db65acc47afa9ac4fb4fd2def0d69e222dfd9df599e96a6d"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Lifecycle/AppLifecycleTransitionCoordinator.cs",
+      "sha256": "5fbf78c323ca30f2df34dab1672c5aa761a34fd67ab185c5208c43c277ee97f6"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Lifecycle/AppUninstallPlanner.cs",
+      "sha256": "48487f1bc26d482f6221de8830f2c3ae57bcf091034a6e65743b23de7a9cf0ac"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Lifecycle/AppUpdateManifestEvaluator.cs",
+      "sha256": "33134e55d18bb1e6c4cd782d64ecf87088ed30a079496cbe51047403e4c0f4a5"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Lifecycle/ContinuityTransportRoutingCoordinator.cs",
+      "sha256": "140b5766f8ce9ceec5fc2349fa5d9e36154426c808b2525e5fe729dc5ddafb4a"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Lifecycle/CrossDeviceContinuityHandoffCoordinator.cs",
+      "sha256": "5fb0d3ab76059baf01845eee80ac6d4cea1579bbf2a302a9e92fc123f37be345"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Lifecycle/DesktopShutdownDrainCoordinator.cs",
+      "sha256": "189aac9a5e5ab0d1639152de960ac23d2899e31c66be6a24ef68878ae6cace94"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Lifecycle/StagedCellCustody.cs",
+      "sha256": "db5a0284bd28e0695d89c69be5bf8042619028a51de78ff663bbfcce2fd2180e"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Lifecycle/WorkspacePrincipalLinearizationCoordinator.cs",
+      "sha256": "78a2e856189452c40e5b9abc3aa293682daea3703570b43ff3a4e92f36faf36c"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Lifetime/AndroidNotificationColdAdmissionSupplier.cs",
+      "sha256": "925dd95013b8290ec7fe41080cb6cabad26e42636e7f05d4bf5f6a85222bd1da"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Lifetime/CanonicalLocalInstanceRoleSupplier.cs",
+      "sha256": "f40708467eebf758c320931b2edc11002710fb42df402bc1c18ed5ffa6d16c95"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Lifetime/EncompassingPreludeOperation.cs",
+      "sha256": "a0e330ab20467f8abf099758a8ae35ca2a2dfcb7e18f9cb195aad6770869d815"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Lifetime/InvocationMarker.cs",
+      "sha256": "71d8500276a9088773d256faeee9f8151ddd7b8d6c1c13ba4f7336b8ae0bfb1e"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Lifetime/ObservablePublication.cs",
+      "sha256": "6a9bd8230f215c0196553946486948a2cca53fa483bd263526337cd7d4eb225d"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Lifetime/OperationAdmission.cs",
+      "sha256": "277981a2afb74f1ab876f02f9f3f57606ea27dd39079e9ad26c27addf8660778"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Lifetime/OperationLocalExceptionKeeper.cs",
+      "sha256": "6e6c4737f27f98fe9465f6987b2305aad86660603c4aceae36d398a8542df988"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Lifetime/OriginalReleaseAttempt.cs",
+      "sha256": "d0cd0a83f77a3f58a15a5034e5aed62c0fc7c47e6d508c8b1cac57324060886f"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Lifetime/OriginalSynchronousLoopProducer.cs",
+      "sha256": "ae108c216db2ee1188adeb65c4ce74fc8ab34e39db20fc37c9c8879f7dc3e75e"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Lifetime/OriginalTaskAwait.cs",
+      "sha256": "751c8e6f1b4b7f46e4de65b58610618d8e9a9eaf178492e02aa99b6468056d1f"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Lifetime/PresentationVisit.cs",
+      "sha256": "cadf1fd8299a312da752264d5180bfff0bf3b661d14432ff065dc2b6d3d44304"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Lifetime/ProcessProfileLeaseProvider.cs",
+      "sha256": "59d39c35f0c246e0d22e355a5c3006712b8e5f698563d7984dd60bfaed56b9b5"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Lifetime/ProfileLeaseFailureEvidence.cs",
+      "sha256": "b257dce73a905aa7643eda1037f3e43d93837c973a72c84a8d3b75de72a4b56a"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Lifetime/ProtectedProfileAdmission.cs",
+      "sha256": "c8058b2b36703d1ed6c5dc9164847f6426ef20ab605ad1f2962a2f8d9caf9941"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Lifetime/SourceSerializedObservablePublication.cs",
+      "sha256": "a9c90562ee3bae6401e55a39a4bb42915844c3ffb2b34a583938ad093e6478e8"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Localization/CommonLocalization.g.cs",
+      "sha256": "f3e3951bd4ed5b3eac73e1775952c4b7f9096e8e6b95092adacb697dad2f817e"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Localization/IntegerPluralRules.cs",
+      "sha256": "0ae64702657ef64f2a2a4f39b20f57bec1b6c22ca215ad0c50f40690426446fd"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Localization/LanguageTags.cs",
+      "sha256": "3be6d61cf11af65b52b5dbf8a35708383095a477d5d2344d467307c13a1f2754"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Localization/LocaleFormattingContext.cs",
+      "sha256": "1bbb635e96fb163b2efc31d247dec8923f474670d2c96fdb2e2d65ac478fca36"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Localization/LocalizationCatalog.cs",
+      "sha256": "43f82e949cffeefb64e28173891646751e7028c859eb55ea40125b182f440191"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Localization/LocalizationComposition.cs",
+      "sha256": "d37e1f9cefe620625e5c0f3e12355f665c1dec9e2e78bf0c75a6701e359be485"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Localization/LocalizationPolicy.g.cs",
+      "sha256": "5ed1f4420f827c8f53dcbabb00976fc075edcff1cee0c22d529cdc62c0f962c3"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Localization/LocalizationSnapshot.cs",
+      "sha256": "834e8f2775dee168b032c3b19018c5a3f2148d018be7b0621a847eb57af3b5cd"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Localization/PROVENANCE.md",
+      "sha256": "df1a733080e6552292059b1b7be580359e8655ecf8909903a72aa6c41b87b447"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Localization/SafeTextFormatter.cs",
+      "sha256": "50ec5cad4b39d8ee45297a1aa079a57d33f4cb85c0e92fffc40ed4f09543b38a"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Localization/ScriptDirectionHelper.cs",
+      "sha256": "b1ea926619925af58a985eb49fc7eb6673db0cf9ffc6ee1a3f97ada741581bfb"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Localization/common.original.en.json",
+      "sha256": "401e2eb7eabe758b1e9ce6b0df7fdb83fbd3e8c090f6743bea97553790ae12c5"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Localization/common.original.en.json.license",
+      "sha256": "a98ff54256f5be214c5c2153a28590f554a177decb8464c832a504146e1a14fc"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Localization/localization.policy.json",
+      "sha256": "0cc610953387006ac05e11d5f9d12402ff6da9b80dd64f0285a352b1f217b381"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Localization/localization.policy.json.license",
+      "sha256": "61f2297be3f06a44f3154fb816201ce436338e8f0f62a57b6f7ad634a62ee463"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Localization/sources/cldr-46-scriptMetadata.txt",
+      "sha256": "695d98d0b4195499e9136b9446f485d1d62584a0f8a5c186abfd30b419d1cb4b"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Localization/sources/cldr-46-scriptMetadata.txt.license",
+      "sha256": "7bb589f36358f473889d128eedad822980b257b3f95163ee2ec9e3d88d811acd"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Media/SupportedRasterHeaderAdmission.cs",
+      "sha256": "daa14b7f0795ee3f339cf834108cd770b94958ac11827f35071f69547fec0450"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Onboarding/InnvtBackupLocationResolver.cs",
+      "sha256": "570bc6143231c36fad4ff87bc86c012144e8aec911abcba4c53a56a6a213cb4e"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Onboarding/InnvtOnboardingStateStore.cs",
+      "sha256": "c986d9dc1516099d1e88caa84e0f6cafe472c603b39ba8f35c39579b4a7e83c5"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/PROVENANCE.md",
+      "sha256": "c175ee113d4addf4f67a696c860998febb18eaf51f879443e7bf92eb3c76bb6d"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Persistence/ConditionalDocumentTransitions.cs",
+      "sha256": "9b402f79f135e70b932001ee6ed6bc676e5f4aff428165cf94c05f5dcdea482f"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Persistence/OwnedConditionalDocumentStore.cs",
+      "sha256": "a65efe6777b75eb45dfcbdbe52d33927ccd763a4cb41fd96ec661e63b56fa2d6"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Presentation/DesignTokenBrandOverlayEvaluator.cs",
+      "sha256": "ae74914b79b026e78683bd38bd7dfa4445c4a22747bbd8b11589ae9e82156b9e"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Presentation/FigmaCompleteResultReceiver.cs",
+      "sha256": "5208d52cf8f687fe304caf0d5d825e32b6acde7a2b4543092d6fc75db2468f1d"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Presentation/GlanceProjectionEvaluator.cs",
+      "sha256": "b31e37d2e932c34240087d10c99c25fe63cb6925b29d337423652293d53e480b"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Presentation/HighContrastPolicyEvaluator.cs",
+      "sha256": "013ee8e2cd3417f160ee0310c4d9ed3ad26642b1c009c88dc0cade48d721518a"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Presentation/ModalOverlayInputPolicyEvaluator.cs",
+      "sha256": "917f45426347e9ad7aba890e00f52c566b0923847435d33514f2538a5d1bcc45"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Presentation/MultimodalInputMaterialResolver.cs",
+      "sha256": "c77da99f32e2e7c6e30ff23b0d94fc7a17b78b4d278c0ee73451f4f29b1252f5"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Presentation/PresentationEffectInputs.cs",
+      "sha256": "88d6e4f7f351aa3be01ec05e9f4cf5f4cb65943bc54d85f69b29aeaf0d03dc7e"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Presentation/PresentationEffectPolicy.cs",
+      "sha256": "6f395bffd3238125e7e3b6eeede03c785ad510aee4d046da526f86c4f16f5999"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Presentation/PresentationEffectState.cs",
+      "sha256": "6ec6a0b3f316c831b154471463a7862edbc9fedfcad567196d0477dd36010c33"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Presentation/QueryPagingDraftCoordinator.cs",
+      "sha256": "a33421cf6675628091e940bc4183b04698b27958fe3349e2958d82da65584d8b"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Presentation/WristControlLayoutPolicyEvaluator.cs",
+      "sha256": "7f9483d300ffc406227bc5ea0a665c223161baafe8e7fbdde163e59cfde34952"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Productivity/ProductivityWorkflowCoordinator.cs",
+      "sha256": "6741430bba51e0cbe1694b97921de6f0d3199055d21fbaf08325b7ad4458979e"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Protection/InnvtMasterKeyVaultSecureStorage.cs",
+      "sha256": "2989eda7cfcf53c4759212447d2018f4011d82d22ceb347c0f8363c2d87d02eb"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Protection/Local0600AesGcmVault.cs",
+      "sha256": "faaef2d52fc676e1dd2ca1f000e1a7814d69a20dc6f6f7c89ebd44badba3ab7f"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Protection/PortableByteProtection.cs",
+      "sha256": "ccde2dcaf725e716a4aef8401c04e4c959dea01fce107a235cebece303e7e483"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Recovery/FormRecoveryNoMainDisposition.cs",
+      "sha256": "02c5fbd68eb2254643dbbe05674a094d30dd702497d01e0a08f694ed8af80fa7"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Recovery/FormRecoveryOwnedHistory.cs",
+      "sha256": "d5b7fc2f30dada8da7393f6240e7c8d791ff739f208edf51cec96bb91eaeb859"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Recovery/FormRecoveryRetentionScope.cs",
+      "sha256": "2e784e981e8c6853cf2fde4df81d84bf213d4c003362502196bfabd6fbe84279"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Recovery/FormRecoverySavedHistoryResumeHelper.cs",
+      "sha256": "6ed2cf53c51111dd41b0397bbdd776c4d62f19a0fd5ae6e655fbefe45e5cdd11"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Recovery/FormRecoverySession.cs",
+      "sha256": "7a26dae53e514ffb211137044c458450bd52637a7fe211c63a22da115d4b01c1"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Recovery/LegacyKeychainMigrationCoordinator.cs",
+      "sha256": "536f254f4078e9c69f35744b70198e6407351575c141ff7efb507e88097eec6a"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Recovery/OriginalActionWorkEvidence.cs",
+      "sha256": "0c422869abb3c4b93f3dfccf2fc82f5dc1c7d8ed2d9c9df15e0210e21fb4fa58"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Recovery/OriginalCheckpointCoalescer.cs",
+      "sha256": "97841d23b337d87059ffabaae31598e0708fb5794a5fc4499ce41947cab89899"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Recovery/OriginalColdProfileBaseline.cs",
+      "sha256": "a008e5d0a5228128c8310ea25e7dce33178544e3755bbf53e9bd7bb19c1751db"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Recovery/ProfileArchiveCoordinator.cs",
+      "sha256": "48a384d0cfa2c6743b09f57e5c2f9a7f502ba2d9464016faaecfe978d9032f26"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Serialization/JsonStructuralScanner.cs",
+      "sha256": "781c40ad50c76ce545b9a8477dd162d2b35dcd7beb52490076d44e56d86e3097"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Services/CorrespondingSourceArchivePolicy.cs",
+      "sha256": "11d6b894b043c9a0137a70c291f04f75b5338a68e9100dd6185fae68bc7f9895"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Services/ServiceProviderSelectionValidator.cs",
+      "sha256": "a51e2e23aa44a5f7a8a5818e1a6d62dc83239665647661019a81936b47445be6"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Services/SovereignFoundationEvaluators.cs",
+      "sha256": "58f63c7785826108a7aaa4678ee44c0a33015437c29a57f64a5cd5aaee7dce83"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Services/SyncCursorConflictCoordinator.cs",
+      "sha256": "7e6add1c6aef8840231f98af5f1d26c067cee3f45288588e4b4fa2514d08eeff"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Storage/ExistingPrivateDiagnosticRootCustody.cs",
+      "sha256": "fc5f762c38bdd36d87491e1b05774320d7f9052f101a0a65dc0c61c7826ef6cd"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Storage/RetainedFileHandoffCoordinator.cs",
+      "sha256": "b509519738e5377fd555800b4832de3041284029a8336d51749172cbfdc6656c"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Storage/RetainedFilePlatformAdapterPolicy.cs",
+      "sha256": "db6e317552c81a279cf0dbd5b303e33632f26cf62bf824b163e9012a002a12bf"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Transport/AdmittedHttpOperation.cs",
+      "sha256": "cf2bb36001f01e92d35496f7265545bfc86e9c314cbe029b154cfb55587c6d12"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Transport/AdmittedHttpSession.cs",
+      "sha256": "3d95945e888cadb427461073f76377268648fa87a9768d1a51d4b06fe9893f1a"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Transport/HttpWorkEvidence.cs",
+      "sha256": "1a67119518a630ba11d9b10588cad487e4a424080c2f3cef7659fe36a73f68bf"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Transport/ObservedHttpResponseAdmission.cs",
+      "sha256": "71646cc22b8ef05a4ee3448537298a284cf381ffb780926dd6d8adcf14f97a14"
+    },
+    {
+      "path": "src/Innvt.Framework.Core/Web/AbsoluteWebAddressAnalyzer.cs",
+      "sha256": "7bb81bf6ce2fea1e0c95b69c2340f0e0fd77dec0e03e72c77ca21bf597cde341"
+    },
+    {
+      "path": "src/Innvt.Framework.Design/Design/DesignMetrics.g.cs",
+      "sha256": "f31bd936130e013e425c3bdc61df28d489b1b46a75c095b4d23730dda28e9b95"
+    },
+    {
+      "path": "src/Innvt.Framework.Design/Design/IconGeometry.g.cs",
+      "sha256": "5799c3d38997c86b2c43fd8f64b7fe2395624e5ee9ba9ba9dc906a700bc80870"
+    },
+    {
+      "path": "src/Innvt.Framework.Design/Innvt.Framework.Design.csproj",
+      "sha256": "5421e7665f42af387dbb0f8e1e4adab7fbca2d5d03c66f310cbdcf0268625873"
+    },
+    {
+      "path": "src/Innvt.Framework.Design/LICENSE",
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+    },
+    {
+      "path": "src/Innvt.Framework.Design/PROVENANCE.md",
+      "sha256": "623c3340630af0d0345e15c6e9884ff1df84d69bdca807e2e4cd53b97df8a131"
+    },
+    {
+      "path": "src/Innvt.Framework.Design/Themes/CanonicalControls.axaml",
+      "sha256": "45de3f2a5d34d61459167efb24beab4e8b4056b567476a8dc744afc9d7459a78"
+    },
+    {
+      "path": "src/Innvt.Framework.Design/Themes/CanonicalMetrics.axaml",
+      "sha256": "73fe89c3356d0fec0a16e44cec10765e81028cb11c2f0eba587f8768c6f4605c"
+    },
+    {
+      "path": "src/Innvt.Framework.Design/Themes/DesignTokens.axaml",
+      "sha256": "e46d4ea6bf94df9c570a927bb8acbbbb89f3b32ac2bc7889600eb9d7e3fb1f7e"
+    },
+    {
+      "path": "src/Innvt.Framework.Design/Themes/FoliumBrandTokens.axaml",
+      "sha256": "a75d63d28dfc39467fbc21481ff96ebe2b79620cddcd002fed8da2e36fd54b4f"
+    },
+    {
+      "path": "src/Innvt.Framework.Design/Themes/GodhaBrandTokens.axaml",
+      "sha256": "0391de853b61623c8d80b94a05dde574acb07ca4ab1904f58209dbd33a6fdee5"
+    },
+    {
+      "path": "src/Innvt.Framework.Design/Themes/InnvtTheme.axaml",
+      "sha256": "3821c54c971f81c5e2ae5d5c988d4f55be31aa7ddc3556349cc635734c3c2673"
+    },
+    {
+      "path": "src/Innvt.Framework.Design/Themes/PalmaBrandTokens.axaml",
+      "sha256": "dd2f0cfea3720edfbbf9b174e1cdc67a1c93d544109bc6699427ac5ee88bf395"
+    },
+    {
+      "path": "src/Innvt.Framework.Design/Themes/RashtreeyaBrandTokens.axaml",
+      "sha256": "ef4cdd076144edaea0398297440baebe2469e3e97aa1ebd026751bdd75019c59"
+    },
+    {
+      "path": "src/Innvt.Framework.Modules.Calendar/CalendarPresentation.cs",
+      "sha256": "a727b555f76dc77f9251a0f716d02a207e9f04b878446679796f5d0b2f2f3235"
+    },
+    {
+      "path": "src/Innvt.Framework.Modules.Calendar/CalendarView.cs",
+      "sha256": "357e72a644a224410771bdfe7c707aaabe9f58c4f7f32932c2835bab787fe4ab"
+    },
+    {
+      "path": "src/Innvt.Framework.Modules.Calendar/Innvt.Framework.Modules.Calendar.csproj",
+      "sha256": "0c94dc21d8a1aa3687af1f81ac8c89402e4828c5a17dc7c59ba0570c2a0435ca"
+    },
+    {
+      "path": "src/Innvt.Framework.Modules.Calendar/PROVENANCE.md",
+      "sha256": "7e9bc7a59edbc1afcd0349da523ebbf4a251d48d96d8df7e7e21c47d9ec7cdbd"
+    },
+    {
+      "path": "src/Innvt.Framework.Modules.Calendar/Themes/CalendarView.axaml",
+      "sha256": "dea1414073df42b251e3a511da8fe45f5a5e5af437e6dec03125e1aef87d051f"
+    },
+    {
+      "path": "src/Innvt.Framework.Modules.Chat/ChatPresentationItems.cs",
+      "sha256": "50c9a48313750e593e89b0bcbc28c378a408333668981ef5cfe451cb7297766f"
+    },
+    {
+      "path": "src/Innvt.Framework.Modules.Chat/ChatPresentationLimits.cs",
+      "sha256": "e3415b77054f3e3fe4787f9de3dbd0a0c2c033292dbcb5ec5c47db6f20b70cd8"
+    },
+    {
+      "path": "src/Innvt.Framework.Modules.Chat/ChatPresentationObserver.cs",
+      "sha256": "37fec20041d886461d0febba90d64bc09396e1962505b8342cec6e58cb689230"
+    },
+    {
+      "path": "src/Innvt.Framework.Modules.Chat/ChatSnapshot.cs",
+      "sha256": "eb57082645d476172cef16aeb5d2d16baf840cdfe85d88f8065050a7054a1719"
+    },
+    {
+      "path": "src/Innvt.Framework.Modules.Chat/ChatText.cs",
+      "sha256": "411194b733000e39eb4dc20105e1af50a057c39afd4e71847d60b99707ad5828"
+    },
+    {
+      "path": "src/Innvt.Framework.Modules.Chat/ChatView.cs",
+      "sha256": "6dff7c0a92198f79ed9305d2c73112007727a0483d8c61b44ddd07bf52f951a0"
+    },
+    {
+      "path": "src/Innvt.Framework.Modules.Chat/Controls/HarnessReviewWorkspace.cs",
+      "sha256": "43b7738a99b9e229f24d6c104539dd66958c79a472403b1782a3581389ba0976"
+    },
+    {
+      "path": "src/Innvt.Framework.Modules.Chat/IChatPresentation.cs",
+      "sha256": "7494612b6d32cdfbf625a7df7c8b00882489ab57693084ef6216d67da05b98bc"
+    },
+    {
+      "path": "src/Innvt.Framework.Modules.Chat/Innvt.Framework.Modules.Chat.csproj",
+      "sha256": "fa37ddaf77c879f50c261d06f167577431d90f89c1ff5c0face972c096345d1b"
+    },
+    {
+      "path": "src/Innvt.Framework.Modules.Chat/Themes/ChatView.axaml",
+      "sha256": "ce9e1f63158341e82d5f9e07c8b5f3474972762727373a6985d18c1c4d9f67f7"
+    },
+    {
+      "path": "src/Innvt.Framework.Modules.Chat/Themes/HarnessReviewWorkspace.axaml",
+      "sha256": "f2adcecee7b7b90a9c83beb08d61ee79b542c1acdf451ef1fa33c39908a77643"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Android/Innvt.Framework.Platform.Android.csproj",
+      "sha256": "e40c45783b531bc522218f1d98bfa6ff648819d7f8867a78bf117763f65a79bd"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Android/PROVENANCE.md",
+      "sha256": "0aff2ee1a7070f182f95282c25fd747ef4bb3704c5bff05be4fa09d0d4d398c8"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Android/Presentation/AndroidSystemPresentationPreferencesSource.cs",
+      "sha256": "30682337531266fead3ee72c63d789951463958d70de811da109af88608f8fd8"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Android/Storage/AndroidNativeProfileAdmissionBackend.cs",
+      "sha256": "cd694b01b19f02710ce514b624d9c90f1f1eb3e69651b16a5249430d00d3e8e0"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Android/Storage/AndroidNativeProfileCallFrame.cs",
+      "sha256": "0991427abc6dbd05169e38584790f11a808cb5b66f5e94c5a62bb7507ca06fd2"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Android/Storage/AndroidProfileNativeSupplier.cs",
+      "sha256": "29c5a9725b57b9153f8b8b8ef68d25a2a5daef2ec28d18f93840519b401be6bb"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Android/Storage/Native/android_profile_io.c",
+      "sha256": "717a9381fe5480394b4f98ad75607aa9919808ee7f698c786c120665b1904bcf"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Android/Storage/Native/android_profile_io.h",
+      "sha256": "6c10bcfffb5845f43a3ac5214eacd7ac5eadf48496da0b8ed27eac3c6f4fb1e5"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Innvt.Framework.Platform.Desktop.csproj",
+      "sha256": "699654ea5ac4de6ccf230f88e6ff389dc652869c298b7712ecc6705bafb87837"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Interop/DarwinLoadedImageAddressObservation.cs",
+      "sha256": "53a6227e4a15f753dead0aa7ac37c1aa1dde68e51631e0c1a39274e3c1baeb7c"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/PROVENANCE.md",
+      "sha256": "b6f2a825477dbd0571db46ab22eff711ac22626d3e464687b1681e53870f95ff"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Presentation/DesktopSystemPresentationPreferencesSource.cs",
+      "sha256": "7f3757521a502775d665b5e861f33655e0e96dd9aaced28175a49eea203cad8f"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Presentation/MacOS/MacNativeSurfaceRegistrationBackend.LeafPublication.cs",
+      "sha256": "e760d41bc7719ff6d1684ec3653f6d5fd16bd7788b2275620b49c77a02a5c86c"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Presentation/MacOS/MacNativeSurfaceRegistrationBackend.cs",
+      "sha256": "cd527cc5d9e64ed55753f77b34e02440f58115c271d9479df6eede156b3b2103"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Security/DarwinCoreFoundationInterop.cs",
+      "sha256": "19804bfe3e9cb6cd22b36ecdf9cdf2ef8d3feb07c62582082d1db91bbe0b577e"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Security/DesktopMasterKeyProviderSelection.cs",
+      "sha256": "7b572e623ee75f0dffd106a9e83d9b1e04b05b9d46f3212d50151703a106bd44"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Security/LinuxSecretServiceMasterKeyProvider.cs",
+      "sha256": "93c3d2e6c9fb4bb8de69ca94f409ad3bfc152158e7851d49f1e92dcc3e729d87"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Security/MacCodeSignInspector.cs",
+      "sha256": "12b35b7ea415257a42935f265b3774d1c4f8b48ec29e7b8d64114f5b527bff6b"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Security/MacDataProtectionKeychainMasterKeyProvider.cs",
+      "sha256": "87918066895311b44039742db8132f13be08b730f68f067c42ee9418c8cb7e39"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Security/WindowsDpapiMasterKeyProvider.cs",
+      "sha256": "380a83bee54f595f816b44d1a42af3a5b6fdfdb7e5b5ac9ff24f4a41fd7f9a1f"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinBoundedBaselineDiscoveryFrame.cs",
+      "sha256": "ff56a7d3d58ee5eea6935f53198549792657eeda97e22b0d988587e971699bac"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinColdBaselineSource.cs",
+      "sha256": "3c730881d07e2aaf3430dfa7d3bf40b89b73f6b91c99e36a107d7bb51d13e72e"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinColdNamespaceOwner.cs",
+      "sha256": "a49968072d614ba4a9f909bbeab7ebccb4d1356bcd8179921ba19e447f094999"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinContinuingOperationParentLoan.cs",
+      "sha256": "a3309c1a4b974c6837f1cb20136286a01bdb46fd41256a2187b14ed7a4397ba2"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinContinuingProfileContracts.cs",
+      "sha256": "0a39623072502f4b4adee47e72517f813679984a9d8a50033dbd0e5717a3d508"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinDirectoryObservationFrame.cs",
+      "sha256": "5e3376651db702e5c09aa90871c627bfef335aede4da12dd79c26eb2461b7f56"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinDirectoryPolicyFrame.cs",
+      "sha256": "b8dabe584f499bb676baa34b71067ea0aa655cb1f515163b800082acf242fd9c"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinDirectoryProvisioningSelection.cs",
+      "sha256": "76f34b13869b4ce4552ca34788dedc1c1648db331b7b10d73fd12c03b26c6bea"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinDirectoryStepFrame.cs",
+      "sha256": "1b92987bd5fced55ebc3fa99ccbcb96317f7f1b5fbeaace52c5c92ae31b448b6"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinEffectiveUserFrame.cs",
+      "sha256": "34736f21e2b3cc5f27c45f2651f1fd90bd4b0674ae8e504ec44a95cee16cd5ad"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinEntryFrame.cs",
+      "sha256": "45a92652cdbade7f6695cd08a35a38ea52c6a564c829baf9476ad41cd87f8619"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinFrameLifetime.cs",
+      "sha256": "44dfa17d02722b5552d516b72b704c7f379126b73d501f967782f9860eb2e600"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinHostBootstrapFrame.cs",
+      "sha256": "f8de1b6338d07e6c201f237a1111c881c3c955d50945a5b1a752d8c0c9b38191"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinNativeCallFrame.cs",
+      "sha256": "071742ee83e8bf584a45583512f8cc4a0e2d092c3213c2ad7efa61ca327fc2f7"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinNativeImageFrame.cs",
+      "sha256": "7998c3f7de8b3f9a6015744dd42c295295b9d7a782e4def4fb515e32b82a5506"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinNativeProfileAdmissionBackend.cs",
+      "sha256": "5f822db801be9e0484c9f6433288adc67878a476c732e147ce0da1219d3d4214"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinOriginalIntervalAdapter.cs",
+      "sha256": "0724bef0b1d93df9026af072799f026b4b470cd1102583ab2b75a058ad27ddeb"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinOriginalProfileBackend.cs",
+      "sha256": "ba6e67a89a0e9d26daf505c2b165c21f393760d2d7fe3de56855ac865fb78cb1"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinOwnedNewProfileContracts.cs",
+      "sha256": "4fd4ae341bb328aedb52f89f4a1bbe94917bc852cb7d4a9c37c9648502f4e7ee"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinOwnedNewProfileDatabase.cs",
+      "sha256": "ba3993701c7255d7a3b41109f7ae4d638714f512920d959c25cc432c3497ba87"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinProfileBackendInputs.cs",
+      "sha256": "ec6b23d1fedd60f9cbb08a65499d5d8a2db7ccf285fc5bf95c92dcb2d9d60eb0"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinProfileFrame.cs",
+      "sha256": "a9a5d7a210a4e63950c0752773ad4c1ce142d1a90a4e3824ed7adea7b55b4013"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinProfileLeaseAdmissionBinding.cs",
+      "sha256": "050810f763862cef97c9914442abbcc8472e9a2e3b6c86e07d79ef1feea6a452"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinProfileNativeSupplier.cs",
+      "sha256": "78fed56c3c050fc7fc4b1a3d8c44a045d567cac8a0768e4185556b9a4f4b910f"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinProfileSelections.cs",
+      "sha256": "a537c6f4f9d8cb0260e4246b338f89f3ac32f49060b12344e5a61dd74b77c54c"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinProtectedProviderFrame.cs",
+      "sha256": "e5221591cbb6513bc50f3e47bb7aeafc7959585bb79f9d3cc450534e9a1d634d"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinReadOnlySqlCheckFrame.cs",
+      "sha256": "c3ecd7c9063858482a65414af1dcf9083de7f680589d210e10e9053ed71ca287"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinReceivedEntryFacts.cs",
+      "sha256": "324a64048f3a0432cc72ca39ec462f5e291fba7e826fe7456771cb910ca94e4a"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinRegularEntryPolicyFrame.cs",
+      "sha256": "3733d03051747905b18a5e80a568328dba0f821c9c281c9edf116597ccd681b7"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinRetainedEntry.cs",
+      "sha256": "f02b070b9bae5281ec0287d87599d7fbf969344d178e28311575c47fec0448fe"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinRetainedRootWalkFrame.cs",
+      "sha256": "d1513b1f8a42875093086f6b8927f49750c774f0623c0964eca6639646df7626"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinSelectedRegularEntryFrame.cs",
+      "sha256": "49d88638137ea4d83a75a6437c53deec61eea510e7900724d5026737fca4717d"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/DarwinSentinelAcquisitionFrame.cs",
+      "sha256": "6e5fe6649772e3207814138d6a036736010007b68dbea6c078bbf6c96da5c23b"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/Native/profile_baseline_io.c",
+      "sha256": "ea446700945c0d17ebea84b3d74508c4f45b0baad05185502935986bcfb5e27c"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/Native/profile_baseline_io.h",
+      "sha256": "6a069586d1f420a05b0f63bfed6aaa68878d05417e57bc2f1ff5ecfb789c02b1"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/Native/profile_protected_provider.c",
+      "sha256": "cdad3761c6122f478db6a290092ad736dd56572b60576cc0e58902ca882a54cd"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Darwin/Native/profile_protected_provider.h",
+      "sha256": "722ed1d7dc1bd480f682a96043a61bf1bd18cd4f695aa4929379b4335f727de5"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/ExistingOnlyPrivateDiagnosticRootFactory.cs",
+      "sha256": "5b638d30cf34afbab5838ef5c65152824e496d55467566d18c0b02ca8ba240f0"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/UnavailableExistingPrivateDiagnosticReadSupplier.cs",
+      "sha256": "2bfc8003569e78a9cf02c87fe124a59c7e199a9feee7bb37c9b02d6da8f2d26f"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Windows/WindowsFileStagingBackend.cs",
+      "sha256": "fdc8c39fcc1d0d9cd8c777010a2ef39df1a79eba98cbb58b2e619f645e525694"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.Desktop/Storage/Windows/WindowsStorageNative.cs",
+      "sha256": "b0983e9eb821fb9b95db5216d44712eee6bb9bc2a32c9127ad687d05bfaa28cb"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.iOS/Innvt.Framework.Platform.iOS.csproj",
+      "sha256": "dc058a91a04ba504758922bba5206f4daf93e724c2af115069b06514265a653e"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.iOS/PROVENANCE.md",
+      "sha256": "27c809307811ab45d8e7bae4ac82805dc56dd589e3d624407a7cce8f5802dc6f"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.iOS/Presentation/IosSystemPresentationPreferencesSource.cs",
+      "sha256": "cbb3182fb76b98a31fede92a2ed93ee7741a9bde04789d4c18fb1192fe304640"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.iOS/Storage/IosNativeProfileAdmissionBackend.cs",
+      "sha256": "9806ef7b768542e17aa43d8e6f906ce8b595378c6d7baf96aa4afb56fde3d835"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.iOS/Storage/IosProfileNativeSupplier.cs",
+      "sha256": "dd7b60aaf7a4f7b68d726823fca8a50a568e05458501c024ef315290bd8b38f9"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.iOS/Storage/Native/ios_profile_io.c",
+      "sha256": "47a8cdce8b23bbab8468640d68c799483db3afd9f32169bcca1e2ec336794fb6"
+    },
+    {
+      "path": "src/Innvt.Framework.Platform.iOS/Storage/Native/ios_profile_io.h",
+      "sha256": "3ef8e1b734203cdad8c0aebc467695ccf15a33d2683ecdfdd92e189cc1bbe777"
+    },
+    {
+      "path": "src/Innvt.Framework.Profile.Desktop/Innvt.Framework.Profile.Desktop.csproj",
+      "sha256": "27f2deb7c4b91ed46909724ea27816603dfcad8563b615d7ccad0d5a1e0706d7"
+    },
+    {
+      "path": "src/Innvt.Framework.Profile.Desktop/PROVENANCE.md",
+      "sha256": "b462f06fadd65682ae88679fe778fdd3b13496af4f1f9fb4779f6bca19cc3238"
+    },
+    {
+      "path": "src/Innvt.Framework.Profile.Desktop/Security/InnvtSecureStorage.cs",
+      "sha256": "3b5cd21097c02802c2fca4b7678f8a1bee06e202d13571deeb96585eff65741c"
+    },
+    {
+      "path": "src/Innvt.Framework.Profile.Desktop/Storage/CommonColdOperationHead.cs",
+      "sha256": "eb06762eea8a3f6ae1c97bc238b2a902cf3695c769092d0e70974530ea650324"
+    },
+    {
+      "path": "src/Innvt.Framework.Profile.Desktop/Storage/CooperatingProfileWriterRegistry.cs",
+      "sha256": "995ec6f7b2e687a62568e48c6747e2810e217397d4fbc7b51b621dea0dab6ce8"
+    },
+    {
+      "path": "src/Innvt.Framework.Profile.Desktop/Storage/DarwinColdProfileConstruction.cs",
+      "sha256": "8a96421653f9b829d7ab3e8d25052d0a658d27db25b49df4b73caa8f7870bd1b"
+    },
+    {
+      "path": "src/Innvt.Framework.Profile.Desktop/Storage/DarwinColdProfileInputs.cs",
+      "sha256": "156bacbc9370cfd4474ed438631c9348e56227b89bc247d84403d89bf51fcfd3"
+    },
+    {
+      "path": "src/Innvt.Framework.Profile.Desktop/Storage/DarwinContinuingOperationAdmission.cs",
+      "sha256": "555ffafc68fb76d947db9deb27c00e5e7d51409249686a9117f8003236cac386"
+    },
+    {
+      "path": "src/Innvt.Framework.Profile.Desktop/Storage/DarwinContinuingProfileInputs.cs",
+      "sha256": "9b6a4cc005f65003472ccdc8a07e5a0ffc30d8630ffdd44312974b4875461b28"
+    },
+    {
+      "path": "src/Innvt.Framework.Profile.Desktop/Storage/DarwinProtectedProfileAdmissionFactory.cs",
+      "sha256": "4c33abb04b9fa3775370f1e9422b8d801d9b22d3e658e6be3832ba28e1c93416"
+    },
+    {
+      "path": "src/Innvt.Framework.Profile.Desktop/Storage/DarwinQueuedContinuingProfileOperations.cs",
+      "sha256": "2be6f29715ee64f0b9c100a5994496c6236bd7b8d157d3e05fe527d2336952aa"
+    },
+    {
+      "path": "src/Innvt.Framework.Profile.Desktop/Storage/DarwinReadOnlySqlConstruction.cs",
+      "sha256": "81662da5de95fbeb6378ed7c2f11773417168fab563b62961af9362b548efb09"
+    },
+    {
+      "path": "tests/GraphicsReferencePolicy.proj",
+      "sha256": "adc65aebe1a720df3aeee82abec2f0805172c858b9ba667799b171ead219af3e"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/AdaptiveShellOverlayRegressionTests.cs",
+      "sha256": "a278f9c2a211529184c7038d9de0a9f65207c6f7ead33e1971fe4d93c43b2253"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/CalendarMonthPresenceTests.cs",
+      "sha256": "258d6a0feb586a14b5950934fb7409f160069a111b70736728748bc5ed4c76cc"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/CalendarViewportAndMaterialTests.cs",
+      "sha256": "1e8360e1ba68c1c48e7189ba7d5d7629100eaa9d17efdef59d9fcacf417e439d"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/HarnessReviewWorkspaceTests.cs",
+      "sha256": "452b23199d77fe7918e709736f70d3e4312dcfc8c25e7917f05db039697eeeaf"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/Innvt.Framework.Avalonia.Tests.csproj",
+      "sha256": "2a7b8511c1b7fbcea46f8816f2b64f235b350c9a02a1c76e2dda7208faea8c39"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/LiveTextBlockTests.cs",
+      "sha256": "8b93f671706689c52b00f6b12fac8dd6282952a5e9d8f8715dd0270bae3cba44"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/LocalizationTests.cs",
+      "sha256": "f0736be20a6927be52027748a7ab36a361f04e189fecf6837bb7e16b405bc614"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/MultilineAndDisclosureRegressionTests.cs",
+      "sha256": "74060cbab23007f6e19c2ae9de20f75342e2fa13a4fe442286422832eaa6264c"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/OwnedTemplatePublicationTests.cs",
+      "sha256": "e6350a96ee8461754070b49c3e50382c118bb8df0ade4bfe2496f0bbcf3ddc64"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/PROVENANCE.md",
+      "sha256": "f24dcb545e05c43acb2970ec6e9d0492b77ea10a74cefe4a112df8ede3f4fd20"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/Phase20ThemeAndLiveTextTests.cs",
+      "sha256": "a2dc8c6e9ab188e6cceb8bcb53e58238ce8d2a05af023dc5e2c46ff60668688a"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/Phase2Wave1BParityTests.cs",
+      "sha256": "f194aa43c4fa62d7e26448c0e3a383e13682313254b1c0b9cc8e51385715087a"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/Phase2Wave1CControlsTests.cs",
+      "sha256": "bd3da3486a28acd6e48410deaddad478a3f0f957456042728856b62ab2b3e942"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/Phase2Wave1ControlsTests.cs",
+      "sha256": "bf06ed830e333f0e99e564a53891cfbb9908dac4016625c4effbc3bad71257aa"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/Phase2Wave2AControlsTests.cs",
+      "sha256": "1dd14567c50be312f1fd737ac4c4e86738e96137f75edc3ddc6888a2bc8b3542"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/Phase3Wave3AAccessibilityTests.cs",
+      "sha256": "281004ad46198be1880fadbb9d3418a6571e45466c5787a8f4dd7f1e01ec3160"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/Phase7CD04RegressionTests.cs",
+      "sha256": "0c23be7b3cdcc79ec15cf13f3a7820f681193c1d504150443b2df7a95c5d27a1"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/PresentationCallbackOwnerTests.cs",
+      "sha256": "df1b9f9d73328c36f745208e6189feb96ead698384f3cf0be1ded71ff7dedddf"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/PresentationCommandBooleanResultTests.cs",
+      "sha256": "5b4c6ca5ddb9988d7baee42bd9faf60cecf2c73d136d1feac47960fc8cbc1553"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/PresentationCommandButtonAvailabilityTests.cs",
+      "sha256": "da3f91bf48542aa83f263bf09702612db4fb3b9fe8e518da74876ad62516f37c"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/QueryReadFeedbackBannerTests.cs",
+      "sha256": "847f4e1097fbf15e254b3ca098f514e1270466eba3859d19774efc149af1d893"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/ScriptDirectionTests.cs",
+      "sha256": "b1870bfe777373b14f225ade54ed232cdccb03a7d77e8199d93ee695df6047d1"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/SharedPresentationCleanupTests.cs",
+      "sha256": "4a31ee56bcded009a2fb8a45269decb3939f832fc808f06848339fa71356567d"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/SystemPresentationPreferencesPresenterActivityTests.cs",
+      "sha256": "4d3c178f5b77d4dfec89139adc3450c05bd00684a61b4fa92d589454219eb488"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/TestAppBuilder.cs",
+      "sha256": "d89e0931acde56f196bf128fa8e712cd0edd673014228ae28232d19321bce72f"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/TurboModeFigmaParityControlsTests.cs",
+      "sha256": "ec370951aa0026e9d45de0723d505e368b0ced307f0bd9fd0cfea62f156ea8c2"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/Wave12BGlassAndGeometryTests.cs",
+      "sha256": "2fc1a7102db92c44e9ee23bb8b497da52c6aa2523b3129046187705609241ea2"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/Wave12GThemeAndPolicyTests.cs",
+      "sha256": "e87054e8fd22d7d30cc23871a371aa0f8e2f0030e762ea2713c4b484d0c2d736"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/Wave12HGeometryAndControlsTests.cs",
+      "sha256": "3939d74e1b70b8d665e7f26b3d293331a815790f4188fc35b451863b6dc0745d"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/Wave15GlassAndChromeTests.cs",
+      "sha256": "c79b2def9ced864a4137e33b5b3e0b2bfedc9b7da68c41031e0dd8fa879e88f4"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/Wave17SpatialShellTests.cs",
+      "sha256": "6fc24870f7d422b36b9d9bb9ddba5269d45dda468b6ac09e8929a540e4ac2bfa"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/Wave22UpstreamParityTests.cs",
+      "sha256": "6bebe135f70c588f01cfd98f5347fd7bfff855108d1499a1904c88480f420818"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/Wave24ControlsAndReflowTests.cs",
+      "sha256": "827c4f42077ba8b31e5050d70fb5e485fc0ff1ce0117f9a9fd0a2e77ef1c3795"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/Wave25CompactMobileShellTests.cs",
+      "sha256": "2717380918841ea9844dee88b544f2df66f3a9ebd84786392daf570ad3553d6d"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/Wave31DesktopAndDedupeTests.cs",
+      "sha256": "f1fd44134141c94a3d5db52ecb7348a0e8aaf1de6209b7db0d5edbd1389def77"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/Wave32ChecklistClosureTests.cs",
+      "sha256": "5cb696ce800a2c5442866cbd23077ac0737358ea2458cedc6910d10b31bd1706"
+    },
+    {
+      "path": "tests/Innvt.Framework.Avalonia.Tests/Wave33OnboardingUiTests.cs",
+      "sha256": "dbae8a40f450900a9c050d7d7afdd64d3a0a787b1aff0f23da0e277702f3b976"
+    },
+    {
+      "path": "tests/Innvt.Framework.Contracts.Crypto.Tests/Cnsa2PqcKatAndContractTests.cs",
+      "sha256": "42ab755ab70d2dbb7f3422dcb9ebc01a298f3765d79138e3aa462467a042a054"
+    },
+    {
+      "path": "tests/Innvt.Framework.Contracts.Crypto.Tests/Innvt.Framework.Contracts.Crypto.Tests.csproj",
+      "sha256": "571697cde3a746eb418da71f8b04944001d979cdaeb7ca31f33fa8338c9babfc"
+    },
+    {
+      "path": "tests/Innvt.Framework.Contracts.Crypto.Tests/PROVENANCE.md",
+      "sha256": "fdbdf55f04c02fb4f2024c0da8f78cfdfef235e936f64730d0c572b49e643831"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/AbsoluteWebAddressAnalyzerTests.cs",
+      "sha256": "dbfd4020c464bf7c7339f2f0f5514ed9a011dd799943273acf197cf6eab139a9"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/AdaptivePostureNavigationTests.cs",
+      "sha256": "8ac845daff060fdf8b7c56b3f1f951c329effa2cf615431fcbf796aec60b71d9"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/AppReleaseUpdateTests.cs",
+      "sha256": "b5e9252ffb22166c50acfb1966fe495bbdd8e428f8628b36c28fea32e704512e"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/AppUninstallPlannerTests.cs",
+      "sha256": "463e55c7427a54ea79425c5231cfae9cc8bd5b9aebb3057362e576876c266bc1"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/AvaAbi1BindingTests.cs",
+      "sha256": "e1ca18e75800c3e5ebc6c051454475eaf5fc996ec1ce23675cb49aeaa9cdd4bb"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/AvaAbi1ModuleFrameTests.cs",
+      "sha256": "2b961e1dab94afcc816425673b0ccc4611afe0fbc7acb5ec63c93477b2fc9bb4"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/AvaCapabilitiesProtocolTests.cs",
+      "sha256": "0bd37d21429760bac62cf0147a4b2b47307112dfec4398043ec7b4b94dc01d80"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/AvaManagedSessionHostTests.cs",
+      "sha256": "501c65e7af4f245dddf7cda3111fa89f0704fca23c707e42c798df06af124265"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/AvaNativeLoaderSmokeTests.cs",
+      "sha256": "8881f138f543fc2903e9b8d07ddac61d479223df4fb4889536ed94cb84daf911"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/BorrowedArrayComparisonTests.cs",
+      "sha256": "4a82286d6bf76dcf7c4408fc8cd154c69d02c73d3ca9b88391e71ba178c4b104"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/BoundedRasterAdmissionTests.cs",
+      "sha256": "ebd31961afb5f5d004e38a341932b297697920c3686e58ff6035223c41e33ce9"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/ByteStreamAndObservedHttpRegressionTests.cs",
+      "sha256": "18ee0e6da11cf24923fde3f7f28d94a5d35d48215c7ca57a47e91b8505f88894"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/C05StartupBarrierPolicyTests.cs",
+      "sha256": "08388d9a2707566a8b67cdc4a2c0e30ec14b40482b2df4676cb9b567abd602e5"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/CalendarBrowseProjectionTests.cs",
+      "sha256": "b183b09d2a5215ff7cfd3b034823a73c11485db495c03f340db8527cac2b7514"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/CalendarCoreTests.cs",
+      "sha256": "836864c2c8ca177544728f21340aeca37ecc1722ee66f89e64ecfcc6ee8aeada"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/ContinuityRoutingAndQueryPagingTests.cs",
+      "sha256": "bea6bdba5154b4cba95b637dbb9e79d7b67c11c81a8b0e850766cae48c53a02b"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/CoreContractHarnessesTests.cs",
+      "sha256": "4c201dcabf2e090d88f104fb270f8da12a4868fc2e20c3a2763b1749bcb54649"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/CrossDeviceContinuityHandoffTests.cs",
+      "sha256": "14f1bf57647d8d8971493b57f421b05bdc31ca5b127245d7e2f051d610dfefc6"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/DarwinAsyncLocalRegressionTests.cs",
+      "sha256": "3056d9366bb614fc262a6a3abde1715b0edea598a31887d9296de34471aacdaf"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/DarwinContinuingOptionalReadTests.cs",
+      "sha256": "42e3cd48ff80c8747e06122d5738f8c022aea35bc0f95f27da6bc47011286d14"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/DarwinLoadedImageAddressObservationTests.cs",
+      "sha256": "180ff0d4d863ee49db5a5d8eb6580e1d0dab1673060ba49f88b551fce53bddc8"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/DarwinProfileNativeSmokeTests.cs",
+      "sha256": "ea78f2ba17e6fbbf8c5b21650331d13dd7bfb45ec66541b0a2681c3651053b2a"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/EncompassingPreludeOperationTests.cs",
+      "sha256": "fd78695de47ac958418944bf320d08683dcc85dfaa097cf5a654d6808057c5f7"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/ExistingOnlyPrivateDiagnosticRootTests.cs",
+      "sha256": "6f17ca274ee451f03b4778d68f8730755f7f013b5505bc9fc31646d4d0b9b31f"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/ExistingPrivateDiagnosticRootCustodyTests.cs",
+      "sha256": "924fd40e724e7db9691ff050630d02d8263b006c6a4966c24842dbc7aa6d183a"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/FixedCapacityByteStreamReconciliationTests.cs",
+      "sha256": "912333573c1cedd9127b3c3b1168375fd1045e46429bc47a6a56036988ec6322"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/FormRecoveryClosedRelinquishmentTests.cs",
+      "sha256": "f3ed522e4b30e7036c6c08541cf98ec0ea53936df43514bbe75a5b2114975043"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/FormRecoveryNoMainDispositionTests.cs",
+      "sha256": "3097ce5319eeb05e7792051d024013135eb625aaf436005d85c71b5513ada72c"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/Frozen02MetadataTests.cs",
+      "sha256": "aad07a72cd7637ebde23d657834173822f6ee2b8ade576237cd780b747e8ad42"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/GlanceProjectionTests.cs",
+      "sha256": "44f250fd24c31ecdba96b7941521f31af9cc4592e8e343176a5b55f44f072af3"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/HarnessReviewProjectionTests.cs",
+      "sha256": "9b272ebe0e1456f70d7b2ea1527e85be2584ad88599ec4903d450b41fe3135e9"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/HarnessReviewWorkspaceReducerTests.cs",
+      "sha256": "53caa3b8e7e37867f11004ca3f3dcbcf12a008fa3cd203e4fee08b9dcda07418"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/Innvt.Framework.Core.Tests.csproj",
+      "sha256": "bc3653142370d514dc0321c1b8ff63eaf13c30d8f559fd7e93c8672a69db7283"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/JsonStructuralScannerTests.cs",
+      "sha256": "cd6d4abf9974af1017ca879b4ec3ef4c9612acf654c62ca957997ca957e2fe07"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/MatrixAdvisoryRegressionGuardsTests.cs",
+      "sha256": "80a0219351f4a599aa34bccb16b2f476b497f415a57746c7d12dc07f2d8fed1e"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/MatrixJsonShapeAdmissionTests.cs",
+      "sha256": "d93552f96b28935cc8cf0a4690dbd51c89df6b6f77891b4efd947661cf443446"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/MatrixTextMessageSendTests.cs",
+      "sha256": "a039d4e0305c2163585dfbe94175746f44d2bc1a9c769cb5721a16d40925f8c7"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/MatrixWireClientRegressionTests.cs",
+      "sha256": "4e8a305af4d2dd73d5d754e2c0132fc73fb8113485c526ffced19b69511696bf"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/MediaArtifactContractsTests.cs",
+      "sha256": "16d5032641f8761500e1b191ce8e178ba2059ebd4e3ae93a19856a1e3383a98d"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/MultiDeviceContinuityTests.cs",
+      "sha256": "1ccbb8f434e46606b6193866432e9435a85ed4d383e5a5a3e84fa1af184896f6"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/MultimodalInputMaterialTests.cs",
+      "sha256": "467417098061dbe33cce205e79f639a3e5f96992156a5df921b7481c91cb98f7"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/OriginalReleaseAttemptTests.cs",
+      "sha256": "c61d3c4489693027f085afc0eef6156308d75da79bdc5ae58603f50b0c28b5c6"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/PROVENANCE.md",
+      "sha256": "e6b6cfe38cbac95f4a9347f0601b4fcae4ef4302f5c11666262b6dda945f33da"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/PasswordContainerManagedTests.cs",
+      "sha256": "df8aedf381164b6dd92344d2c8cec982d258381d89fe37e3817b216695a5f922"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/PeerChatExtendedContractsTests.cs",
+      "sha256": "51c531a23f45fb280a78d85ec2e32635900eae41fa686c83808a170883db0d34"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/PeerChatPolicyEvaluatorsTests.cs",
+      "sha256": "72663abdc72d00ab8f91b75ff1b6524f8befc351fe720d94e4229d4e679c30ad"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/Phase20ContractsTests.cs",
+      "sha256": "f472dcd2621a3afbc9b3f7a9a24c9240727e259bbbefaeba031b14be361bccca"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/PortableByteProtectionTests.cs",
+      "sha256": "a71d849ee216b48afa9332c53dd378378860460eafc42ea2c88a230721face7d"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/PresentationVisitReentryTests.cs",
+      "sha256": "0a45e88c80be512675a6a648e86957f3a4c0ad7350d013f2061baf1b38b4c7d0"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/ProfileDesktopTests.cs",
+      "sha256": "43d3b2c1060bbbc6f1b654e9bcfc8a5f2640560dafc18ed6dd17fb158fd39115"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/ProfileIosNativeTests.cs",
+      "sha256": "1b41d9e4b183642ee8d2e854fd6edb7082484fef63f48ad1496ecb5e86b4da25"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/ProfileLeaseContractClosureTests.cs",
+      "sha256": "859b1a65ad6f0259a75653bcd62d05df1d03515f2a05fc141a77700198a67248"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/ProfileNativeSupplierTests.cs",
+      "sha256": "33dbc90a79948defdadef6447646de76db0fc789962053a39060377977baf384"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/ProtectedProfileAdmissionTests.cs",
+      "sha256": "ffe751afe4ff84d22a558fb8c3f19335c541fb9f741fd8f2f3ec9d863d77dda4"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/QueryPresentationStateTests.cs",
+      "sha256": "08ba502fbb751229ad7b7ab388f24aa9a2c391aa7a74ddecddd98f874ac6cfbc"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/QueryReadFeedbackContractsTests.cs",
+      "sha256": "95e13750c61b4e1089ca073f47ba1bbfd240086d88e047e165fabb5476a9aa53"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/RetainedFileHandoffTests.cs",
+      "sha256": "22fdf075dcaba95cb508cfbf7e1732e5b00557c9006e4f49305e633f27d6a4a6"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/ScriptDirectionHelperTests.cs",
+      "sha256": "94d54455136beaaed690d6ff5b75ad3003539e19d1e41fce3e90d0159a64ef36"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/ServiceProviderSelectionTests.cs",
+      "sha256": "f8d68fd069a9463fdd8cf100c2b33949f711a1eca25cae14c7d1013eca15893f"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/SovereignFoundationContractsTests.cs",
+      "sha256": "2f8162efc226d904663be3bbbcb122f98371b8d88ebdec3020a2b789f67cec0b"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/SovereignWave12GEvaluatorsTests.cs",
+      "sha256": "901f02a199b19368e4645250a29cec3b573ff8e5a96a876be9f8b946cadc2b4d"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/SqlCipherNativeRuntimeAcceptanceTests.cs",
+      "sha256": "f57d18eb79c1244b8ee6b9f703e9a1343f9be9c963ff24e0b6aed19c2f7e7187"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/StagedCellCustodyTests.cs",
+      "sha256": "d6f8deab6b7ae446f0b2e9236e35ec40b6932469d34ab02dfc5d47942272df2f"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/SyncCursorConflictCoordinatorTests.cs",
+      "sha256": "2469cec197081743f71666747c8b90d7bcf67657d59a95328bc900b6088cde01"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/TaskAndJournalContractsTests.cs",
+      "sha256": "a12041adb13277755d83af5142f148682e7975c975cc876f342c719e5862d38c"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/UnifiedAiContractsTests.cs",
+      "sha256": "652ed63ce93dd0c11c74a2f4383e1737ed15e2da3e82f86a2f459c36255d1357"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/UnifiedAiTextTransformTests.cs",
+      "sha256": "3941687af433aaccffa4edc2bbaff99e354f6aa2d80c9aab633b1c49ffab5f02"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/Wave12FContractCorrespondenceReviewTests.cs",
+      "sha256": "acd0c824dd3f77d95870e3e9a3dae5bc9673374da6f5bb9d4cd8c450d8de4d05"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/Wave12GCorrespondenceAndCapacityTests.cs",
+      "sha256": "869637e7d5345ef7c4dcbafc9e8f86b6acfa6d2c8041101c698fca957a9819bc"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/Wave12HContractCorrespondenceTests.cs",
+      "sha256": "c3153a216f82498758eb8dcf87890acc3c4c2f7e33c5200e02a5e7a956c4f1c0"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/Wave12ICeilingContractsTests.cs",
+      "sha256": "ba73aa45f3fae3c32e8f8e64d4c041deb3a5240d990d6c40944207547d4ddf11"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/Wave22UpstreamContractsTests.cs",
+      "sha256": "00f6a74dc791006eed9d517c21d596a531d45d3d0e69b08f5713f0b7d2f57f9b"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/Wave24ConsentAndDependencyPolicyTests.cs",
+      "sha256": "ad838f9b70335142175002067873cfd4c5a748afca0c4e304104abeeaea81795"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/Wave31ConsolidationTests.cs",
+      "sha256": "08da8a5a4778d0cce5d38dc28ed0ff36400c0ebc10940050619edc9464733c1f"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/Wave32ChecklistClosureTests.cs",
+      "sha256": "a9f19880362c584ceb03844df1a197cce8e7fdea1ebc2d0be7253984ee77800d"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/Wave33OnboardingAndBackupTests.cs",
+      "sha256": "a3f57639c38bb31aedebcfae88e0c25117af291ce69156924db1696a4a56c3ee"
+    },
+    {
+      "path": "tests/Innvt.Framework.Core.Tests/WindowRegionCapabilityTests.cs",
+      "sha256": "6dac28c8c2d0fe7c9172cf42c32acbbd8b227b7c2838eaafc600fc9e1fb38e11"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.AI.Frozen02.Fixture/AvaAbi1PreparationCases.cs",
+      "sha256": "f6c7a22901c7afd81111ee13a1f19437488b6f98f9de4ff66368358b0e3d7dc9"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.AI.Frozen02.Fixture/Data/decoder-corpus.json",
+      "sha256": "e1a1adf39aa5a1d6d618dd2ee6232abc9f0fa07b27b3523318a74e4da0719fa5"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.AI.Frozen02.Fixture/Data/frozen-expected-codes.json",
+      "sha256": "3c2697fa1275fdc517307e3e11cd11f69fa98a543885f05657297ca96ea67c53"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.AI.Frozen02.Fixture/Data/managed-condition-correspondence.json",
+      "sha256": "2c4f8d4f7e49f3c1d2e730d2d3e7db0ec2b4dd0690f6879ba2112f72bf18492b"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.AI.Frozen02.Fixture/Data/metadata.schema.json",
+      "sha256": "25820b3f91ffdf8a97f62b2676e8afb1adc0c4e69b7fbe6d3284141cd51e463b"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.AI.Frozen02.Fixture/Data/public-unresolved.schema.json",
+      "sha256": "0f71f39cd4364577a979933689b66997f9d91c0d718884161208eb33fde1c4bc"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.AI.Frozen02.Fixture/Data/registry.json",
+      "sha256": "98570eb00852b8e954d6e2cb8e34cc97839b9b7adcb9a30b3fb0094bf158c932"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.AI.Frozen02.Fixture/Innvt.Framework.AI.Frozen02.Fixture.csproj",
+      "sha256": "f35ea0023e90f191392a14ab713aa6fa8bedd91dc57b612c8db2a5d1434f655c"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.AI.Frozen02.Fixture/Program.cs",
+      "sha256": "3341c2e24a0e06ec5f12f9f1d1d2c4822c919bd2dbae972d8fe6af41bb7ae460"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.AI.Frozen02.Fixture/README.md",
+      "sha256": "fc2611c20e05011917fe887d2450bbf3fc52d2fb1505f337155c61a9fb968fa2"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Calendar.Core.Fixture/Innvt.Framework.Calendar.Core.Fixture.csproj",
+      "sha256": "1c0cb6e2f5ac9c7aa6c13628206bc33167170be411820b0b52afe7e5e49f4c22"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Calendar.Core.Fixture/PROVENANCE.md",
+      "sha256": "2b372f311e07ed6b0611b65b9edc638af6399ab01364575c6ac87115ab1498de"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Calendar.Core.Fixture/Program.cs",
+      "sha256": "d315fafbf31b8650620a6b202dcb4b55e401395b3c969e5ed8f7e5a5e2a1f244"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.ConsumerOutputs.Fixture/ConsumerOutputProbe.csproj",
+      "sha256": "aac1f446840e01fd19e73e0340789e992ee660fae8896a806ab5a55195fffd1b"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.ConsumerOutputs.Fixture/ConsumerOutputs.proj",
+      "sha256": "b8a74149c7db55725b5bb70a3865b3f1e103352c78d7ef97c9a9e4a9c0649cd7"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.ConsumerOutputs.Fixture/Directory.Build.props",
+      "sha256": "382d049ecd4c4b9d1f3496f86d068336eeb7a0e1e6041758932996f7ecc1dc3d"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.ConsumerOutputs.Fixture/FrameworkOutputProbe.csproj",
+      "sha256": "3223047298ba69eb6b7da6770a45e247d4999050effce72e7126b7ea39ddfaf7"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.ConsumerOutputs.Fixture/OutputPolicyAssertions.targets",
+      "sha256": "e4287f93470439d5c07f2290cea2472d81b1f3482bdb72896963b95dcf9c076b"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.ByteStream.Fixture/Innvt.Framework.Core.ByteStream.Fixture.csproj",
+      "sha256": "c32a63dc4644bec48a24d95ee7a2eef3d21ab8f5723668291a25332697e8fbc2"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.ByteStream.Fixture/Program.cs",
+      "sha256": "316e47d31f84ad4a593f985dff8f88e65ad3eba9b7a5841a0adc9058be1930e2"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.ByteStream.Fixture/README.md",
+      "sha256": "36f477eb88fcf28e5886142711c7b066f0d56e34bd65b7eb14fbcdcfb2033601"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.ExceptionKeeper.Fixture/Innvt.Framework.Core.ExceptionKeeper.Fixture.csproj",
+      "sha256": "28afecbb8de019bbb7ef8077dddac104b6e727d65b42a38d1466628ec7b8f86e"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.ExceptionKeeper.Fixture/PROVENANCE.md",
+      "sha256": "5394330d43b41be4f081d339d14fa60426734fe99266bc758bffd62318c1ad73"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.ExceptionKeeper.Fixture/Program.cs",
+      "sha256": "3c1a52a0e3ab83fc68c400d983228abf99fb7f5ba55ae14a9ead7d7de4d63005"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.ExceptionKeeper.Fixture/README.md",
+      "sha256": "085f1f0263f523fa22fec5a899bd0482708a8143f79d17e51c075850416deb0b"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.InvocationAdmission.Fixture/Innvt.Framework.Core.InvocationAdmission.Fixture.csproj",
+      "sha256": "f59aa47ee1d73e94abdfa2ca737b309fdf5088dcab0d82e4ea063cb5b7ba4219"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.InvocationAdmission.Fixture/Program.cs",
+      "sha256": "67189731b8b224267ee2d8edaebdd3fcd91871b410f5ccc42c8987d68b0cd180"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.InvocationAdmission.Fixture/README.md",
+      "sha256": "bf4a3b2cad36b2db2fc613aae76848b2fac0f697074dd56f8fd30e9a6ee82d4e"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.ObservedHttp.Fixture/Innvt.Framework.Core.ObservedHttp.Fixture.csproj",
+      "sha256": "a9ee4bf7d91a8dd9f4096c5053490e60eca1e5333584a707fa159aec0299cb74"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.ObservedHttp.Fixture/ObserverCases.cs",
+      "sha256": "faed797d696a640e03377a41471cc6667a7aa5105cabde21733c7416b7a4cd72"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.ObservedHttp.Fixture/Program.cs",
+      "sha256": "6adbbfadc85aaf0f871c1a95171ac99b3aef622de638e659730751f438c788c5"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.ObservedHttp.Fixture/README.md",
+      "sha256": "e3f06a53c056d4714ebd37ae62290e6b46c15e8dba86254dad26cb810d22b857"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.OwnedWrite.Fixture/Innvt.Framework.Core.OwnedWrite.Fixture.csproj",
+      "sha256": "50e849b6d1d2ed73310782b74ab3294d34aa94f4e643b868f0cf3e97f30651d8"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.OwnedWrite.Fixture/PROVENANCE.md",
+      "sha256": "79ccca1e81d710f2072fb06a368618429c621bd3df324b66c7b56b26541f206b"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.OwnedWrite.Fixture/Program.ClosedSnapshot.cs",
+      "sha256": "e920b244db3b7770bf4319e5fb4f5b7e1de8a504dd67813a1d982e653a051eda"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.OwnedWrite.Fixture/Program.OptionalReturn.cs",
+      "sha256": "7baff7e3c25d1efa1a42ff0a3e603041ad0d89190df5ac8929fa6c4d84ef515c"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.OwnedWrite.Fixture/Program.OwnedHistory.cs",
+      "sha256": "5d0ffc7771b2f4214aab432d6feb9335d4a963195a675746140f1cceaed49637"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.OwnedWrite.Fixture/Program.cs",
+      "sha256": "d34310554d98331ddc02bc345085c7edb7defc0f8fe4ba166cc85fdbef9342df"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.PasswordContainer.Fixture/Innvt.Framework.Core.PasswordContainer.Fixture.csproj",
+      "sha256": "55a819e0678bd1083f353fdb63bf2673eb2bb792b04ffa0ac9e7172110f0e69f"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.PasswordContainer.Fixture/Program.cs",
+      "sha256": "1caea3b02c7d026e7a7686d979a6a3bfcc0d509c6977eccb742eb333343f29fe"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.PasswordContainer.Fixture/README.md",
+      "sha256": "d438e702fb8bc534138d493ddf68fd5a74cc20f512678cac2b570b9459e9a9cf"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.PreparationRefusal.Fixture/Innvt.Framework.Core.PreparationRefusal.Fixture.csproj",
+      "sha256": "3aaab2666ee3488f8b052c14f71aa3635267770101cf84fa7a16988893910c3e"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.PreparationRefusal.Fixture/Program.cs",
+      "sha256": "55b1186a61110a8bad246dcafc3a49d58da78e9ef7976b8878e9b3c8a2093a3d"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.PreparationRefusal.Fixture/README.md",
+      "sha256": "99103598cd1654db9029c2392c1d9a60ae8341b00d6c7ed7c6819c772732d920"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.ProfileLease.Failure.Fixture/Innvt.Framework.Core.ProfileLease.Failure.Fixture.csproj",
+      "sha256": "da6cdbcbc39c7f53e401a4dc8c78f6c22756a91395ddf221efdff078e87a1c2e"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.ProfileLease.Failure.Fixture/PROVENANCE.md",
+      "sha256": "745ca73750d672aa55a22f2c0fb9b4abde715bad4236918e82616e90046352bf"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.ProfileLease.Failure.Fixture/Program.cs",
+      "sha256": "26ee0ca4137e22094f911e298a3499c9656747fd44a51890c2aa8fc57cef8e2d"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.ProfileLease.Fixture/BindingDispatchCases.cs",
+      "sha256": "3d15b35b43cbbc85dbc489d1653c10df8846e52373a8c1be195f08ffe8bf4727"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.ProfileLease.Fixture/Innvt.Framework.Core.ProfileLease.Fixture.csproj",
+      "sha256": "f10f914a3450ec02e754c855191d14e3162fa70766611bcb6e831711f5bc0f68"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.ProfileLease.Fixture/LeaseReleaseCases.cs",
+      "sha256": "a2bc282af10b8bfc15f865bf232ce3c02c117664432b48fd6e340cecf80905f3"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.ProfileLease.Fixture/PROVENANCE.md",
+      "sha256": "b5e436c4cc4b5f69ebedbd9e20abcaf84dea31c745d53be3ce67956a38089a5c"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.ProfileLease.Fixture/Program.cs",
+      "sha256": "cf981a7dbef2cb7d4cb9be44833a9c012a46229e2119ff0f46d6e52c64f93bfb"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.SerializedPublication.Fixture/Innvt.Framework.Core.SerializedPublication.Fixture.csproj",
+      "sha256": "55a819e0678bd1083f353fdb63bf2673eb2bb792b04ffa0ac9e7172110f0e69f"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.SerializedPublication.Fixture/Program.cs",
+      "sha256": "7c7c946f9b61fdc78a35fbe5ed634195d0a64f29f8e9f444efc749973142a382"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Core.SerializedPublication.Fixture/README.md",
+      "sha256": "19d183993bc0bd08e43b1a42a4a7fbabf89c540c607dabf37a14968b8605461f"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Profile.Desktop.NewProfile.Fixture/Innvt.Framework.Profile.Desktop.NewProfile.Fixture.csproj",
+      "sha256": "c00312084e4a817bfe104fc7dd3c555b02a0c6d4f4861cad4a1775aa7c67cd1f"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Profile.Desktop.NewProfile.Fixture/Program.cs",
+      "sha256": "51ab71e3354c754b57413872a5ae929fa1ed2c750d4d5bfe136b906fd8dd5090"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Profile.Desktop.NewProfile.Fixture/README.md",
+      "sha256": "a8f18c8cb367cd12700043d7648719914b02092ba6d332526b3065c1e240828a"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Profile.ReadOnlySql.Fixture/Innvt.Framework.Profile.ReadOnlySql.Fixture.csproj",
+      "sha256": "d802d6d8f3ea2989a5f6710afbd3a9ac991d52ba494c0fc3f047dd3fe1fa7da9"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Profile.ReadOnlySql.Fixture/Program.cs",
+      "sha256": "02d92949dae01ebcae6f5f2e859f783ed7e24fa4600534f36ca4b51b159c72ed"
+    },
+    {
+      "path": "tests/contract/Innvt.Framework.Profile.ReadOnlySql.Fixture/README.md",
+      "sha256": "5ebb34a20f632d908d31aa2218ba4ca371ac2821c6a915bc0e9dbd2e5181087e"
+    },
+    {
+      "path": "tests/contract/QueuedContinuingProfile.SourceCases/QueuedContinuingProfileSourceCases.cs",
+      "sha256": "7df7a4aa03cca35b87bee3334b6c64b052ad29bd69a6f88ce307fa82f43f43e5"
+    },
+    {
+      "path": "tests/fixtures/source-generator-generated-grammar.json",
+      "sha256": "0823a14c7985270110bd06f146f65d7d8466cdc658657e4163696617cdf94b2c"
+    },
+    {
+      "path": "tests/native/test_android_profile_io.py",
+      "sha256": "be3cc1388a9802fcb6e13d5004b02ae57d8836aa52deebd391f020fe0069ab16"
+    },
+    {
+      "path": "tests/native/test_libtomcrypt_sources.py",
+      "sha256": "7cf2fd48143d604f64d55dd0b751684e4f7f9de1c7aaea7a0f45dee4b5ecc05a"
+    },
+    {
+      "path": "tests/native/test_profile_native_build.py",
+      "sha256": "694c23f4e1456ce115b0eea6494275c2c1d7a3fa8ef59226276dfff33a47b9f2"
+    },
+    {
+      "path": "tests/native/test_windows_sqlcipher.py",
+      "sha256": "3aaa7a1c12e86718cf1e00ffe0fdcdfa07b956747c6720b4c273e5917fd91d0a"
+    },
+    {
+      "path": "tests/password-container-browser-cases.mjs",
+      "sha256": "aadc11b8b07d6c4f65f3f3aefdfa90c83911ed9fb34906e7d38ca48aecfe9a08"
+    },
+    {
+      "path": "tests/protection-interop-fixture.mjs",
+      "sha256": "b86834b26a7d9b1e6d4c7f4bbe75e98a2c4ebda0b28ff11f88d0be904c0fd7ee"
+    },
+    {
+      "path": "tests/test_figma_complete_result.mjs",
+      "sha256": "99dd67727baa338c49464640fa47bdf4f6f7883b16b73dff275883ec39cde131"
+    },
+    {
+      "path": "tests/test_framework_root.py",
+      "sha256": "9f6c10b0208f8568ac3d062a0134250f05d267306b9bab8ad4e3e63482c06a36"
+    },
+    {
+      "path": "tests/test_localization_policy.py",
+      "sha256": "93a496ca45d1c957cf979bf4b7494cf445cd6a103e75f22ccb5cfdc50f69fcf2"
+    },
+    {
+      "path": "tests/test_localization_runtime.mjs",
+      "sha256": "54dbe678a95c74b98e310b9fc1c9864f320e9fbb755f16a291725a2cde0d0cad"
+    },
+    {
+      "path": "tests/test_navigation_disclosure.mjs",
+      "sha256": "5a5f16a16c62da87751e4b9895ddd01c780c58d09434735c8a8f4ab05bfa120c"
+    },
+    {
+      "path": "tests/test_owned_process_fresh_write.py",
+      "sha256": "ddb9c407ce469fcd3112da4eda7da8ce27400746574c0b46340febb67a2d38fe"
+    },
+    {
+      "path": "tests/test_owned_process_read_regular.py",
+      "sha256": "32a5058aadcfdc4c2884786053bc6dbe58785630cebd1158f4f4309700bf5a71"
+    },
+    {
+      "path": "tests/test_owned_windows.py",
+      "sha256": "fc9f09256f5c9aae2279d19846d69c481788f0293486688c508cf579b9b54b2c"
+    },
+    {
+      "path": "tests/test_password_container.mjs",
+      "sha256": "abc4aaea12f8e864560e6cf6253129f49920975c9c5b154ee9a0bb06a46b355d"
+    },
+    {
+      "path": "tests/test_portable_byte_protection.mjs",
+      "sha256": "198e6e19df776784b4a814f260ca57302e5ecfd857e45849e502fb838ef88ee3"
+    },
+    {
+      "path": "tests/test_public_source_readiness.py",
+      "sha256": "36541ce59af315161b33c920ad37ff16f379b43a721a9f06ffe4bce7580baea8"
+    },
+    {
+      "path": "tests/test_script_direction.mjs",
+      "sha256": "04388cc1b7d54ffcb2c265f304e3df64dcb7a061060afc7653eb1e6457f45a3b"
+    },
+    {
+      "path": "tests/test_sdk_artifact_identity.py",
+      "sha256": "a143a2d35507ecf31a13196e83d74b3a01098805e38a6291ae858baf0a635054"
+    },
+    {
+      "path": "tests/test_shared_mobile_workloads.py",
+      "sha256": "7f458e6f7fcbaef442a2013368e8a8cef65e113e87449050070a7928b07bec3b"
+    },
+    {
+      "path": "tests/types/browser-download.types.mts",
+      "sha256": "b9948f9c55d154454452349f1dce9685de1504f53ae5ed73a90b5d5f4e20c483"
+    },
+    {
+      "path": "tests/types/navigation-disclosure.types.mts",
+      "sha256": "d402688bc74d5cdd97abd50e94a991aa1464ec5c47c31faa65a8406388025bdc"
+    },
+    {
+      "path": "tests/types/password-container.types.mts",
+      "sha256": "44b942e2d8f5b462f721def0d8f1f2360121e9295a2fefc3ec2e045a0aae3326"
+    },
+    {
+      "path": "tests/ui/Innvt.Framework.Web.Navigation.Fixture/navigation.fixture.html",
+      "sha256": "4d00b852129dd3143d1b553dc23690af25b04f108aa5064a993a01723744de21"
+    },
+    {
+      "path": "tests/ui/Innvt.Framework.Web.Solid.Fixture/solid-static.fixture.html",
+      "sha256": "f5572e454dcb6d996901a16da0257206b0a8ae19c6b17521db317f00f1616cd8"
+    },
+    {
+      "path": "tests/web/json/tsconfig.json",
+      "sha256": "97aa457b2adb92a15fca061c7083c14c989eb424b6638c88b39e357fb787402e"
+    },
+    {
+      "path": "tests/web/json/unique-json.test.mjs",
+      "sha256": "f47614545bd586a1ec02f5ca950fa36c740399c9441931a5d3871d3aa683a627"
+    },
+    {
+      "path": "tests/web/json/unique-json.types.mts",
+      "sha256": "7899c08dfb5f9f866a4c49277566bb8c146ee19d709e11629ba3c58fdf38237e"
+    },
+    {
+      "path": "tests/web/presentation/presentation-surfaces.test.mjs",
+      "sha256": "c4666dc44190b3c5c5490909cab321d418b43b3c5d08b79ee3da3f8e055f556b"
+    },
+    {
+      "path": "tests/web/presentation/presentation-surfaces.types.mts",
+      "sha256": "364241c0bfc75bab7488bf22f52e8ec8d3d1972371036fdc22de38b4f8a8fdff"
+    },
+    {
+      "path": "tests/web/presentation/tsconfig.json",
+      "sha256": "5fc9e9feaab79901e6b5dc428c8df275eb8df0c4b3f2b459a0030cb465a7c3bc"
+    },
+    {
+      "path": "tests/web/test_navigation_disclosure_browser.mjs",
+      "sha256": "7c71f1b891463a701f53848afd19c4fdfde6a44075ffc1c9653ac3d5a3ccb414"
+    },
+    {
+      "path": "tests/web/test_surfaces_css.mjs",
+      "sha256": "61e09a36b6a74179b90276ebfef21b06744075c989a6d9a1671882fce418e822"
+    },
+    {
+      "path": "third_party/SQLitePCLRaw.Core/Directory.Build.props",
+      "sha256": "bf4d7389c627c2e8283b7a866baee29ff42950af93cb8902174a0f27d19876ee"
+    },
+    {
+      "path": "third_party/SQLitePCLRaw.Core/IGetFunctionPointer.cs",
+      "sha256": "4db11d4f36c95be3d9bde5afba2fc298bd5f95078b135bb070bc1ddc72067d9b"
+    },
+    {
+      "path": "third_party/SQLitePCLRaw.Core/LICENSE.TXT",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "third_party/SQLitePCLRaw.Core/LinkerDefinition.xml",
+      "sha256": "419e421aa405d89ff0d684e89930d85524b3c2dd22a6546d06c246b1c4c8d44c"
+    },
+    {
+      "path": "third_party/SQLitePCLRaw.Core/NOTICE.TXT",
+      "sha256": "5a1ab2f670f86dd2f8d42e40a8459cc278ca6d5225a7e2a5fa3ea0184396a6d9"
+    },
+    {
+      "path": "third_party/SQLitePCLRaw.Core/NuGet.config",
+      "sha256": "aec93b5637ab6d62470979a008990a4a336a287ab83a3f2541849ae735674055"
+    },
+    {
+      "path": "third_party/SQLitePCLRaw.Core/OwnedBridgeAssemblyInfo.cs",
+      "sha256": "663bb3d39b38fb7538078ac2ded46462c52feecfe5505979a888b6a8ed74221b"
+    },
+    {
+      "path": "third_party/SQLitePCLRaw.Core/PROVENANCE.md",
+      "sha256": "fb96f423fd9118af34e00eea64997d13cc0cd3524a270e3ffb49a9dc2acab8b1"
+    },
+    {
+      "path": "third_party/SQLitePCLRaw.Core/SQLitePCLRaw.core.PublicKey.snk",
+      "sha256": "27f6d77774b6994278b75e813476bbd83f4e3b48250ada59543ef8837d1820c5"
+    },
+    {
+      "path": "third_party/SQLitePCLRaw.Core/SQLitePCLRaw.core.csproj",
+      "sha256": "24522b5d7575eb9ee823ee18ab551999e0b230ab34a0a2a2245a0b8c9d952045"
+    },
+    {
+      "path": "third_party/SQLitePCLRaw.Core/attributes.cs",
+      "sha256": "b7a824e6cf85778a6bfc86973fe307a62835390d649a3bfccc3e189e63754f8f"
+    },
+    {
+      "path": "third_party/SQLitePCLRaw.Core/callbacks.cs",
+      "sha256": "1109c6f8093ad66032769dc431edfb386c671570f978a45f13fa7b18d668ad2d"
+    },
+    {
+      "path": "third_party/SQLitePCLRaw.Core/handles.cs",
+      "sha256": "17e4e4708c2a91d2cfa88ea6aa7a692af85757c3d40c7b2bbbe64ff825d831ae"
+    },
+    {
+      "path": "third_party/SQLitePCLRaw.Core/isqlite3.cs",
+      "sha256": "45811395b92c032baeff46db1011a33d098ea0268c7a9d78256643f282885637"
+    },
+    {
+      "path": "third_party/SQLitePCLRaw.Core/raw.NativeOwnership.cs",
+      "sha256": "2ba346f5becd9fbcc62f6b152ba7648879eccceee994f25fc4db3dc98d788a39"
+    },
+    {
+      "path": "third_party/SQLitePCLRaw.Core/raw.Ownership.Key.cs",
+      "sha256": "86763fd750c96a5b1d671f9b11fc1be756121e5cd94eed2f55f5b85b9c391dd5"
+    },
+    {
+      "path": "third_party/SQLitePCLRaw.Core/raw.Ownership.ReadControls.cs",
+      "sha256": "852e6bdb77dd81e0575bd12ed6aa00620776b59a5345fd9ca518becff09de667"
+    },
+    {
+      "path": "third_party/SQLitePCLRaw.Core/raw.Ownership.cs",
+      "sha256": "a39593d69e150fd6e843b4fba9fa2b246ed42c79966b6345e278b60546bd65c2"
+    },
+    {
+      "path": "third_party/SQLitePCLRaw.Core/raw.Provider.cs",
+      "sha256": "e5fe5ee1adaafe103613dbf7588215a7ddcc83a0c507e3b5346858d8c86df1d1"
+    },
+    {
+      "path": "third_party/SQLitePCLRaw.Core/raw.ProviderObservation.cs",
+      "sha256": "ae0d4255f8bc933ee05db6fce508d6d3ebba791f84480b0a5ead1aed6bc594dc"
+    },
+    {
+      "path": "third_party/SQLitePCLRaw.Core/raw.cs",
+      "sha256": "bb892b38f76aaaaec4b03999976abe3d9522e43ad5c23ab251413f479cfed357"
+    },
+    {
+      "path": "third_party/SQLitePCLRaw.Core/utf8z.cs",
+      "sha256": "46c56989bc3b034dad75baddf10fcc96425bc3b0aa1c87c670984588c8ff7042"
+    },
+    {
+      "path": "third_party/SQLitePCLRaw.Core/util.cs",
+      "sha256": "4ae2b6d79ed834582e7b419ea7d2e9406edda7b236f4332ad23a84b55947a25a"
+    },
+    {
+      "path": "web/archives/browser-download.d.mts",
+      "sha256": "7250386cef646fb78c7ddac290e7fc4b9a052ca7cfa7e49e1a6ecc0f2d4264b0"
+    },
+    {
+      "path": "web/archives/browser-download.mjs",
+      "sha256": "fcf895c2afdfd3c86a87962bda9ffef9f6853bdbf6ba7102ade8b5a5802565b1"
+    },
+    {
+      "path": "web/archives/password-container.d.mts",
+      "sha256": "2da7703ce38fe6ffb9cf20d1e06fd383f47b67beb511d454af960f3246542cc6"
+    },
+    {
+      "path": "web/archives/password-container.mjs",
+      "sha256": "8534cf19eed727dcd245e5108832eea4f0f1ef83b48385fd0b2941fea2494d85"
+    },
+    {
+      "path": "web/design/icons.generated.json",
+      "sha256": "bdd02ed0dcc454be94a6ec94974667658e637101fb887c52b10b2f7821fc6d43"
+    },
+    {
+      "path": "web/design/icons.generated.json.license",
+      "sha256": "244708e203ba79a4d11fa76c237e02519ec66e1768bf86125635eae154312c71"
+    },
+    {
+      "path": "web/design/metrics.generated.json",
+      "sha256": "ae1ea3f6968e9c56c304a4fbaf74d5d73b4811f55fadfe8f10ebf87c3d720b5f"
+    },
+    {
+      "path": "web/json/PROVENANCE.md",
+      "sha256": "9ba5873753a3a9bd14e7bd1e123ee5dd3f91e4fcf80033fdce4d94dfee0c6cbf"
+    },
+    {
+      "path": "web/json/unique-json.d.mts",
+      "sha256": "6665533e01876ad3413767b0917d46eae0df8788280ca019822ee01c4f00adad"
+    },
+    {
+      "path": "web/json/unique-json.mjs",
+      "sha256": "4354cc1b18515067c4781487a5c85199e1efcd4663a833cfc5b8c7dfbcbd6416"
+    },
+    {
+      "path": "web/localization/common.generated.mjs",
+      "sha256": "c4d3c285c375986e0deb4e0f742ab17e25982cec054241e051045a99ddec91be"
+    },
+    {
+      "path": "web/localization/localization-runtime.d.mts",
+      "sha256": "386ee1cb88c14cbbb4cb1defe4fb8c3fdb3c4c62c2baf6a4d2671178f8bb523d"
+    },
+    {
+      "path": "web/localization/localization-runtime.mjs",
+      "sha256": "4b9c97f11ec6ba71ad12f92dcf3a8b945ec75db7020c73e97d84a3a16a7f877c"
+    },
+    {
+      "path": "web/localization/policy.generated.mjs",
+      "sha256": "36aed118f859c1b29acabcc5ab83ede59d0edb545bf721de1021bfb4fea8fc27"
+    },
+    {
+      "path": "web/navigation/navigation-disclosure.d.mts",
+      "sha256": "257b17a69e0b4d7efb5919fb1b8011b7894ea16b22f44012e051df6f5e5fc2ba"
+    },
+    {
+      "path": "web/navigation/navigation-disclosure.mjs",
+      "sha256": "a2e2824275045d54370e912a735b2418b9afddb008180be2dcb7a4a6dbde773d"
+    },
+    {
+      "path": "web/presentation/figma-complete-result.d.mts",
+      "sha256": "6f90cbdde295810ff568426478cccd02e47287cad137ba28529238e26add4aac"
+    },
+    {
+      "path": "web/presentation/figma-complete-result.mjs",
+      "sha256": "18777b1a95e0969e317e02a4af547a0c918a515e706de1fe361cded6f1cf3fc6"
+    },
+    {
+      "path": "web/presentation/presentation-surfaces.d.mts",
+      "sha256": "5058fbb1b3bf2c167ac4bd8325cff514f7f42a7b5f3684355d7d85626f80f085"
+    },
+    {
+      "path": "web/presentation/presentation-surfaces.mjs",
+      "sha256": "7f13a6e7e1e1cd8c598fcc61a5f0b95deb70158acca5c76d9065318d341343f3"
+    },
+    {
+      "path": "web/protection/portable-byte-protection.mjs",
+      "sha256": "877198f66cbc2c6ef2684181b2fc88087a1e0fcb05333cdae9341f3ee981f5be"
+    },
+    {
+      "path": "web/styles/design-tokens.css",
+      "sha256": "80073996f32c8b16e2a3136efdb50e612b30904cd156d1bf30d9d9ce58cf216f"
+    },
+    {
+      "path": "web/styles/innvt-surfaces.css",
+      "sha256": "b5a2cf8065e20f1df88c219c75d7e7d7ab0e28074f4ba96e9770e507e683f33d"
+    }
+  ]
+}

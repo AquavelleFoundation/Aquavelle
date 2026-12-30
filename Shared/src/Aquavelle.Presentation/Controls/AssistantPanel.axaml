@@ -1,0 +1,26 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Aquavelle.Presentation.Assistant" xmlns:controls="using:Aquavelle.Presentation.Controls" xmlns:innvt="using:Innvt.Framework.Avalonia.Controls" xmlns:mark="using:Aquavelle.Presentation.Companion" x:Class="Aquavelle.Presentation.Controls.AssistantPanel"
+             x:DataType="vm:AssistantPanelViewModel">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Spacing="16" Margin="20">
+      <TextBlock Classes="secondary" Text="{DynamicResource Text.shared.local.actions.disclosure}" />
+      <StackPanel Spacing="6">
+        <Grid ColumnDefinitions="Auto,*">
+          <controls:IconView IconId="search" Foreground="{DynamicResource AquaMutedTextBrush}" Margin="0,0,8,0" VerticalAlignment="Center" />
+          <TextBox x:Name="ActionSearch" Grid.Column="1" Text="{Binding SearchText}" PlaceholderText="{DynamicResource Text.shared.find.action}" AutomationProperties.Name="{DynamicResource Text.shared.find.action}" />
+        </Grid>
+        <innvt:LiveTextBlock Text="{Binding SearchValidationMessage}" IsVisible="{Binding HasSearchValidation}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+      </StackPanel>
+      <Border Classes="card" Padding="16">
+        <StackPanel Spacing="8">
+          <innvt:LiveTextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+          <Border IsVisible="{Binding IsRunning}"><ProgressBar Classes="innvt-loading-progress" Height="3" /></Border>
+          <Button Classes="icon-only" x:Name="CancelLocalAction" IsVisible="{Binding IsRunning}" HorizontalAlignment="Left" AutomationProperties.Name="{DynamicResource Text.shared.cancel.action}" ToolTip.Tip="{DynamicResource Text.shared.cancel.action}"><controls:IconView IconId="cancel" /></Button>
+        </StackPanel>
+      </Border>
+      <TextBlock Text="{DynamicResource Text.shared.no.matches}" IsVisible="{Binding HasNoMatches}" TextWrapping="Wrap" />
+      <innvt:ExplicitTemplatePresenter x:Name="ActionRowsHost" DataContext="{x:Null}" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

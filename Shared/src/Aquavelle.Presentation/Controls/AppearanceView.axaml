@@ -1,0 +1,42 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Aquavelle.Presentation.Preferences" xmlns:controls="using:Aquavelle.Presentation.Controls" xmlns:innvt="using:Innvt.Framework.Avalonia.Controls"
+             x:Class="Aquavelle.Presentation.Controls.AppearanceView"
+             x:DataType="vm:AppearanceViewModel">
+  <StackPanel Spacing="20" MaxWidth="{DynamicResource InnvtFormMaxWidth}" HorizontalAlignment="Stretch">
+    <Border Classes="card">
+      <StackPanel Spacing="18">
+        <TextBlock Text="{DynamicResource Text.shared.appearance.make.it.yours}" FontSize="{DynamicResource AquaFontSection}" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <TextBlock Classes="secondary" Text="{DynamicResource Text.shared.appearance.same.features}" />
+        <StackPanel Spacing="6">
+          <TextBlock Text="{DynamicResource Text.shared.appearance.label}" TextWrapping="Wrap" />
+          <controls:SelectionComboBox ItemsSource="{Binding AppearanceChoices}" SelectedItem="{Binding Appearance}" HorizontalAlignment="Stretch"
+                    AutomationProperties.Name="{DynamicResource Text.shared.appearance.label}" IsEnabled="{Binding !IsLoading}" ><controls:SelectionComboBox.ItemTemplate><DataTemplate x:CompileBindings="False"><controls:ResourceTextBlock Value="{Binding}" ResourcePrefix="shared.appearance.mode." Template="{DynamicResource Text.shared.unsupported.choice}" OriginalTemplate="{DynamicResource OriginalText.shared.unsupported.choice}" FormattingCulture="{DynamicResource AquavelleFormattingCulture}" TextWrapping="Wrap" /></DataTemplate></controls:SelectionComboBox.ItemTemplate></controls:SelectionComboBox>
+        </StackPanel>
+        <StackPanel Spacing="6">
+          <TextBlock Text="{DynamicResource Text.shared.material.label}" TextWrapping="Wrap" />
+          <controls:SelectionComboBox ItemsSource="{Binding MaterialChoices}" SelectedItem="{Binding Material}" HorizontalAlignment="Stretch"
+                    AutomationProperties.Name="{DynamicResource Text.shared.material.label}" IsEnabled="{Binding !IsLoading}" ><controls:SelectionComboBox.ItemTemplate><DataTemplate x:CompileBindings="False"><controls:ResourceTextBlock Value="{Binding}" ResourcePrefix="shared.material.mode." Template="{DynamicResource Text.shared.unsupported.choice}" OriginalTemplate="{DynamicResource OriginalText.shared.unsupported.choice}" FormattingCulture="{DynamicResource AquavelleFormattingCulture}" TextWrapping="Wrap" /></DataTemplate></controls:SelectionComboBox.ItemTemplate></controls:SelectionComboBox>
+          <TextBlock Classes="caption" Text="{DynamicResource Text.shared.material.guidance}" />
+        </StackPanel>
+        <CheckBox Content="{DynamicResource Text.shared.reduce.motion}" IsChecked="{Binding ReduceMotion}" MinHeight="{DynamicResource AquaMinTouchSize}" IsEnabled="{Binding !IsLoading}" />
+        <CheckBox Content="{DynamicResource Text.shared.show.companion}" IsChecked="{Binding ShowCompanion}" MinHeight="{DynamicResource AquaMinTouchSize}" IsEnabled="{Binding !IsLoading}" />
+      </StackPanel>
+    </Border>
+    <Border Classes="card">
+      <StackPanel Spacing="8">
+        <TextBlock Text="{DynamicResource Text.shared.comfort.first}" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <TextBlock Classes="secondary" Text="{Binding SystemGuidance}" />
+        <TextBlock Classes="caption" Text="{DynamicResource Text.shared.system.accessibility.priority}" />
+        <innvt:FormRecoveryBanner x:Name="AppearanceRecoveryBanner"
+                                  IsVisible="{Binding HasUnresolvedPreferences}"
+                                  IsSolid="{Binding EffectiveSolid}"
+                                  Title="{DynamicResource Text.shared.comfort.first}"
+                                  Description="{Binding SaveMessage}"
+                                  StatusLabel="{DynamicResource Text.shared.appearance.label}" />
+        <Button x:Name="KeepSessionOnlyAction" IsVisible="{Binding HasUnresolvedPreferences}" IsEnabled="{Binding !IsLoading}"><AccessText Text="{DynamicResource Text.shared.appearance.keep.session.only}" TextWrapping="Wrap" /></Button>
+        <innvt:LiveTextBlock Text="{Binding SaveMessage}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</UserControl>

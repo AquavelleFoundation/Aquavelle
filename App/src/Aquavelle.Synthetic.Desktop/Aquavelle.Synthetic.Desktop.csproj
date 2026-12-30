@@ -1,0 +1,49 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Aquavelle.Synthetic.Desktop</AssemblyName>
+    <RootNamespace>Aquavelle.Synthetic.Desktop</RootNamespace>
+    <InnvtApplicationDisplayName>Aquavelle Synthetic Preview</InnvtApplicationDisplayName>
+    <ApplicationTitle>Aquavelle Synthetic Preview</ApplicationTitle>
+    <InnvtEnforceAppIdentity>true</InnvtEnforceAppIdentity>
+    <IsPackable>false</IsPackable>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <PreviewPythonExecutable Condition="'$(PreviewPythonExecutable)' == ''">python3</PreviewPythonExecutable>
+    <PreviewGeneratedDirectory>$(MSBuildProjectDirectory)/obj/SyntheticViews/$(Configuration)/$(TargetFramework)/$(RuntimeIdentifier)/</PreviewGeneratedDirectory>
+    <!-- The separately admitted preview tuple keeps generated inputs under its common owned obj root. -->
+    <PreviewGeneratedDirectory Condition="'$(AquavelleSyntheticPreviewOutputs)' == 'true'">$(BaseIntermediateOutputPath)SyntheticViews/$(Configuration)/$(TargetFramework)/$(RuntimeIdentifier)/</PreviewGeneratedDirectory>
+    <Version>$(AppDisplayVersion)-synthetic</Version>
+    <InformationalVersion>$(AppDisplayVersion)-synthetic</InformationalVersion>
+    <ApplicationIcon>../../../Shared/design/brand/app-icons/app-icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" />
+    <ProjectReference Include="../Aquavelle.UI/Aquavelle.UI.csproj" />
+    <!-- No Infrastructure, production Desktop head, platform stores or provider composition. -->
+    <None Include="../../../Shared/design/brand/app-icons/app-icon.icns" Link="aquavelle.icns"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(InnvtFrameworkMode)' != 'LocalSource'">
+    <PackageReference Include="Innvt.Framework.Contracts" />
+    <PackageReference Include="Innvt.Framework.Contracts.Avalonia" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(InnvtFrameworkMode)' == 'OfficialPackage'">
+    <PackageReference Include="Innvt.Framework.Avalonia.Desktop" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(InnvtFrameworkMode)' == 'LocalSource'">
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Avalonia.Desktop/Innvt.Framework.Avalonia.Desktop.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaXaml Include="$(PreviewGeneratedDirectory)SyntheticWelcomeView.axaml" />
+    <AvaloniaXaml Include="$(PreviewGeneratedDirectory)SyntheticLocalWorkspaceView.axaml" />
+    <Compile Include="$(PreviewGeneratedDirectory)PreviewCommandTargets.g.cs" />
+    <EmbeddedResource Include="$(PreviewGeneratedDirectory)SyntheticViewInputs.json" LogicalName="Aquavelle.Synthetic.Desktop.SourceViews.json" />
+  </ItemGroup>
+  <Target Name="GenerateSyntheticPreviewViews" BeforeTargets="PrepareForBuild"
+          Inputs="$(MSBuildProjectDirectory)/GeneratePreviewViews.py;$(MSBuildProjectDirectory)/../Aquavelle.UI/Features/Welcome/WelcomeView.axaml;$(MSBuildProjectDirectory)/../Aquavelle.UI/Features/Workspace/LocalWorkspaceView.axaml"
+          Outputs="$(PreviewGeneratedDirectory)SyntheticWelcomeView.axaml;$(PreviewGeneratedDirectory)SyntheticLocalWorkspaceView.axaml;$(PreviewGeneratedDirectory)PreviewCommandTargets.g.cs;$(PreviewGeneratedDirectory)SyntheticViewInputs.json">
+    <Exec Command="&quot;$(PreviewPythonExecutable)&quot; &quot;$(MSBuildProjectDirectory)/GeneratePreviewViews.py&quot; --welcome &quot;$(MSBuildProjectDirectory)/../Aquavelle.UI/Features/Welcome/WelcomeView.axaml&quot; --workspace &quot;$(MSBuildProjectDirectory)/../Aquavelle.UI/Features/Workspace/LocalWorkspaceView.axaml&quot; --output &quot;$(PreviewGeneratedDirectory)&quot;" />
+  </Target>
+</Project>

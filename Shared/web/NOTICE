@@ -1,0 +1,10 @@
+Copyright Aquavelle contributors. Generated adapters and the canonical Aquavelle artwork are distributed under MPL-2.0; see ../LICENSE and ../NOTICE. JSON and binary files use this adjacent notice because their formats do not carry source comments. The exact original SVG bytes are preserved. Software licensing does not grant trademark endorsement and does not relicense user-created content. Welcome scene provenance is recorded in ../design/welcome/{scenes.json,prompts.json}.
+
+Framework localization copies retain their source-header licences and copyright
+notices. policy.generated.mjs includes a script-direction projection derived
+from Unicode CLDR 46 and uses MPL-2.0 AND Unicode-3.0. The selected public
+Framework sources include the original CLDR snapshot and its licence sidecar,
+NOTICES/Unicode-CLDR.txt and the full LICENSES/Unicode-3.0.txt grant. The profile
+version, upstream commit and source digest are recorded in the generated policy
+and Framework localization provenance. Preserve these notices and sources with
+redistributed covered browser assets.

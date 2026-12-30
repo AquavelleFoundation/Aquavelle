@@ -1,0 +1,18 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Localization/en.json" LogicalName="Aquavelle.Presentation.Localization.en.json" />
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <ProjectReference Include="../Aquavelle.Assistant.Core/Aquavelle.Assistant.Core.csproj" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Core/Innvt.Framework.Core.csproj" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Design/Innvt.Framework.Design.csproj" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Avalonia/Innvt.Framework.Avalonia.csproj" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Platform.Desktop/Innvt.Framework.Platform.Desktop.csproj" />
+  </ItemGroup>
+</Project>

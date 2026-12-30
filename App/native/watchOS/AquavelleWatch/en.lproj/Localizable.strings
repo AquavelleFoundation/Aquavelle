@@ -1,0 +1,30 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+/* Copyright Aquavelle contributors. English reference; unprovided languages fall back to English. */
+"workspace.title" = "Local project";
+"copy.saved" = "Saved copy from iPhone";
+"copy.expires" = "Visible until";
+"copy.hidden" = "A private project copy is available.";
+"copy.reveal" = "Show copy";
+"copy.forget" = "Forget copy";
+"tasks.empty" = "No saved tasks in this copy.";
+"task.complete" = "Complete";
+"task.open" = "Open task";
+"phone.absent" = "iPhone messaging unavailable";
+"continuation.offer" = "Continue on active iPhone";
+"continuation.instructions" = "Open Aquavelle on iPhone first. This only opens the original project; it never changes a task.";
+"continuation.requesting" = "Waiting for the original iPhone request.";
+"continuation.opened" = "The iPhone opened the original workspace.";
+"continuation.refused" = "The request was not accepted. Check iPhone and review a new copy.";
+"continuation.unknown" = "The result is unknown. Check iPhone before reviewing another copy.";
+"status.empty" = "On iPhone, open a local project and review a private watch copy.";
+"status.expired" = "This copy has expired. Review a new copy on iPhone.";
+"status.unavailable" = "Connect the Aquavelle iPhone companion to share a copy.";
+"status.invalid" = "This copy could not be opened.";
+"status.hidden" = "Private project copy hidden.";
+"status.ready" = "Read-only project copy.";
+"about.title" = "About";
+"about.license" = "MPL 2.0 licence";
+"about.notice" = "Notices";
+"about.source" = "Version source";
+"about.source.unavailable" = "Source publication unavailable";
+"about.text.unavailable" = "Bundled text unavailable";

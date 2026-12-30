@@ -1,0 +1,14 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="using:Aquavelle.UI.Views"
+        x:Class="Aquavelle.UI.Views.MainWindow"
+        Title="Aquavelle"
+        Icon="avares://Aquavelle.UI/Assets/aquavelle.png"
+        Width="1280"
+        Height="800"
+        MinWidth="360"
+        MinHeight="480"
+        Background="Transparent">
+    <views:MainView />
+</Window>

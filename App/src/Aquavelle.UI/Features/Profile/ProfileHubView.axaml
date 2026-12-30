@@ -1,0 +1,9 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vm="using:Aquavelle.UI.Features.Profile" xmlns:connected="using:Aquavelle.UI.Features.Connected" xmlns:innvt="using:Innvt.Framework.Avalonia.Controls"
+ x:Class="Aquavelle.UI.Features.Profile.ProfileHubView" x:DataType="vm:ProfileHubViewModel">
+ <StackPanel Spacing="20"><Border Classes="card"><innvt:ExplicitTemplatePresenter x:Name="SessionPresenter" DataContext="{x:Null}" /></Border>
+  <Border Classes="card"><StackPanel Spacing="8"><Button x:Name="OpenWorkspaceAction"><AccessText Text="{DynamicResource Text.ui.my.projects.on.this.device}" TextWrapping="Wrap" /></Button><Button x:Name="OpenRecoveryAction"><AccessText Text="{DynamicResource Text.ui.encrypted.export.or.restore}" TextWrapping="Wrap" /></Button><Button x:Name="OpenAppearanceAction"><AccessText Text="{DynamicResource Text.appearance}" /></Button><Button x:Name="OpenLanguageAction"><AccessText Text="{DynamicResource Text.language}" /></Button><Button x:Name="OpenAboutAction"><AccessText Text="{DynamicResource Text.ui.version.source.and.licences}" /></Button></StackPanel></Border>
+  <Button x:Name="OpenProjectsAction"><AccessText Text="{DynamicResource Text.ui.my.connected.projects}" TextWrapping="Wrap" /></Button><Button x:Name="OpenModerationAction" IsVisible="{Binding Session.CanReview}"><AccessText Text="{DynamicResource Text.ui.operator.review.queues}" TextWrapping="Wrap" /></Button>
+  <Expander Header="{DynamicResource Text.ui.local.name.and.currency}"><innvt:ExplicitTemplatePresenter x:Name="LocalProfilePresenter" DataContext="{x:Null}" /></Expander><innvt:ExplicitTemplatePresenter x:Name="PeoplePresenter" DataContext="{x:Null}" /><Expander Header="{DynamicResource Text.ui.model.weather.forecast}"><innvt:ExplicitTemplatePresenter x:Name="WeatherPresenter" DataContext="{x:Null}" /></Expander>
+ </StackPanel>
+</UserControl>

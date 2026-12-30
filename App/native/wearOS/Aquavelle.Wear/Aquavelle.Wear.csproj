@@ -1,0 +1,42 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<!-- Copyright Aquavelle contributors. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Explicit native Wear source head; ordinary solution builds do not acquire a workload. -->
+    <AquavelleBuildWear Condition="'$(AquavelleBuildWear)' == ''">false</AquavelleBuildWear>
+    <TargetFramework Condition="'$(AquavelleBuildWear)' == 'true'">net10.0-android</TargetFramework>
+    <TargetFramework Condition="'$(AquavelleBuildWear)' != 'true'">net10.0</TargetFramework>
+    <OutputType Condition="'$(AquavelleBuildWear)' == 'true'">Exe</OutputType>
+    <OutputType Condition="'$(AquavelleBuildWear)' != 'true'">Library</OutputType>
+    <EnableDefaultCompileItems Condition="'$(AquavelleBuildWear)' != 'true'">false</EnableDefaultCompileItems>
+    <RootNamespace>Aquavelle.Wear</RootNamespace>
+    <SupportedOSPlatformVersion Condition="'$(AquavelleBuildWear)' == 'true'">30</SupportedOSPlatformVersion>
+    <!-- Data Layer requires the SAME app ID and signing certificate as the Android phone. -->
+    <ApplicationId Condition="'$(AquavelleBuildWear)' == 'true'">com.innvt.aquavelle</ApplicationId>
+    <ApplicationVersion Condition="'$(AquavelleBuildWear)' == 'true'">$(AppVersionCode)</ApplicationVersion>
+    <ApplicationDisplayVersion Condition="'$(AquavelleBuildWear)' == 'true'">$(AppDisplayVersion)</ApplicationDisplayVersion>
+    <AndroidPackageFormat Condition="'$(AquavelleBuildWear)' == 'true'">apk</AndroidPackageFormat>
+    <AndroidEnableProfiledAot Condition="'$(AquavelleBuildWear)' == 'true'">false</AndroidEnableProfiledAot>
+    <InnvtApplicationNoticePreservePublishMetadata>false</InnvtApplicationNoticePreservePublishMetadata>
+    <InnvtApplicationNoticeResourcePrefix>Aquavelle.Wear.Notices.Framework</InnvtApplicationNoticeResourcePrefix>
+    <InnvtApplicationNoticePackagePrefix>Licences/framework</InnvtApplicationNoticePackagePrefix>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(AquavelleBuildWear)' != 'true'">
+    <Compile Include="PlatformHeadMarker.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(AquavelleBuildWear)' == 'true'">
+    <ProjectReference Include="../../../src/Aquavelle.Application/Aquavelle.Application.csproj" />
+    <!-- One original icon/export policy; no editable Wear copy or modified logo. -->
+    <AndroidResource Include="../../../../Shared/design/brand/app-icons/android/mipmap-mdpi/ic_launcher.png" Link="Resources/mipmap-mdpi/ic_launcher.png" />
+    <AndroidResource Include="../../../../Shared/design/brand/app-icons/android/mipmap-hdpi/ic_launcher.png" Link="Resources/mipmap-hdpi/ic_launcher.png" />
+    <AndroidResource Include="../../../../Shared/design/brand/app-icons/android/mipmap-xhdpi/ic_launcher.png" Link="Resources/mipmap-xhdpi/ic_launcher.png" />
+    <AndroidResource Include="../../../../Shared/design/brand/app-icons/android/mipmap-xxhdpi/ic_launcher.png" Link="Resources/mipmap-xxhdpi/ic_launcher.png" />
+    <AndroidResource Include="../../../../Shared/design/brand/app-icons/android/mipmap-xxxhdpi/ic_launcher.png" Link="Resources/mipmap-xxxhdpi/ic_launcher.png" />
+    <EmbeddedResource Include="../../../LICENSE" LogicalName="Aquavelle.Wear.Notices.LICENSE" />
+    <EmbeddedResource Include="../../../NOTICE" LogicalName="Aquavelle.Wear.Notices.NOTICE" />
+    <EmbeddedResource Include="../../../THIRD_PARTY_NOTICES.md" LogicalName="Aquavelle.Wear.Notices.THIRD_PARTY_NOTICES.md" />
+    <EmbeddedResource Include="../../../../Shared/docs/third-party/*.txt" LogicalName="Aquavelle.Wear.Notices.ThirdParty.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../../../Shared/release/readiness.json" LogicalName="Aquavelle.Wear.Notices.readiness.json" />
+  </ItemGroup>
+  <Import Project="$(InnvtFrameworkRoot)/eng/ApplicationNotices.props" Condition="'$(AquavelleBuildWear)' == 'true' And '$(InnvtFrameworkMode)' == 'LocalSource' And Exists('$(InnvtFrameworkRoot)/eng/ApplicationNotices.props')" />
+</Project>

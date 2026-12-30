@@ -1,0 +1,19 @@
+{
+  "schema": "innvt.prepared-sdk-phase.v1",
+  "project": "src/Aquavelle.Platform.Desktop/Aquavelle.Platform.Desktop.csproj",
+  "properties": {
+    "Configuration": "Release",
+    "AquavelleWindowsMedia": "true",
+    "RuntimeIdentifier": "win-x64",
+    "SelfContained": "false",
+    "TreatWarningsAsErrors": "true"
+  },
+  "steps": [
+    {
+      "kind": "restore"
+    },
+    {
+      "kind": "build"
+    }
+  ]
+}

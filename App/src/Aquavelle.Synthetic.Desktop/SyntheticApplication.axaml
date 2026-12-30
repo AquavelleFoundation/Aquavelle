@@ -1,0 +1,9 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Aquavelle.Synthetic.Desktop.SyntheticApplication" Name="Aquavelle Synthetic Preview"
+             RequestedThemeVariant="Light">
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://Aquavelle.Presentation/Themes/AquavelleTheme.axaml" />
+  </Application.Styles>
+</Application>

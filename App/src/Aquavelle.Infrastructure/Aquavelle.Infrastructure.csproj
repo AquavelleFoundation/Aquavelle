@@ -1,0 +1,36 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BouncyCastle.Cryptography" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
+    <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite.Core" />
+    <PackageReference Include="SQLitePCLRaw.core" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlcipher" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(InnvtFrameworkMode)' != 'LocalSource'">
+    <PackageReference Include="Innvt.Framework.Contracts" />
+    <PackageReference Include="Innvt.Framework.Contracts.Crypto" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(InnvtFrameworkMode)' == 'LocalSource'">
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Contracts/Innvt.Framework.Contracts.csproj" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Contracts.Crypto/Innvt.Framework.Contracts.Crypto.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Aquavelle.Domain\Aquavelle.Domain.csproj" />
+    <ProjectReference Include="..\Aquavelle.Application\Aquavelle.Application.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,1158 @@
+Platform package declarations (restore metadata only; not a distributed-payload claim).
+Original package copyright and licence declaration strings are preserved below; they are not Aquavelle copyrights.
+
+Avalonia.Android/11.3.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Angle.Windows.Natives/2.1.25547.20250602
+Licence declaration: {"type": "file", "value": "LICENSE"}
+Copyright: Copyright 2013-2025 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: ANGLE-2.1.25547.20250602-BSD.txt
+
+Avalonia.BuildServices/11.3.2
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2023-2025 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Controls.ColorPicker/11.3.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Desktop/11.3.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Diagnostics/11.3.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Fonts.Inter/11.3.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt, Inter-OFL-1.1.txt
+
+Avalonia.FreeDesktop/11.3.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Native/11.3.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Remote.Protocol/11.3.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Skia/11.3.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Themes.Fluent/11.3.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Themes.Simple/11.3.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Win32/11.3.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia.X11/11.3.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia.iOS/11.3.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia/11.3.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+CommunityToolkit.Mvvm/8.4.0
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: (c) .NET Foundation and Contributors. All rights reserved.
+Authors: Microsoft
+Retained texts: CommunityToolkit-8.4.0-MIT.txt, CommunityToolkit-8.4.0-THIRD-PARTY-NOTICES.txt
+
+HarfBuzzSharp.NativeAssets.Android/8.3.1.1
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+HarfBuzzSharp.NativeAssets.Linux/8.3.1.1
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+HarfBuzzSharp.NativeAssets.WebAssembly/8.3.1.1
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+HarfBuzzSharp.NativeAssets.Win32/8.3.1.1
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+HarfBuzzSharp.NativeAssets.iOS/8.3.1.1
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+HarfBuzzSharp.NativeAssets.macOS/8.3.1.1
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+HarfBuzzSharp/8.3.1.1
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: SkiaSharp-MIT.txt
+
+MicroCom.Runtime/0.11.0
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2021 © Nikita Tsukanov
+Authors: MicroCom.Runtime
+Retained texts: MicroCom-0.11-MIT.txt
+
+Microsoft.Bcl.Cryptography/10.0.2
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-Bcl-Cryptography-10.0.2-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Data.Sqlite.Core/9.0.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: EFCore-9.0.3-MIT.txt
+
+Microsoft.EntityFrameworkCore.Abstractions/9.0.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: EFCore-9.0.3-MIT.txt
+
+Microsoft.EntityFrameworkCore.Analyzers/9.0.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: EFCore-9.0.3-MIT.txt
+
+Microsoft.EntityFrameworkCore.Relational/9.0.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: EFCore-9.0.3-MIT.txt
+
+Microsoft.EntityFrameworkCore.Sqlite.Core/9.0.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: EFCore-9.0.3-MIT.txt
+
+Microsoft.EntityFrameworkCore/9.0.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: EFCore-9.0.3-MIT.txt
+
+Microsoft.Extensions.Caching.Abstractions/9.0.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-Extensions-9.0.3-MIT.txt, DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.Caching.Memory/9.0.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-Extensions-9.0.3-MIT.txt, DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.Configuration.Abstractions/9.0.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-Extensions-9.0.3-MIT.txt, DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.DependencyInjection.Abstractions/9.0.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-Extensions-9.0.3-MIT.txt, DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.DependencyInjection/9.0.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-Extensions-9.0.3-MIT.txt, DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.DependencyModel/9.0.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-Extensions-9.0.3-MIT.txt, DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.Logging.Abstractions/9.0.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-Extensions-9.0.3-MIT.txt, DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.Logging.Debug/9.0.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-Extensions-9.0.3-MIT.txt, DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.Logging/9.0.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-Extensions-9.0.3-MIT.txt, DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.Options/9.0.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-Extensions-9.0.3-MIT.txt, DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.Primitives/9.0.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-Extensions-9.0.3-MIT.txt, DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt
+
+Microsoft.IdentityModel.Abstractions/8.23.0
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: IdentityModel-8.23-MIT.txt
+
+Microsoft.IdentityModel.JsonWebTokens/8.23.0
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: IdentityModel-8.23-MIT.txt
+
+Microsoft.IdentityModel.Logging/8.23.0
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: IdentityModel-8.23-MIT.txt
+
+Microsoft.IdentityModel.Protocols.OpenIdConnect/8.23.0
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: IdentityModel-8.23-MIT.txt
+
+Microsoft.IdentityModel.Protocols/8.23.0
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: IdentityModel-8.23-MIT.txt
+
+Microsoft.IdentityModel.Tokens/8.23.0
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: IdentityModel-8.23-MIT.txt
+
+Microsoft.NET.ILLink.Tasks/10.0.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-10.0.401-MIT.txt, DotNet-Bcl-Cryptography-10.0.2-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Web.WebView2/1.0.4258.31
+Licence declaration: {"type": "file", "value": "LICENSE.txt"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: WebView2-1.0.4258.31-LICENSE.txt, WebView2-1.0.4258.31-NOTICE.txt
+
+SQLitePCLRaw.bundle_e_sqlcipher/2.1.11
+Licence declaration: {"type": "expression", "value": "Apache-2.0"}
+Copyright: Copyright 2014-2024 SourceGear, LLC
+Authors: Eric Sink
+Retained texts: SQLitePCLRaw-2.1.11-Apache-2.0.txt
+
+SQLitePCLRaw.core/2.1.11
+Licence declaration: {"type": "expression", "value": "Apache-2.0"}
+Copyright: Copyright 2014-2024 SourceGear, LLC
+Authors: Eric Sink
+Retained texts: SQLitePCLRaw-2.1.11-Apache-2.0.txt
+
+SQLitePCLRaw.lib.e_sqlcipher.android/2.1.11
+Licence declaration: {"type": "expression", "value": "Apache-2.0"}
+Copyright: Copyright 2014-2024 SourceGear, LLC
+Authors: Eric Sink
+Retained texts: SQLitePCLRaw-2.1.11-Apache-2.0.txt
+
+SQLitePCLRaw.lib.e_sqlcipher.ios/2.1.11
+Licence declaration: {"type": "expression", "value": "Apache-2.0"}
+Copyright: Copyright 2014-2024 SourceGear, LLC
+Authors: Eric Sink
+Retained texts: SQLitePCLRaw-2.1.11-Apache-2.0.txt
+
+SQLitePCLRaw.lib.e_sqlcipher/2.1.11
+Licence declaration: {"type": "expression", "value": "Apache-2.0"}
+Copyright: Copyright 2014-2024 SourceGear, LLC
+Authors: Eric Sink
+Retained texts: LibTomCrypt-license.txt, SQLCipher-4.5.2-BSD-3-Clause.txt, SQLite-public-domain.txt, SQLitePCLRaw-2.1.11-Apache-2.0.txt
+
+SQLitePCLRaw.provider.e_sqlcipher/2.1.11
+Licence declaration: {"type": "expression", "value": "Apache-2.0"}
+Copyright: Copyright 2014-2024 SourceGear, LLC
+Authors: Eric Sink
+Retained texts: SQLitePCLRaw-2.1.11-Apache-2.0.txt
+
+SQLitePCLRaw.provider.internal/2.1.11
+Licence declaration: {"type": "expression", "value": "Apache-2.0"}
+Copyright: Copyright 2014-2024 SourceGear, LLC
+Authors: Eric Sink
+Retained texts: SQLitePCLRaw-2.1.11-Apache-2.0.txt
+
+SQLitePCLRaw.provider.sqlcipher/2.1.11
+Licence declaration: {"type": "expression", "value": "Apache-2.0"}
+Copyright: Copyright 2014-2024 SourceGear, LLC
+Authors: Eric Sink
+Retained texts: SQLitePCLRaw-2.1.11-Apache-2.0.txt
+
+SkiaSharp.NativeAssets.Android/3.119.4
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+SkiaSharp.NativeAssets.Linux/2.88.9
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+SkiaSharp.NativeAssets.WebAssembly/2.88.9
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+SkiaSharp.NativeAssets.Win32/2.88.9
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+SkiaSharp.NativeAssets.iOS/2.88.9
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+SkiaSharp.NativeAssets.macOS/2.88.9
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+SkiaSharp/2.88.9
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+SkiaSharp/3.119.4
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: SkiaSharp-MIT.txt
+
+System.IdentityModel.Tokens.Jwt/8.23.0
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: IdentityModel-8.23-MIT.txt
+
+System.Runtime.InteropServices.NFloat.Internal/6.0.1
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-Extensions-9.0.3-MIT.txt, DotNet-NFloat-6.0.1-THIRD-PARTY-NOTICES.txt
+
+Tmds.DBus.Protocol/0.21.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Tom Deseyn
+Authors: Tom Deseyn
+Retained texts: Tmds-0.21.3-MIT.txt
+
+Xamarin.AndroidX.Activity/1.8.0.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: AndroidX-legacy-THIRD-PARTY-NOTICES.txt, AndroidX-legacy-bindings-MIT.txt
+
+Xamarin.AndroidX.Annotation.Experimental/1.6.0.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Annotation.Jvm/1.10.0.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Annotation/1.10.0.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.AppCompat.AppCompatResources/1.6.1.6
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: AndroidX-legacy-THIRD-PARTY-NOTICES.txt, AndroidX-legacy-bindings-MIT.txt
+
+Xamarin.AndroidX.AppCompat/1.6.1.5
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: AndroidX-legacy-THIRD-PARTY-NOTICES.txt, AndroidX-legacy-bindings-MIT.txt
+
+Xamarin.AndroidX.Arch.Core.Common/2.2.0.21
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Arch.Core.Runtime/2.2.0.21
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Collection.Jvm/1.6.0.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Collection/1.6.0.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Concurrent.Futures/1.3.0.4
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Core.Core.Ktx/1.19.0.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Core.SplashScreen/1.0.1.15
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Core.ViewTree/1.0.0.6
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Core/1.19.0.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.CursorAdapter/1.0.0.21
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: AndroidX-legacy-THIRD-PARTY-NOTICES.txt, AndroidX-legacy-bindings-MIT.txt
+
+Xamarin.AndroidX.CustomView.PoolingContainer/1.1.0.4
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.CustomView/1.2.0.4
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.DrawerLayout/1.2.0.5
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: AndroidX-legacy-THIRD-PARTY-NOTICES.txt, AndroidX-legacy-bindings-MIT.txt
+
+Xamarin.AndroidX.Emoji2.ViewsHelper/1.4.0.2
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: AndroidX-legacy-THIRD-PARTY-NOTICES.txt, AndroidX-legacy-bindings-MIT.txt
+
+Xamarin.AndroidX.Emoji2/1.4.0.2
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: AndroidX-legacy-THIRD-PARTY-NOTICES.txt, AndroidX-legacy-bindings-MIT.txt
+
+Xamarin.AndroidX.ExifInterface/1.4.2.3
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Fragment/1.6.1.2
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: AndroidX-legacy-THIRD-PARTY-NOTICES.txt, AndroidX-legacy-bindings-MIT.txt
+
+Xamarin.AndroidX.Interpolator/1.0.0.37
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Lifecycle.Common.Jvm/2.11.0.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Lifecycle.Common/2.11.0.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Lifecycle.LiveData.Core/2.6.2.2
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: AndroidX-legacy-THIRD-PARTY-NOTICES.txt, AndroidX-legacy-bindings-MIT.txt
+
+Xamarin.AndroidX.Lifecycle.Process/2.6.2.2
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: AndroidX-legacy-THIRD-PARTY-NOTICES.txt, AndroidX-legacy-bindings-MIT.txt
+
+Xamarin.AndroidX.Lifecycle.Runtime.Android/2.11.0.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Lifecycle.Runtime/2.11.0.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Lifecycle.ViewModel/2.6.2.2
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: AndroidX-legacy-THIRD-PARTY-NOTICES.txt, AndroidX-legacy-bindings-MIT.txt
+
+Xamarin.AndroidX.Lifecycle.ViewModelSavedState/2.6.2.2
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: AndroidX-legacy-THIRD-PARTY-NOTICES.txt, AndroidX-legacy-bindings-MIT.txt
+
+Xamarin.AndroidX.Loader/1.1.0.21
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: AndroidX-legacy-THIRD-PARTY-NOTICES.txt, AndroidX-legacy-bindings-MIT.txt
+
+Xamarin.AndroidX.Media3.Common/1.11.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Media3.Container/1.11.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Media3.DataSource/1.11.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Media3.Database/1.11.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Media3.Decoder/1.11.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Media3.ExoPlayer.Hls/1.11.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Media3.ExoPlayer/1.11.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Media3.Extractor/1.11.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Media3.Ui/1.11.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.ProfileInstaller.ProfileInstaller/1.4.1.8
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.RecyclerView/1.4.0.6
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.ResourceInspection.Annotation/1.0.1.9
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: AndroidX-legacy-THIRD-PARTY-NOTICES.txt, AndroidX-legacy-bindings-MIT.txt
+
+Xamarin.AndroidX.SavedState/1.2.1.5
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: AndroidX-legacy-THIRD-PARTY-NOTICES.txt, AndroidX-legacy-bindings-MIT.txt
+
+Xamarin.AndroidX.Startup.StartupRuntime/1.2.0.8
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Tracing.Tracing.Android/1.3.0.4
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.Tracing.Tracing/1.3.0.4
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.VectorDrawable.Animated/1.1.0.21
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: AndroidX-legacy-THIRD-PARTY-NOTICES.txt, AndroidX-legacy-bindings-MIT.txt
+
+Xamarin.AndroidX.VectorDrawable/1.1.0.21
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: AndroidX-legacy-THIRD-PARTY-NOTICES.txt, AndroidX-legacy-bindings-MIT.txt
+
+Xamarin.AndroidX.VersionedParcelable/1.2.1.6
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Media3-1.11.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.AndroidX.ViewPager/1.0.0.21
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: AndroidX-legacy-THIRD-PARTY-NOTICES.txt, AndroidX-legacy-bindings-MIT.txt
+
+Xamarin.Google.ErrorProne.Annotations/2.50.0.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, ErrorProne-2.50.0.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.Google.Guava.FailureAccess/1.0.3.6
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Guava-FailureAccess-1.0.3.6-THIRD-PARTY-NOTICES.txt
+
+Xamarin.Google.Guava.ListenableFuture/9999.0.0
+Licence declaration: {"type": "legacy-url", "value": "https://go.microsoft.com/fwlink/?linkid=865030"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Guava-ListenableFuture-9999.0.0-THIRD-PARTY-NOTICES.txt
+
+Xamarin.Google.Guava/33.7.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Guava-FailureAccess-1.0.3.6-THIRD-PARTY-NOTICES.txt
+
+Xamarin.Google.J2Objc.Annotations/3.1.0.3
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Guava-FailureAccess-1.0.3.6-THIRD-PARTY-NOTICES.txt
+
+Xamarin.JSpecify/1.0.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, JSpecify-1.0.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.Jetbrains.Annotations/26.1.0.2
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, JetBrains-26.1.0.2-THIRD-PARTY-NOTICES.txt
+
+Xamarin.Kotlin.StdLib/2.4.0.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, Kotlin-2.4.0.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.KotlinX.Coroutines.Android/1.11.0.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, KotlinX-Coroutines-1.11.0.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.KotlinX.Coroutines.Core.Jvm/1.11.0.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, KotlinX-Coroutines-1.11.0.1-THIRD-PARTY-NOTICES.txt
+
+Xamarin.KotlinX.Coroutines.Core/1.11.0.1
+Licence declaration: {"type": "expression", "value": "MIT AND Apache-2.0"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Android-bindings-MIT.txt, KotlinX-Coroutines-1.11.0.1-THIRD-PARTY-NOTICES.txt
+
+
+Current Desktop net10.0 restore — 2026-10-07 (56 packages; separate from the historical135-row inventory).
+Restore metadata and legal-source reconciliation only. Host build failed AVLN3000; final distributed managed/native/font payload and notice packaging are unverified. Other platform graphs are not inferred. WebAssembly packages are build-only inputs; any later redistribution of their tools/content must retain their exact rights. Inter OFL remains separate from its wrapper; current font bytes/version are not certified.
+
+Avalonia/12.1.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Angle.Windows.Natives/2.1.27548.20260419
+Licence declaration: {"type": "file", "value": "LICENSE"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: ANGLE-2.1.25547.20250602-BSD.txt
+
+Avalonia.BuildServices/11.3.2
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2023-2025 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+Scope: Build-only package; no Desktop runtime payload claim.
+
+Avalonia.Desktop/12.1.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Fonts.Inter/12.1.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt, Inter-OFL-1.1.txt
+
+Avalonia.FreeDesktop/12.1.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia.FreeDesktop.AtSpi/12.1.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia.HarfBuzz/12.1.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Native/12.1.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Remote.Protocol/12.1.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Skia/12.1.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Themes.Fluent/12.1.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Win32/12.1.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+Avalonia.X11/12.1.3
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2013-2026 © The AvaloniaUI Project
+Authors: Avalonia Team
+Retained texts: Avalonia-11.3.12-MIT.txt
+
+CommunityToolkit.Mvvm/8.4.2
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: (c) .NET Foundation and Contributors. All rights reserved.
+Authors: Microsoft
+Retained texts: CommunityToolkit-8.4.0-MIT.txt, CommunityToolkit-8.4.0-THIRD-PARTY-NOTICES.txt
+
+HarfBuzzSharp/14.2.1.301
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: SkiaSharp-MIT.txt
+
+HarfBuzzSharp.NativeAssets.Linux/14.2.1.301
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt, Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+HarfBuzzSharp.NativeAssets.macOS/14.2.1.301
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt, Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+HarfBuzzSharp.NativeAssets.WebAssembly/14.2.1.301
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt, Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+Scope: Build-only package; no Desktop runtime payload claim.
+
+HarfBuzzSharp.NativeAssets.Win32/14.2.1.301
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt, Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+MicroCom.Runtime/0.11.6
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Copyright 2021 © Nikita Tsukanov
+Authors: MicroCom.Runtime
+Retained texts: MicroCom-0.11-MIT.txt
+
+Microsoft.Bcl.Cryptography/10.0.2
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-10.0.401-MIT.txt, DotNet-Bcl-Cryptography-10.0.2-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Data.Sqlite.Core/10.0.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: EFCore-9.0.3-MIT.txt
+
+Microsoft.EntityFrameworkCore/10.0.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: EFCore-9.0.3-MIT.txt
+
+Microsoft.EntityFrameworkCore.Abstractions/10.0.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: EFCore-9.0.3-MIT.txt
+
+Microsoft.EntityFrameworkCore.Analyzers/10.0.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: EFCore-9.0.3-MIT.txt
+Scope: Build-only package; no Desktop runtime payload claim.
+
+Microsoft.EntityFrameworkCore.Relational/10.0.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: EFCore-9.0.3-MIT.txt
+
+Microsoft.EntityFrameworkCore.Sqlite.Core/10.0.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: EFCore-9.0.3-MIT.txt
+
+Microsoft.Extensions.Caching.Abstractions/10.0.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-10.0.401-MIT.txt, DotNet-Bcl-Cryptography-10.0.2-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.Caching.Memory/10.0.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-10.0.401-MIT.txt, DotNet-Bcl-Cryptography-10.0.2-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.Configuration.Abstractions/10.0.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-10.0.401-MIT.txt, DotNet-Bcl-Cryptography-10.0.2-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.DependencyInjection/10.0.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-10.0.401-MIT.txt, DotNet-Bcl-Cryptography-10.0.2-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.DependencyInjection.Abstractions/10.0.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-10.0.401-MIT.txt, DotNet-Bcl-Cryptography-10.0.2-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.DependencyModel/10.0.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-10.0.401-MIT.txt, DotNet-Bcl-Cryptography-10.0.2-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.Logging/10.0.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-10.0.401-MIT.txt, DotNet-Bcl-Cryptography-10.0.2-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.Logging.Abstractions/10.0.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-10.0.401-MIT.txt, DotNet-Bcl-Cryptography-10.0.2-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.Logging.Debug/10.0.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-10.0.401-MIT.txt, DotNet-Bcl-Cryptography-10.0.2-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.Options/10.0.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-10.0.401-MIT.txt, DotNet-Bcl-Cryptography-10.0.2-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.Primitives/10.0.12
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: DotNet-10.0.401-MIT.txt, DotNet-Bcl-Cryptography-10.0.2-THIRD-PARTY-NOTICES.txt
+
+Microsoft.IdentityModel.Abstractions/8.23.0
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: IdentityModel-8.23-MIT.txt
+
+Microsoft.IdentityModel.JsonWebTokens/8.23.0
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: IdentityModel-8.23-MIT.txt
+
+Microsoft.IdentityModel.Logging/8.23.0
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: IdentityModel-8.23-MIT.txt
+
+Microsoft.IdentityModel.Protocols/8.23.0
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: IdentityModel-8.23-MIT.txt
+
+Microsoft.IdentityModel.Protocols.OpenIdConnect/8.23.0
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: IdentityModel-8.23-MIT.txt
+
+Microsoft.IdentityModel.Tokens/8.23.0
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: IdentityModel-8.23-MIT.txt
+
+SkiaSharp/4.153.1
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: SkiaSharp-MIT.txt
+
+SkiaSharp.NativeAssets.Linux/4.153.1
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt, Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+SkiaSharp.NativeAssets.macOS/4.153.1
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt, Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+SkiaSharp.NativeAssets.WebAssembly/4.153.1
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt, Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+Scope: Build-only package; no Desktop runtime payload claim.
+
+SkiaSharp.NativeAssets.Win32/4.153.1
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt, Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+SQLitePCLRaw.bundle_e_sqlcipher/2.1.11
+Licence declaration: {"type": "expression", "value": "Apache-2.0"}
+Copyright: Copyright 2014-2024 SourceGear, LLC
+Authors: Eric Sink
+Retained texts: SQLitePCLRaw-2.1.11-Apache-2.0.txt
+
+SQLitePCLRaw.core/3.0.6-innvt.owned1
+Licence declaration: {"type": "expression", "value": "Apache-2.0"}
+Copyright: (no copyright field supplied)
+Authors: SourceGear, LLC,Innvt contributors
+Retained texts: SQLitePCLRaw-2.1.11-Apache-2.0.txt
+Direct canonical rights: Dependencies/InnvtFramework/third_party/SQLitePCLRaw.Core/LICENSE.TXT, Dependencies/InnvtFramework/third_party/SQLitePCLRaw.Core/NOTICE.TXT, Dependencies/InnvtFramework/third_party/SQLitePCLRaw.Core/PROVENANCE.md
+
+SQLitePCLRaw.lib.e_sqlcipher/2.1.11
+Licence declaration: {"type": "expression", "value": "Apache-2.0"}
+Copyright: Copyright 2014-2024 SourceGear, LLC
+Authors: Eric Sink
+Retained texts: LibTomCrypt-license.txt, SQLCipher-4.5.2-BSD-3-Clause.txt, SQLite-public-domain.txt, SQLitePCLRaw-2.1.11-Apache-2.0.txt
+
+SQLitePCLRaw.provider.e_sqlcipher/2.1.11
+Licence declaration: {"type": "expression", "value": "Apache-2.0"}
+Copyright: Copyright 2014-2024 SourceGear, LLC
+Authors: Eric Sink
+Retained texts: SQLitePCLRaw-2.1.11-Apache-2.0.txt
+
+System.IdentityModel.Tokens.Jwt/8.23.0
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: © Microsoft Corporation. All rights reserved.
+Authors: Microsoft
+Retained texts: IdentityModel-8.23-MIT.txt
+
+Tmds.DBus.Protocol/0.94.1
+Licence declaration: {"type": "expression", "value": "MIT"}
+Copyright: Tom Deseyn
+Authors: Tom Deseyn
+Retained texts: Tmds-0.21.3-MIT.txt
+

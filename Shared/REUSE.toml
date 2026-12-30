@@ -1,0 +1,20 @@
+version = 1
+
+[[annotations]]
+path = ["REUSE.toml", "src/**", "tests/**", "scripts/**", "native/**", "release/**", "locale-packs/**", "*.md", "*.props", "*.slnx", "package.json", "package-lock.json", ".gitignore", "NOTICE", "docs/*.md", "docs/MPL_SOURCE.json", "design/tokens.json", "design/icons.json", "design/brand/**", "web/design/**", "web/styles/**", "web/brand/**", "web/localization/website.en.generated.json", "web/NOTICE"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Aquavelle contributors; supplied brand artwork rights remain with its owner"
+SPDX-License-Identifier = "MPL-2.0"
+
+[[annotations]]
+path = ["design/welcome/**", "web/welcome/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Aquavelle provides these generated assets under MPL-2.0 to the extent copyright applies; no exclusive copyright claim"
+SPDX-License-Identifier = "MPL-2.0"
+
+# docs/third-party contains retained original upstream texts and declarations;
+# it is deliberately outside these annotations. Dependencies keep their terms.
+
+# Framework localization .mjs/.d.mts copies retain their own source headers.
+# The derived policy uses MPL-2.0 AND Unicode-3.0; the selected public Framework
+# sources retain the original CLDR snapshot, Unicode grant and attribution.

@@ -1,0 +1,23 @@
+{
+  "schema": "innvt.prepared-sdk-phase.v1",
+  "project": "tests/ui/Aquavelle.UI.Tests/Aquavelle.UI.Tests.csproj",
+  "properties": {
+    "Configuration": "Release",
+    "TargetFramework": "net10.0",
+    "AquavelleSyntheticPreviewOutputs": "true"
+  },
+  "steps": [
+    {
+      "kind": "restore"
+    },
+    {
+      "kind": "build"
+    },
+    {
+      "kind": "test",
+      "noBuild": true,
+      "filter": "FullyQualifiedName~Aquavelle.UI.Tests.Features.Workspace.LocalWorkspaceResetTests.|FullyQualifiedName~Aquavelle.UI.Tests.Features.Workspace.LocalWorkspaceBusyOwnershipTests.|FullyQualifiedName~Aquavelle.UI.Tests.Preview.SyntheticPreviewHeadTests.|FullyQualifiedName~Aquavelle.UI.Tests.Features.Workspace.SelectedStorageInputLifetimeTests.RealLocalAttachPreservesServiceFirstOrKnownAttachmentAndUnknownRelease",
+      "logger": "trx;LogFileName=synthetic-preview105.trx"
+    }
+  ]
+}

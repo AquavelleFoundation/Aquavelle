@@ -1,0 +1,26 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <!-- VSTest consumes this ordinary property; no unsupported phase-step field is needed. -->
+    <VSTestResultsDirectory Condition="'$(AquavelleSyntheticPreviewOutputs)' == 'true'">$(InnvtBuildArtifactsRoot)TestResults/$(MSBuildProjectName)/$(Configuration)/$(TargetFramework)/$(RuntimeIdentifier)/</VSTestResultsDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Headless.XUnit" />
+    <PackageReference Include="Avalonia.Skia" />
+    <PackageReference Include="Avalonia.HarfBuzz" />
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <!-- Keep this headless suite on VSTest; other solution suites still use xUnit 2. -->
+    <PackageReference Include="xunit.v3.mtp-off" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <ProjectReference Include="..\..\..\src\Aquavelle.UI\Aquavelle.UI.csproj" />
+    <ProjectReference Include="..\..\..\src\Aquavelle.Synthetic.Desktop\Aquavelle.Synthetic.Desktop.csproj" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(InnvtFrameworkMode)' == 'LocalSource' And Exists('$(InnvtFrameworkRoot)/tests/Innvt.Framework.Avalonia.Tests/SharedPresentationCleanupTests.cs')">
+    <Compile Include="$(InnvtFrameworkRoot)/tests/Innvt.Framework.Avalonia.Tests/SharedPresentationCleanupTests.cs" Link="Presentation/SharedPresentationCleanupTests.cs" />
+  </ItemGroup>
+</Project>

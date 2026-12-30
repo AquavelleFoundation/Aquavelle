@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<!-- Copyright Aquavelle contributors. English reference; other languages fall back to English. -->
+<resources>
+  <string name="app_name">Aquavelle</string>
+  <string name="transport_not_connected">Phone connection is not implemented in this source preview. No project data is received.</string>
+  <string name="copy_hidden">A private project copy is available.</string>
+  <string name="copy_reveal">Show copy</string>
+  <string name="copy_forget">Forget copy</string>
+  <string name="copy_cleared">Private copy cleared. Review a new copy on your Android phone.</string>
+  <string name="copy_expired">This copy expired. Review a new copy on your Android phone.</string>
+  <string name="copy_read_only">Read-only saved project copy. No task is changed.</string>
+  <string name="copy_expiry">Nominal expiry</string>
+  <string name="task_complete">Complete</string>
+  <string name="task_open">Open task</string>
+  <string name="tasks_empty">No saved tasks in this copy.</string>
+  <string name="about_licenses">Licences and notices</string>
+  <string name="about_missing">Bundled text unavailable</string>
+</resources>

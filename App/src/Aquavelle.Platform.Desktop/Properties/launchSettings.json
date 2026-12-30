@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "AquavelleDevelopment": {
+      "commandName": "Project",
+      "commandLineArgs": "--development-profile workspace"
+    }
+  }
+}

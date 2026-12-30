@@ -1,0 +1,23 @@
+{
+  "schema": "innvt.prepared-sdk-phase.v1",
+  "project": "native/wearOS/Aquavelle.Wear/Aquavelle.Wear.csproj",
+  "properties": {
+    "Configuration": "Release",
+    "TargetFramework": "net10.0-android",
+    "RuntimeIdentifier": "android-arm64",
+    "AquavelleBuildWear": "true",
+    "TreatWarningsAsErrors": "true"
+  },
+  "steps": [
+    {
+      "kind": "workload-restore",
+      "skipManifestUpdate": true
+    },
+    {
+      "kind": "restore"
+    },
+    {
+      "kind": "build"
+    }
+  ]
+}

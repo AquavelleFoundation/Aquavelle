@@ -1,0 +1,387 @@
+[
+  {
+    "file": "Inter-OFL-1.1.txt",
+    "source": "https://raw.githubusercontent.com/rsms/inter/master/LICENSE.txt",
+    "retrievedOn": "2026-10-04",
+    "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+  },
+  {
+    "file": "Avalonia-11.3.12-MIT.txt",
+    "source": "https://raw.githubusercontent.com/AvaloniaUI/Avalonia/37fbd9655cc581ff5b1c6b1fb1be4e3118c889d0/licence.md",
+    "retrievedOn": "2026-10-04",
+    "sha256": "213814d306090074d234d760239ff0f67eb9b8d20eefb4d5631bb39dbe0b769b"
+  },
+  {
+    "file": "SQLCipher-BSD-3-Clause.txt",
+    "source": "https://raw.githubusercontent.com/sqlcipher/sqlcipher/master/LICENSE.md",
+    "retrievedOn": "2026-10-04",
+    "sha256": "2a2826f6acf46fa650730cf42cbb22a642be33a7ef119c9c4f4bf6daf3bef48e"
+  },
+  {
+    "file": "Sharp-Apache-2.0.txt",
+    "source": null,
+    "provenance": "Retained upstream notice text from existing build-tool/native package caches; exact recovered package provenance and actual redistribution are pending the post-gate R138 inventory. Filename is a retained declaration, not validation of the final payload.",
+    "retrievedOn": "2026-10-04",
+    "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68",
+    "verifiedFinalPackageSource": false
+  },
+  {
+    "file": "SkiaSharp-MIT.txt",
+    "source": null,
+    "provenance": "Retained upstream notice text from existing build-tool/native package caches; exact recovered package provenance and actual redistribution are pending the post-gate R138 inventory. Filename is a retained declaration, not validation of the final payload.",
+    "retrievedOn": "2026-10-04",
+    "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938",
+    "verifiedFinalPackageSource": true,
+    "matchingRestoredPackageFiles": [
+      "HarfBuzzSharp.NativeAssets.Linux/8.3.1.1:LICENSE.txt",
+      "HarfBuzzSharp.NativeAssets.WebAssembly/8.3.1.1:LICENSE.txt",
+      "HarfBuzzSharp.NativeAssets.Win32/8.3.1.1:LICENSE.txt",
+      "HarfBuzzSharp.NativeAssets.macOS/8.3.1.1:LICENSE.txt",
+      "HarfBuzzSharp/8.3.1.1:LICENSE.txt",
+      "SkiaSharp.NativeAssets.Linux/2.88.9:LICENSE.txt",
+      "SkiaSharp.NativeAssets.WebAssembly/2.88.9:LICENSE.txt",
+      "SkiaSharp.NativeAssets.Win32/2.88.9:LICENSE.txt",
+      "SkiaSharp.NativeAssets.macOS/2.88.9:LICENSE.txt",
+      "SkiaSharp/2.88.9:LICENSE.txt"
+    ]
+  },
+  {
+    "file": "Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt",
+    "source": null,
+    "provenance": "Retained upstream notice text from existing build-tool/native package caches; exact recovered package provenance and actual redistribution are pending the post-gate R138 inventory. Filename is a retained declaration, not validation of the final payload.",
+    "retrievedOn": "2026-10-04",
+    "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5",
+    "verifiedFinalPackageSource": true,
+    "matchingRestoredPackageFiles": [
+      "HarfBuzzSharp.NativeAssets.Linux/8.3.1.1:THIRD-PARTY-NOTICES.txt",
+      "HarfBuzzSharp.NativeAssets.WebAssembly/8.3.1.1:THIRD-PARTY-NOTICES.txt",
+      "HarfBuzzSharp.NativeAssets.Win32/8.3.1.1:THIRD-PARTY-NOTICES.txt",
+      "HarfBuzzSharp.NativeAssets.macOS/8.3.1.1:THIRD-PARTY-NOTICES.txt",
+      "SkiaSharp.NativeAssets.Linux/2.88.9:THIRD-PARTY-NOTICES.txt",
+      "SkiaSharp.NativeAssets.WebAssembly/2.88.9:THIRD-PARTY-NOTICES.txt",
+      "SkiaSharp.NativeAssets.Win32/2.88.9:THIRD-PARTY-NOTICES.txt",
+      "SkiaSharp.NativeAssets.macOS/2.88.9:THIRD-PARTY-NOTICES.txt",
+      "SkiaSharp/2.88.9:THIRD-PARTY-NOTICES.txt"
+    ]
+  },
+  {
+    "file": "Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt",
+    "source": null,
+    "provenance": "Retained upstream notice text from existing build-tool/native package caches; exact recovered package provenance and actual redistribution are pending the post-gate R138 inventory. Filename is a retained declaration, not validation of the final payload.",
+    "retrievedOn": "2026-10-04",
+    "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5",
+    "verifiedFinalPackageSource": true,
+    "matchingRestoredPackageFiles": [
+      "HarfBuzzSharp.NativeAssets.Linux/8.3.1.1:THIRD-PARTY-NOTICES.txt",
+      "HarfBuzzSharp.NativeAssets.WebAssembly/8.3.1.1:THIRD-PARTY-NOTICES.txt",
+      "HarfBuzzSharp.NativeAssets.Win32/8.3.1.1:THIRD-PARTY-NOTICES.txt",
+      "HarfBuzzSharp.NativeAssets.macOS/8.3.1.1:THIRD-PARTY-NOTICES.txt",
+      "SkiaSharp.NativeAssets.Linux/2.88.9:THIRD-PARTY-NOTICES.txt",
+      "SkiaSharp.NativeAssets.WebAssembly/2.88.9:THIRD-PARTY-NOTICES.txt",
+      "SkiaSharp.NativeAssets.Win32/2.88.9:THIRD-PARTY-NOTICES.txt",
+      "SkiaSharp.NativeAssets.macOS/2.88.9:THIRD-PARTY-NOTICES.txt",
+      "SkiaSharp/2.88.9:THIRD-PARTY-NOTICES.txt"
+    ]
+  },
+  {
+    "file": "MicroCom-0.11-MIT.txt",
+    "source": "https://raw.githubusercontent.com/kekekeks/MicroCom/master/LICENSE",
+    "retrievedOn": "2026-10-05",
+    "sha256": "6ee769c9ac4dac9abb16b98b1341e9528ff9f4ab685481410d3376d14148f3a9",
+    "provenance": "Exact official licence text; revision/version in source URL where available. MicroCom URL is current unpinned source; SQLCipher version matches inspected native literals, runtime proof remains pending."
+  },
+  {
+    "file": "Tmds-0.21.3-MIT.txt",
+    "source": "https://raw.githubusercontent.com/tmds/Tmds.DBus/8cb04f66c330b64244e996ff68f685f27f7381a0/COPYING",
+    "retrievedOn": "2026-10-05",
+    "sha256": "aca3b49277abcc7886ccb2f115603a9f5b15fc3f96019a10c00f2974098b210c",
+    "provenance": "Exact official licence text; revision/version in source URL where available. MicroCom URL is current unpinned source; SQLCipher version matches inspected native literals, runtime proof remains pending."
+  },
+  {
+    "file": "IdentityModel-8.23-MIT.txt",
+    "source": "https://raw.githubusercontent.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/8b16f418b3d587416d293e9ba34c5d310781cdb3/LICENSE.txt",
+    "retrievedOn": "2026-10-05",
+    "sha256": "cba03f5387b05405e56b688376421acae396136af4b5116738dc6e5160f87ddd",
+    "provenance": "Exact official licence text; revision/version in source URL where available. MicroCom URL is current unpinned source; SQLCipher version matches inspected native literals, runtime proof remains pending."
+  },
+  {
+    "file": "SQLitePCLRaw-2.1.11-Apache-2.0.txt",
+    "source": "https://raw.githubusercontent.com/ericsink/SQLitePCL.raw/fe99a5c9ea3bdb07c431b3945eed5c3e4f548e1a/LICENSE.TXT",
+    "retrievedOn": "2026-10-05",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "provenance": "Exact official licence text; revision/version in source URL where available. MicroCom URL is current unpinned source; SQLCipher version matches inspected native literals, runtime proof remains pending."
+  },
+  {
+    "file": "SQLCipher-4.5.2-BSD-3-Clause.txt",
+    "source": "https://raw.githubusercontent.com/sqlcipher/sqlcipher/v4.5.2/LICENSE",
+    "retrievedOn": "2026-10-05",
+    "sha256": "3eee3c7964a9becc94d747bd36703d31fc86eb994680b06a61bfd4f2661eaac8",
+    "provenance": "Exact official licence text; revision/version in source URL where available. MicroCom URL is current unpinned source; SQLCipher version matches inspected native literals, runtime proof remains pending."
+  },
+  {
+    "file": "SQLite-public-domain.txt",
+    "source": "https://raw.githubusercontent.com/sqlcipher/sqlcipher/v4.5.2/LICENSE.md",
+    "retrievedOn": "2026-10-05",
+    "sha256": "9c6479123f32a1ed50d9a0af203dfe8972e65035b0cdeef436b5f8d0924517fe",
+    "provenance": "Exact official licence text; revision/version in source URL where available. MicroCom URL is current unpinned source; SQLCipher version matches inspected native literals, runtime proof remains pending."
+  },
+  {
+    "file": "LibTomCrypt-license.txt",
+    "source": "https://raw.githubusercontent.com/libtom/libtomcrypt/5a3a12c9b343e219a0a1cbc3c47e997e5a39ffa6/LICENSE",
+    "retrievedOn": "2026-10-05",
+    "sha256": "8f196cb13afd271f5e267fd29543fc454596382ad580e7592709492843996ac8",
+    "provenance": "Exact official licence text; revision/version in source URL where available. MicroCom URL is current unpinned source; SQLCipher version matches inspected native literals, runtime proof remains pending."
+  },
+  {
+    "file": "EFCore-9.0.3-MIT.txt",
+    "source": "https://raw.githubusercontent.com/dotnet/efcore/68c7e19496df80819410fc6de1682a194aad33d3/LICENSE.txt",
+    "retrievedOn": "2026-10-05",
+    "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b",
+    "provenance": "Exact official licence text; revision/version in source URL where available. MicroCom URL is current unpinned source; SQLCipher version matches inspected native literals, runtime proof remains pending."
+  },
+  {
+    "file": "ANGLE-2.1.25547.20250602-BSD.txt",
+    "source": null,
+    "retrievedOn": "2026-10-05",
+    "sha256": "54aff7276217df9f6b5181613999d208c9e40d2b1d51bf55217837e6871a4a63",
+    "provenance": "Exact restored NuGet avalonia.angle.windows.natives/2.1.25547.20250602 package file LICENSE",
+    "verifiedPackageBytes": true,
+    "matchingRestoredPackageFiles": [
+      "Avalonia.Angle.Windows.Natives/2.1.25547.20250602:LICENSE"
+    ],
+    "verifiedFinalPackageSource": true
+  },
+  {
+    "file": "CommunityToolkit-8.4.0-MIT.txt",
+    "source": null,
+    "retrievedOn": "2026-10-05",
+    "sha256": "651997ef19dbb9ecb8dd660dbc86444a65af21f18cfe08daa69bf201cd5cfdfc",
+    "provenance": "Exact restored NuGet communitytoolkit.mvvm/8.4.0 package file License.md",
+    "verifiedPackageBytes": true,
+    "matchingRestoredPackageFiles": [
+      "CommunityToolkit.Mvvm/8.4.0:License.md"
+    ],
+    "verifiedFinalPackageSource": true
+  },
+  {
+    "file": "CommunityToolkit-8.4.0-THIRD-PARTY-NOTICES.txt",
+    "source": null,
+    "retrievedOn": "2026-10-05",
+    "sha256": "7774f8b0ab66bfb47ec154ce24a2d6d574febc44a74d940b8a037d1c56756163",
+    "provenance": "Exact restored NuGet communitytoolkit.mvvm/8.4.0 package file ThirdPartyNotices.txt",
+    "verifiedPackageBytes": true,
+    "matchingRestoredPackageFiles": [
+      "CommunityToolkit.Mvvm/8.4.0:ThirdPartyNotices.txt"
+    ],
+    "verifiedFinalPackageSource": true
+  },
+  {
+    "file": "DotNet-Extensions-9.0.3-MIT.txt",
+    "source": null,
+    "retrievedOn": "2026-10-05",
+    "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b",
+    "provenance": "Exact restored NuGet microsoft.extensions.primitives/9.0.3 package file LICENSE.TXT",
+    "verifiedPackageBytes": true,
+    "matchingRestoredPackageFiles": [
+      "Microsoft.Extensions.Caching.Abstractions/9.0.3:LICENSE.TXT",
+      "Microsoft.Extensions.Caching.Memory/9.0.3:LICENSE.TXT",
+      "Microsoft.Extensions.Configuration.Abstractions/9.0.3:LICENSE.TXT",
+      "Microsoft.Extensions.DependencyInjection.Abstractions/9.0.3:LICENSE.TXT",
+      "Microsoft.Extensions.DependencyInjection/9.0.3:LICENSE.TXT",
+      "Microsoft.Extensions.DependencyModel/9.0.3:LICENSE.TXT",
+      "Microsoft.Extensions.Logging.Abstractions/9.0.3:LICENSE.TXT",
+      "Microsoft.Extensions.Logging.Debug/9.0.3:LICENSE.TXT",
+      "Microsoft.Extensions.Logging/9.0.3:LICENSE.TXT",
+      "Microsoft.Extensions.Options/9.0.3:LICENSE.TXT",
+      "Microsoft.Extensions.Primitives/9.0.3:LICENSE.TXT"
+    ],
+    "verifiedFinalPackageSource": true
+  },
+  {
+    "file": "DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt",
+    "source": null,
+    "retrievedOn": "2026-10-05",
+    "sha256": "40686c6447a7d5b5d3693068e4571b5f483d7ed335aeee773ef662440de4c5d5",
+    "provenance": "Exact restored NuGet microsoft.extensions.primitives/9.0.3 package file THIRD-PARTY-NOTICES.TXT",
+    "verifiedPackageBytes": true,
+    "matchingRestoredPackageFiles": [
+      "Microsoft.Extensions.Caching.Abstractions/9.0.3:THIRD-PARTY-NOTICES.TXT",
+      "Microsoft.Extensions.Caching.Memory/9.0.3:THIRD-PARTY-NOTICES.TXT",
+      "Microsoft.Extensions.Configuration.Abstractions/9.0.3:THIRD-PARTY-NOTICES.TXT",
+      "Microsoft.Extensions.DependencyInjection.Abstractions/9.0.3:THIRD-PARTY-NOTICES.TXT",
+      "Microsoft.Extensions.DependencyInjection/9.0.3:THIRD-PARTY-NOTICES.TXT",
+      "Microsoft.Extensions.DependencyModel/9.0.3:THIRD-PARTY-NOTICES.TXT",
+      "Microsoft.Extensions.Logging.Abstractions/9.0.3:THIRD-PARTY-NOTICES.TXT",
+      "Microsoft.Extensions.Logging.Debug/9.0.3:THIRD-PARTY-NOTICES.TXT",
+      "Microsoft.Extensions.Logging/9.0.3:THIRD-PARTY-NOTICES.TXT",
+      "Microsoft.Extensions.Options/9.0.3:THIRD-PARTY-NOTICES.TXT",
+      "Microsoft.Extensions.Primitives/9.0.3:THIRD-PARTY-NOTICES.TXT"
+    ],
+    "verifiedFinalPackageSource": true
+  },
+  {
+    "file": "DotNet-Bcl-Cryptography-10.0.2-THIRD-PARTY-NOTICES.txt",
+    "source": null,
+    "retrievedOn": "2026-10-05",
+    "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
+    "provenance": "Exact restored NuGet microsoft.bcl.cryptography/10.0.2 package file THIRD-PARTY-NOTICES.TXT",
+    "verifiedPackageBytes": true,
+    "matchingRestoredPackageFiles": [
+      "Microsoft.Bcl.Cryptography/10.0.2:THIRD-PARTY-NOTICES.TXT"
+    ],
+    "verifiedFinalPackageSource": true
+  },
+  {
+    "file": "DotNet-10.0.401-MIT.txt",
+    "source": null,
+    "retrievedOn": "2026-10-05",
+    "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
+    "provenance": "Exact scoped dotnet SDK10.0.401 licence bundle, not inferred native runtime redistribution.",
+    "verifiedPackageBytes": true
+  },
+  {
+    "file": "DotNet-10.0.401-THIRD-PARTY-NOTICES.txt",
+    "source": null,
+    "retrievedOn": "2026-10-05",
+    "sha256": "2dc8f8c5a39401e928b5784ab564eb8b3ceb99ead3df8f260e0cab7e0bbecc7a",
+    "provenance": "Exact scoped dotnet SDK10.0.401 licence bundle, not inferred native runtime redistribution.",
+    "verifiedPackageBytes": true
+  },
+  {
+    "file": "Android-bindings-MIT.txt",
+    "source": "https://api.nuget.org/v3-flatcontainer/xamarin.androidx.media3.exoplayer/1.11.1/xamarin.androidx.media3.exoplayer.1.11.1.nupkg",
+    "packageEntry": "LICENSE.md",
+    "retrievedOn": "2026-10-05",
+    "sha256": "7f92be6c840f2584494d4986060fe7dfe8bbf02d6ab122980fa1d43ffb2ecb0f",
+    "provenance": "Exact official package archive entry acquired for declared source/minimum dependencies. Actual solved mobile/player graphs and payload admission pending; no restore/runtime pass inferred."
+  },
+  {
+    "file": "Media3-1.11.1-THIRD-PARTY-NOTICES.txt",
+    "source": "https://api.nuget.org/v3-flatcontainer/xamarin.androidx.media3.exoplayer/1.11.1/xamarin.androidx.media3.exoplayer.1.11.1.nupkg",
+    "packageEntry": "THIRD-PARTY-NOTICES.txt",
+    "retrievedOn": "2026-10-05",
+    "sha256": "1a14e25264f604fca355c489c0d5877480ddb738cec665008bcf494ad1cdc787",
+    "provenance": "Exact official package archive entry acquired for declared source/minimum dependencies. Actual solved mobile/player graphs and payload admission pending; no restore/runtime pass inferred."
+  },
+  {
+    "file": "Kotlin-2.4.0.1-THIRD-PARTY-NOTICES.txt",
+    "source": "https://api.nuget.org/v3-flatcontainer/xamarin.kotlin.stdlib/2.4.0.1/xamarin.kotlin.stdlib.2.4.0.1.nupkg",
+    "packageEntry": "THIRD-PARTY-NOTICES.txt",
+    "retrievedOn": "2026-10-05",
+    "sha256": "f898db982a6260602fed352bb101b4c5be69dcdf8ffd21ab0d504c4e3b01c176",
+    "provenance": "Exact official package archive entry acquired for declared source/minimum dependencies. Actual solved mobile/player graphs and payload admission pending; no restore/runtime pass inferred."
+  },
+  {
+    "file": "WebView2-1.0.4258.31-LICENSE.txt",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.4258.31/microsoft.web.webview2.1.0.4258.31.nupkg",
+    "packageEntry": "LICENSE.txt",
+    "retrievedOn": "2026-10-05",
+    "sha256": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55",
+    "provenance": "Exact official package archive entry acquired for declared source/minimum dependencies. Actual solved mobile/player graphs and payload admission pending; no restore/runtime pass inferred."
+  },
+  {
+    "file": "WebView2-1.0.4258.31-NOTICE.txt",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.4258.31/microsoft.web.webview2.1.0.4258.31.nupkg",
+    "packageEntry": "NOTICE.txt",
+    "retrievedOn": "2026-10-05",
+    "sha256": "106423785c5b7eba0a8e61d1837f2132e9c828e20ad530f565d981c1df60dd90",
+    "provenance": "Exact official package archive entry acquired for declared source/minimum dependencies. Actual solved mobile/player graphs and payload admission pending; no restore/runtime pass inferred."
+  },
+  {
+    "file": "Avalonia-11.3.12-MIT.txt",
+    "source": "https://raw.githubusercontent.com/AvaloniaUI/Avalonia/8eeda4f6f546165b3f72e63c9f42247abb306905/licence.md",
+    "retrievedOn": "2026-10-07",
+    "sha256": "213814d306090074d234d760239ff0f67eb9b8d20eefb4d5631bb39dbe0b769b",
+    "sourcePackages": [
+      "Avalonia/12.1.3",
+      "Avalonia.Desktop/12.1.3",
+      "Avalonia.Fonts.Inter/12.1.3",
+      "Avalonia.FreeDesktop/12.1.3",
+      "Avalonia.FreeDesktop.AtSpi/12.1.3",
+      "Avalonia.HarfBuzz/12.1.3",
+      "Avalonia.Native/12.1.3",
+      "Avalonia.Remote.Protocol/12.1.3",
+      "Avalonia.Skia/12.1.3",
+      "Avalonia.Themes.Fluent/12.1.3",
+      "Avalonia.Win32/12.1.3",
+      "Avalonia.X11/12.1.3"
+    ],
+    "provenance": "Exact declared repository commit licence bytes equal the retained original; the filename remains historical. This entry adds current source attribution without replacing the earlier acquisition history or licence text."
+  },
+  {
+    "file": "MicroCom-0.11-MIT.txt",
+    "source": "https://raw.githubusercontent.com/kekekeks/MicroCom/76785efcafd91b5902fd19dd11145f6dd655b7b4/LICENSE",
+    "retrievedOn": "2026-10-07",
+    "sha256": "6ee769c9ac4dac9abb16b98b1341e9528ff9f4ab685481410d3376d14148f3a9",
+    "sourcePackages": [
+      "MicroCom.Runtime/0.11.6"
+    ],
+    "provenance": "Exact declared repository commit licence bytes equal the retained original; the filename remains historical. This entry adds current source attribution without replacing the earlier acquisition history or licence text."
+  },
+  {
+    "file": "Tmds-0.21.3-MIT.txt",
+    "source": "https://raw.githubusercontent.com/tmds/Tmds.DBus/b4a7fed0b878f74cb54f7cca84d2889af4e596ba/COPYING",
+    "retrievedOn": "2026-10-07",
+    "sha256": "aca3b49277abcc7886ccb2f115603a9f5b15fc3f96019a10c00f2974098b210c",
+    "sourcePackages": [
+      "Tmds.DBus.Protocol/0.94.1"
+    ],
+    "provenance": "Exact declared repository commit licence bytes equal the retained original; the filename remains historical. This entry adds current source attribution without replacing the earlier acquisition history or licence text."
+  },
+  {
+    "file": "DotNet-10.0.401-MIT.txt",
+    "source": "https://raw.githubusercontent.com/dotnet/dotnet/95017c711e6afc1085133d440e42b4bd78155701/src/runtime/LICENSE.TXT",
+    "retrievedOn": "2026-10-07",
+    "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
+    "sourcePackages": [
+      "Microsoft.Extensions.Caching.Abstractions/10.0.12",
+      "Microsoft.Extensions.Caching.Memory/10.0.12",
+      "Microsoft.Extensions.Configuration.Abstractions/10.0.12",
+      "Microsoft.Extensions.DependencyInjection/10.0.12",
+      "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.12",
+      "Microsoft.Extensions.DependencyModel/10.0.12",
+      "Microsoft.Extensions.Logging/10.0.12",
+      "Microsoft.Extensions.Logging.Abstractions/10.0.12",
+      "Microsoft.Extensions.Logging.Debug/10.0.12",
+      "Microsoft.Extensions.Options/10.0.12",
+      "Microsoft.Extensions.Primitives/10.0.12"
+    ],
+    "provenance": "Exact declared repository commit licence bytes equal the retained original; the filename remains historical. This entry adds current source attribution without replacing the earlier acquisition history or licence text."
+  },
+  {
+    "file": "EFCore-9.0.3-MIT.txt",
+    "source": "https://raw.githubusercontent.com/dotnet/dotnet/95017c711e6afc1085133d440e42b4bd78155701/src/efcore/LICENSE.txt",
+    "retrievedOn": "2026-10-07",
+    "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b",
+    "sourcePackages": [
+      "Microsoft.Data.Sqlite.Core/10.0.12",
+      "Microsoft.EntityFrameworkCore/10.0.12",
+      "Microsoft.EntityFrameworkCore.Abstractions/10.0.12",
+      "Microsoft.EntityFrameworkCore.Analyzers/10.0.12",
+      "Microsoft.EntityFrameworkCore.Relational/10.0.12",
+      "Microsoft.EntityFrameworkCore.Sqlite.Core/10.0.12"
+    ],
+    "provenance": "Exact declared repository commit licence bytes equal the retained original; the filename remains historical. This entry adds current source attribution without replacing the earlier acquisition history or licence text."
+  },
+  {
+    "file": "SQLCipher-Android-4.19.1-BSD-3-Clause.txt",
+    "source": "https://raw.githubusercontent.com/sqlcipher/sqlcipher-android/96e35d111605ff3b08309cd6be37729cf38a4155/LICENSE",
+    "retrievedOn": "2026-10-08",
+    "sha256": "09e4af560ce2e3c9c2aa6b564e35947b03db7d1ae345f22a32793ed46542cc14",
+    "provenance": "Exact original SQLCipher Android project licence at the official 4.19.1 release commit. The current net.zetetic:sqlcipher-android:4.19.1 Maven archive arm64 native member equals the imported and packaged Android member. This original project licence supplements the separately retained SQLCipher core and LibTomCrypt licences; archive hashes and copied-byte correspondence do not establish a publisher signature or runtime verification."
+  },
+  {
+    "file": "SQLCipher-BSD-3-Clause.txt",
+    "source": "https://raw.githubusercontent.com/sqlcipher/sqlcipher/c4b275a47932888216bade83aff2bbc73df0ff85/LICENSE.md",
+    "retrievedOn": "2026-10-08",
+    "sha256": "2a2826f6acf46fa650730cf42cbb22a642be33a7ef119c9c4f4bf6daf3bef48e",
+    "provenance": "SQLCipher Android 4.19.1 pins the SQLCipher core 4.19.0 submodule at this commit. Its exact original licence equals the retained SQLCipher-BSD-3-Clause.txt bytes. This release-specific association preserves earlier acquisition records, the original text and historical filenames; no reproducible-build, signature or runtime claim is made."
+  },
+  {
+    "file": "LibTomCrypt-license.txt",
+    "source": "https://raw.githubusercontent.com/sqlcipher/libtomcrypt/476a9579ae94f32b9ea9e2747bfb04b302370259/LICENSE",
+    "retrievedOn": "2026-10-08",
+    "sha256": "8f196cb13afd271f5e267fd29543fc454596382ad580e7592709492843996ac8",
+    "provenance": "SQLCipher Android 4.19.1 pins the sibling LibTomCrypt submodule at this commit; the Android default native build declares LibTomCrypt. Its exact original licence equals the retained LibTomCrypt-license.txt bytes. This release-specific association preserves earlier acquisition records and the original text; no reproducible-build, signature or runtime claim is made."
+  }
+]

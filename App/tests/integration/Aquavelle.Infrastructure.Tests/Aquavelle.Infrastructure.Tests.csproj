@@ -1,0 +1,46 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BouncyCastle.Cryptography" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\Aquavelle.Infrastructure\Aquavelle.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\src\Aquavelle.Platform.Desktop\Aquavelle.Platform.Desktop.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(InnvtFrameworkMode)' != 'LocalSource'">
+    <PackageReference Include="Innvt.Framework.Contracts" />
+    <PackageReference Include="Innvt.Framework.Contracts.Crypto" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(InnvtFrameworkMode)' == 'LocalSource'">
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Contracts/Innvt.Framework.Contracts.csproj" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Contracts.Crypto/Innvt.Framework.Contracts.Crypto.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('OSX'))">
+    <InnvtStageProfileDarwinNative>true</InnvtStageProfileDarwinNative>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <Import Project="$(InnvtFrameworkRoot)/eng/Profile.Native.targets"
+          Condition="'$(InnvtFrameworkMode)' == 'LocalSource' And Exists('$(InnvtFrameworkRoot)/eng/Profile.Native.targets')" />
+
+</Project>

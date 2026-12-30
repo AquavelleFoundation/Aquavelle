@@ -1,0 +1,10 @@
+version = 1
+
+[[annotations]]
+path = ["REUSE.toml", "src/**", "native/**", "tests/**", "scripts/**", "docs/**", "*.md", "*.props", "*.slnx", "global.json", "nuget.config", ".gitignore", "NOTICE"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Aquavelle contributors; individual contributors retain their rights"
+SPDX-License-Identifier = "MPL-2.0"
+
+# Operating-system fonts/frameworks and acquired NuGet/native packages retain
+# their upstream licences. bin/obj/caches are not part of this source export.

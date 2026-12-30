@@ -1,0 +1,21 @@
+<Project InitialTargets="ValidateAquavelleSyntheticPreviewOutputs">
+  <PropertyGroup>
+    <InnvtConsumerName>Aquavelle</InnvtConsumerName>
+    <!-- Public exports carry this exact canonical source; a broken included copy must fail rather than fall back. -->
+    <InnvtFrameworkRoot Condition="'$(InnvtFrameworkRoot)' == '' and Exists('$(MSBuildThisFileDirectory)../Dependencies/InnvtFramework')">$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)', '..', 'Dependencies', 'InnvtFramework'))</InnvtFrameworkRoot>
+    <InnvtFrameworkRoot Condition="'$(InnvtFrameworkRoot)' == ''">$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)', '..', '..', '..', 'Framework'))</InnvtFrameworkRoot>
+  </PropertyGroup>
+  <Import Project="$(InnvtFrameworkRoot)/eng/Consumer.props" />
+  <PropertyGroup>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors Condition="'$(Configuration)' == 'Release'">true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <Target Name="ValidateAquavelleSyntheticPreviewOutputs" Condition="'$(AquavelleSyntheticPreviewOutputs)' == 'true'">
+    <Error Condition="'$(InnvtBuildArtifactsBase)' == ''"
+           Text="Synthetic preview output routing requires an explicit absolute InnvtBuildArtifactsBase." />
+    <Error Condition="'$(InnvtBuildArtifactsBase)' != '' and '$([System.IO.Path]::IsPathRooted($(InnvtBuildArtifactsBase)))' == 'false'"
+           Text="Synthetic preview InnvtBuildArtifactsBase must be absolute." />
+  </Target>
+</Project>

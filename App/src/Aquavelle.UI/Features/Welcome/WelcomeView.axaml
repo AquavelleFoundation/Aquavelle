@@ -1,0 +1,99 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:innvt="using:Innvt.Framework.Avalonia.Controls"
+ xmlns:vm="using:Aquavelle.UI.Features.Welcome" xmlns:brand="using:Aquavelle.Presentation.Companion" xmlns:controls="using:Aquavelle.Presentation.Controls"
+ xmlns:converters="using:Avalonia.Data.Converters"
+ x:Class="Aquavelle.UI.Features.Welcome.WelcomeView" x:DataType="vm:WelcomeViewModel" FlowDirection="{Binding Locale.FlowDirection}"
+ Background="Transparent"
+ Classes.high-contrast="{Binding Appearance.IsHighContrast}"
+ Classes.reduce-motion="{Binding Appearance.EffectiveReduceMotion}">
+ <UserControl.Styles>
+  <Style Selector="StackPanel.welcome-wide > Border#WelcomeBanner > Grid"><Setter Property="MinHeight" Value="180" /></Style>
+  <Style Selector="StackPanel.welcome-wide > StackPanel#WelcomeHeadingGroup > TextBlock"><Setter Property="TextAlignment" Value="Center" /></Style>
+  <Style Selector="Border#WelcomeEyebrowPill"><Setter Property="HorizontalAlignment" Value="Left" /></Style>
+  <Style Selector="StackPanel.welcome-wide > StackPanel#WelcomeHeadingGroup > Border#WelcomeEyebrowPill"><Setter Property="HorizontalAlignment" Value="Center" /></Style>
+  <Style Selector="StackPanel.welcome-wide > WrapPanel#WelcomeHighlightsPanel"><Setter Property="HorizontalAlignment" Value="Center" /></Style>
+  <Style Selector="StackPanel.welcome-wide > WrapPanel#WelcomeActionsRow"><Setter Property="HorizontalAlignment" Value="Center" /></Style>
+  <Style Selector="StackPanel.welcome-wide > Button#RetryInitialization"><Setter Property="HorizontalAlignment" Value="Center" /></Style>
+ </UserControl.Styles>
+ <Grid ClipToBounds="True">
+  <Panel IsHitTestVisible="False" IsVisible="{Binding !Appearance.EffectiveSolid}">
+   <Border Width="620" Height="460" Margin="-100,-120,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"
+           Background="{DynamicResource AquaGlowOrbOceanBrush}" />
+   <Border Width="640" Height="480" Margin="0,-90,-100,0" HorizontalAlignment="Right" VerticalAlignment="Top"
+           Background="{DynamicResource AquaGlowOrbCyanBrush}" />
+   <Border Width="540" Height="400" Margin="0,0,-80,-100" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+           Background="{DynamicResource AquaGlowOrbMintBrush}" />
+  </Panel>
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+   <Border Classes="aqua-spatial-card" Margin="20,24" Padding="24" MaxWidth="900" HorizontalAlignment="Center" VerticalAlignment="Center">
+    <StackPanel x:Name="WelcomeIntro" Spacing="18">
+     <!-- Decorative illustrated Clear-Water hero banner: never gates initialization or imposes delay. -->
+     <Border x:Name="WelcomeBanner" CornerRadius="14" ClipToBounds="True" BorderBrush="{DynamicResource InnvtCardBorderBrush}" BorderThickness="1">
+      <Grid>
+       <Image x:Name="WelcomeSceneImage" Source="{Binding SceneBitmap}" Stretch="UniformToFill" MaxHeight="{Binding ArtHeight}" IsHitTestVisible="False" Focusable="False" />
+       <Path IsHitTestVisible="False" Fill="#2856D6EC" Stretch="Fill" Height="72" VerticalAlignment="Top"
+             Data="M 0,0 L 340,0 L 180,72 L 0,72 Z" />
+       <Path IsHitTestVisible="False" Stroke="#4DFFFFFF" StrokeThickness="1.5" Stretch="Fill" Height="22" Margin="0,0,0,28" VerticalAlignment="Bottom"
+             Data="M 0,12 Q 160,0 320,12 T 640,12 T 960,12" />
+       <Border IsHitTestVisible="False" Background="{DynamicResource AquaWelcomeScrimBrush}" />
+       <controls:GlassSurface IsSolid="{Binding Appearance.EffectiveSolid}" CornerRadius="14" Padding="14,10" Margin="14"
+                              HorizontalAlignment="Center" VerticalAlignment="Bottom" IsHitTestVisible="False">
+        <brand:CompanionView Width="78" Height="54" IsActive="False" ReduceMotion="True" HorizontalAlignment="Center" />
+       </controls:GlassSurface>
+      </Grid>
+     </Border>
+
+     <StackPanel x:Name="WelcomeHeadingGroup" Spacing="8">
+      <Border x:Name="WelcomeEyebrowPill" Classes="aqua-accent-tag">
+       <TextBlock Classes="micro" Foreground="{DynamicResource AquaAccentBrush}" Text="CLEAR WATER · SPATIAL NATURE PLATFORM" />
+      </Border>
+      <TextBlock Text="{DynamicResource Text.welcome}" FontSize="{Binding Profile.HeadingFontSize}" FontWeight="SemiBold" TextWrapping="Wrap" />
+      <TextBlock Classes="secondary" FontSize="14" Text="A living platform for aquaculture, nature, and modern farming — local first." TextWrapping="Wrap" />
+     </StackPanel>
+
+     <WrapPanel x:Name="WelcomeHighlightsPanel" ItemSpacing="12" LineSpacing="12">
+      <Border Classes="aqua-subtile" MaxWidth="264">
+       <StackPanel Spacing="6">
+        <TextBlock Classes="micro" Foreground="{DynamicResource AquaAccentBrush}" Text="01 · STREAM &amp; RESEARCH" />
+        <TextBlock FontWeight="SemiBold" Text="Aquaculture &amp; Field Science" TextWrapping="Wrap" />
+        <TextBlock Classes="caption" Text="Water chemistry guides, pond aeration notes, and reef regeneration research." TextWrapping="Wrap" />
+       </StackPanel>
+      </Border>
+      <Border Classes="aqua-subtile" MaxWidth="264">
+       <StackPanel Spacing="6">
+        <TextBlock Classes="micro" Foreground="{DynamicResource AquaAccentBrush}" Text="02 · ETHICAL NATURE HAVENS" />
+        <TextBlock FontWeight="SemiBold" Text="Living Sanctuaries, Never Zoos" TextWrapping="Wrap" />
+        <TextBlock Classes="caption" Text="Verified mangrove reserves, estuarine sanctuaries, and ecological retreats." TextWrapping="Wrap" />
+       </StackPanel>
+      </Border>
+      <Border Classes="aqua-subtile" MaxWidth="264">
+       <StackPanel Spacing="6">
+        <TextBlock Classes="micro" Foreground="{DynamicResource AquaAccentBrush}" Text="03 · ASK AVA · 50/50 LOCAL" />
+        <TextBlock FontWeight="SemiBold" Text="Private On-Device Companion" TextWrapping="Wrap" />
+        <TextBlock Classes="caption" Text="Practical guidance for species care, biotopes, and sustainable farming." TextWrapping="Wrap" />
+       </StackPanel>
+      </Border>
+     </WrapPanel>
+
+     <WrapPanel x:Name="WelcomeActionsRow" ItemSpacing="10" LineSpacing="10" VerticalAlignment="Center">
+      <vm:WelcomeActionsBar x:Name="ActionsBar" />
+     </WrapPanel>
+
+     <Border IsVisible="{Binding Profile.IsInitializing}"><ProgressBar Classes="innvt-loading-progress" Height="3" /></Border>
+     <innvt:LiveTextBlock Classes="caption" Text="{Binding Profile.StatusMessage}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+     <Button x:Name="RetryInitialization" Classes="primary aqua-compact-btn" CornerRadius="8" IsVisible="{Binding Profile.HasError}" HorizontalAlignment="Left"><AccessText Text="{DynamicResource Text.retry}" TextWrapping="Wrap" /></Button>
+     <Expander x:Name="StartupRecovery" IsExpanded="False" Theme="{StaticResource InnvtDisclosureDownTheme}"
+               Header="{DynamicResource Text.ui.startup.recovery.details}" AutomationProperties.Name="{DynamicResource Text.ui.startup.recovery.details}">
+      <Expander.IsVisible>
+       <MultiBinding Converter="{x:Static converters:BoolConverters.And}" Mode="OneWay" FallbackValue="{x:False}">
+        <Binding Path="Profile.HasError" FallbackValue="{x:False}" />
+        <Binding Path="Profile.StartupRecoveryDetails" Converter="{x:Static converters:StringConverters.IsNotNullOrEmpty}" FallbackValue="{x:False}" />
+       </MultiBinding>
+      </Expander.IsVisible>
+      <TextBlock x:Name="StartupRecoveryText" Text="{Binding Profile.StartupRecoveryDetails}" TextWrapping="Wrap" />
+     </Expander>
+    </StackPanel>
+   </Border>
+  </ScrollViewer>
+ </Grid>
+</UserControl>

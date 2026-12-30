@@ -1,0 +1,47 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:innvt="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:vm="using:Aquavelle.UI.Features.Profile" xmlns:controls="using:Aquavelle.Presentation.Controls" xmlns:converters="using:Avalonia.Data.Converters"
+             x:Class="Aquavelle.UI.Features.Profile.ProfileView"
+             x:DataType="vm:LocalProfileViewModel">
+  <StackPanel Spacing="20" MaxWidth="{DynamicResource InnvtFormMaxWidth}" HorizontalAlignment="Stretch">
+    <Border Classes="card" IsVisible="{Binding !IsReady}">
+      <StackPanel Spacing="12">
+        <innvt:LiveTextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+        <Button Classes="icon-only" x:Name="InitializeAction" IsVisible="{Binding HasError}" HorizontalAlignment="Left" AutomationProperties.Name="{DynamicResource Text.ui.try.opening.again}" ToolTip.Tip="{DynamicResource Text.ui.try.opening.again}"><controls:IconView IconId="refresh" /></Button>
+        <Expander x:Name="StartupRecovery" IsExpanded="False" Theme="{StaticResource InnvtDisclosureDownTheme}"
+                  Header="{DynamicResource Text.ui.startup.recovery.details}" AutomationProperties.Name="{DynamicResource Text.ui.startup.recovery.details}">
+         <Expander.IsVisible>
+          <MultiBinding Converter="{x:Static converters:BoolConverters.And}" Mode="OneWay" FallbackValue="{x:False}">
+           <Binding Path="HasError" FallbackValue="{x:False}" />
+           <Binding Path="StartupRecoveryDetails" Converter="{x:Static converters:StringConverters.IsNotNullOrEmpty}" FallbackValue="{x:False}" />
+          </MultiBinding>
+         </Expander.IsVisible>
+         <TextBlock x:Name="StartupRecoveryText" Text="{Binding StartupRecoveryDetails}" TextWrapping="Wrap" />
+        </Expander>
+      </StackPanel>
+    </Border>
+    <Border Classes="card" IsVisible="{Binding IsReady}">
+      <StackPanel Spacing="18">
+        <TextBlock Text="{DynamicResource Text.ui.your.local.profile}" FontSize="{Binding HeadingFontSize}" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <TextBlock Classes="secondary" Text="{DynamicResource Text.ui.make.this.workspace.yours.your.name.and.currency.stay.on}" />
+        <StackPanel Spacing="6" IsEnabled="{Binding !IsSaving}">
+          <TextBlock Text="{DynamicResource Text.ui.display.name}" TextWrapping="Wrap" />
+          <TextBox x:Name="NameField" Text="{Binding DisplayName}" AutomationProperties.Name="{DynamicResource Text.ui.display.name}" />
+          <TextBlock Classes="caption" Text="{DynamicResource Text.ui.use.1.100.characters}" />
+        </StackPanel>
+        <StackPanel Spacing="6" IsEnabled="{Binding !IsSaving}">
+          <TextBlock Text="{DynamicResource Text.ui.preferred.currency}" TextWrapping="Wrap" />
+          <controls:SelectionComboBox x:Name="CurrencyField" ItemsSource="{Binding Currencies}" SelectedItem="{Binding PreferredCurrency}" HorizontalAlignment="Stretch" AutomationProperties.Name="{DynamicResource Text.ui.preferred.currency}" />
+        </StackPanel>
+        <TextBlock Classes="secondary" Text="{DynamicResource Text.ui.you.have.unsaved.changes.switching.pages.keeps.this.draft}" IsVisible="{Binding IsDirty}" />
+        <StackPanel Spacing="8">
+          <Button x:Name="SaveProfile" Classes="primary" HorizontalAlignment="Stretch" AutomationProperties.Name="{DynamicResource Text.ui.save.on.this.device}" ToolTip.Tip="{DynamicResource Text.ui.save.on.this.device}"><controls:ActionLabel IconId="save" Label="{DynamicResource Text.save}" /></Button>
+          <Button x:Name="DiscardAction" HorizontalAlignment="Stretch" AutomationProperties.Name="{DynamicResource Text.discard}" ToolTip.Tip="{DynamicResource Text.discard}"><controls:ActionLabel IconId="discard" Label="{DynamicResource Text.discard}" /></Button>
+          <Button Classes="icon-only" x:Name="SaveCancelAction" IsVisible="{Binding IsSaving}" HorizontalAlignment="Left" AutomationProperties.Name="{DynamicResource Text.ui.cancel.saving}" ToolTip.Tip="{DynamicResource Text.ui.cancel.saving}"><controls:IconView IconId="cancel" /></Button>
+        </StackPanel>
+        <Border IsVisible="{Binding IsSaving}"><ProgressBar Classes="innvt-loading-progress" Height="3" /></Border>
+        <innvt:LiveTextBlock Text="{Binding SaveMessage}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</UserControl>

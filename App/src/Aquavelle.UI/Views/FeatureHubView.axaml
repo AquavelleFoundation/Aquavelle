@@ -1,0 +1,6 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vm="using:Aquavelle.UI.Shell" xmlns:controls="using:Aquavelle.Presentation.Controls" xmlns:mark="using:Aquavelle.Presentation.Companion" x:Class="Aquavelle.UI.Views.FeatureHubView" x:DataType="vm:FeatureHubViewModel">
+ <StackPanel Spacing="16"><TextBlock Text="{Binding Guidance}" TextWrapping="Wrap" />
+  <StackPanel x:Name="ShortcutRows" />
+ </StackPanel>
+</UserControl>

@@ -1,0 +1,99 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:innvt="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:vm="using:Aquavelle.UI.Features.Workspace" xmlns:controls="using:Aquavelle.Presentation.Controls"
+             x:Class="Aquavelle.UI.Features.Workspace.WorkspaceRecoveryView" x:DataType="vm:WorkspaceRecoveryViewModel">
+  <StackPanel Spacing="14">
+    <StackPanel Spacing="4">
+      <TextBlock Classes="micro" Foreground="{DynamicResource AquaAccentBrush}" Text="CLEAR WATER · RECOVERY &amp; DATA CUSTODY" />
+      <TextBlock Classes="page-title" Text="{DynamicResource Text.recovery}" />
+    </StackPanel>
+    <innvt:LiveTextBlock Text="{Binding Message}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+    <Border IsVisible="{Binding IsBusy}">
+      <StackPanel Spacing="6">
+        <ProgressBar Classes="innvt-loading-progress" Height="3" />
+        <TextBlock Classes="innvt-loading-static" Text="{DynamicResource Text.shared.working.on.your.selected.local.action}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+      </StackPanel>
+    </Border>
+    <Border Classes="aqua-spatial-card" Padding="18">
+      <StackPanel Spacing="10">
+        <TextBlock Classes="micro" Foreground="{DynamicResource AquaAccentBrush}" Text="01 · PROJECT SNAPSHOT" />
+        <TextBlock Text="{DynamicResource Text.ui.project.snapshot.inspection.title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <TextBlock Classes="secondary" Text="{DynamicResource Text.ui.project.snapshot.inspection.summary}" TextWrapping="Wrap" />
+        <Expander Theme="{StaticResource InnvtDisclosureDownTheme}"
+                  Header="{DynamicResource Text.ui.project.snapshot.inspection.details}"
+                  AutomationProperties.Name="{DynamicResource Text.ui.project.snapshot.inspection.details}">
+          <TextBlock Text="{DynamicResource Text.ui.project.snapshot.inspection.disclosure}" TextWrapping="Wrap" />
+        </Expander>
+        <WrapPanel>
+          <Button Classes="primary" x:Name="InspectProjectSnapshotAction" Margin="0,0,8,8" IsEnabled="{Binding !IsBusy}" AutomationProperties.Name="{DynamicResource Text.ui.project.snapshot.inspection.choose}"><innvt:ActionLabel IconId="folder" Label="{DynamicResource Text.ui.project.snapshot.inspection.choose}" /></Button>
+          <Button Classes="subtle" x:Name="ClearSnapshotInspectionAction" Margin="0,0,8,8" AutomationProperties.Name="{DynamicResource Text.ui.project.snapshot.inspection.clear}"><AccessText Text="{DynamicResource Text.ui.project.snapshot.inspection.clear}" TextWrapping="Wrap" /></Button>
+        </WrapPanel>
+        <StackPanel IsVisible="{Binding HasSnapshotInspection}" Spacing="8">
+          <controls:ResourceTextBlock Value="{Binding SnapshotInspectionFileName, Mode=OneWay, Converter={StaticResource DisplayIsolate}}" Template="{DynamicResource Text.ui.project.snapshot.inspection.selected.file}" OriginalTemplate="{DynamicResource OriginalText.ui.project.snapshot.inspection.selected.file}" FormattingCulture="{DynamicResource AquavelleFormattingCulture}" TextWrapping="Wrap" />
+          <controls:ResourceTextBlock Value="{Binding SnapshotInspection.ClaimedProjectName, Mode=OneWay, Converter={StaticResource DisplayIsolate}}" Template="{DynamicResource Text.ui.project.snapshot.inspection.claimed.name}" OriginalTemplate="{DynamicResource OriginalText.ui.project.snapshot.inspection.claimed.name}" FormattingCulture="{DynamicResource AquavelleFormattingCulture}" TextWrapping="Wrap" />
+          <Expander Theme="{StaticResource InnvtDisclosureDownTheme}"
+                    Header="{DynamicResource Text.ui.project.snapshot.inspection.result.details}"
+                    AutomationProperties.Name="{DynamicResource Text.ui.project.snapshot.inspection.result.details}">
+            <StackPanel Spacing="8">
+              <controls:ResourceTextBlock Value="{Binding SnapshotInspection.ClaimedProjectId}" Template="{DynamicResource Text.ui.project.snapshot.inspection.claimed.id}" OriginalTemplate="{DynamicResource OriginalText.ui.project.snapshot.inspection.claimed.id}" FormattingCulture="{DynamicResource AquavelleFormattingCulture}" TextWrapping="Wrap" />
+              <controls:ResourceTextBlock Value="{Binding SnapshotInspection.ClaimedRevision}" Template="{DynamicResource Text.ui.project.snapshot.inspection.claimed.revision}" OriginalTemplate="{DynamicResource OriginalText.ui.project.snapshot.inspection.claimed.revision}" FormattingCulture="{DynamicResource AquavelleFormattingCulture}" TextWrapping="Wrap" />
+              <controls:ResourceTextBlock Value="{Binding SnapshotInspection.TaskCount}" Template="{DynamicResource Text.ui.project.snapshot.inspection.tasks}" OriginalTemplate="{DynamicResource OriginalText.ui.project.snapshot.inspection.tasks}" FormattingCulture="{DynamicResource AquavelleFormattingCulture}" TextWrapping="Wrap" />
+              <controls:ResourceTextBlock Value="{Binding SnapshotInspection.ObservationCount}" Template="{DynamicResource Text.ui.project.snapshot.inspection.observations}" OriginalTemplate="{DynamicResource OriginalText.ui.project.snapshot.inspection.observations}" FormattingCulture="{DynamicResource AquavelleFormattingCulture}" TextWrapping="Wrap" />
+              <controls:ResourceTextBlock Value="{Binding SnapshotInspection.AttachmentMetadataCount}" Template="{DynamicResource Text.ui.project.snapshot.inspection.media}" OriginalTemplate="{DynamicResource OriginalText.ui.project.snapshot.inspection.media}" FormattingCulture="{DynamicResource AquavelleFormattingCulture}" TextWrapping="Wrap" />
+              <TextBlock Text="{DynamicResource Text.ui.project.snapshot.inspection.limits}" TextWrapping="Wrap" />
+            </StackPanel>
+          </Expander>
+          <Button Classes="primary" x:Name="ImportProjectSnapshotAction" IsVisible="{Binding CanImportSnapshotLocally}" IsEnabled="{Binding CanImportSnapshotLocally}" AutomationProperties.Name="{DynamicResource Text.ui.project.snapshot.import.local}"><AccessText Text="{DynamicResource Text.ui.project.snapshot.import.local}" TextWrapping="Wrap" /></Button>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+    <Border Classes="aqua-spatial-card" Padding="18">
+      <StackPanel Spacing="10">
+        <TextBlock Classes="micro" Foreground="{DynamicResource AquaAccentBrush}" Text="02 · PROTECTED SNAPSHOT · INNVOPA1" />
+        <TextBlock Text="{DynamicResource Text.ui.project.inspection.protected.title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <TextBlock Classes="secondary" Text="{DynamicResource Text.ui.project.inspection.protected.summary}" TextWrapping="Wrap" />
+        <innvt:PasswordField x:Name="ProtectedProjectPasswordField" AllowReveal="True" IsEnabled="{Binding !IsBusy}" Text="{Binding ProtectedProjectPassword}" Label="{DynamicResource Text.ui.project.inspection.protected.password.label}" Placeholder="{DynamicResource Text.ui.project.inspection.protected.password.placeholder}" RevealLabel="{DynamicResource Text.ui.project.inspection.protected.password.reveal}" HideLabel="{DynamicResource Text.ui.project.inspection.protected.password.hide}" />
+        <WrapPanel>
+          <Button Classes="primary" x:Name="InspectProtectedProjectSnapshotAction" Margin="0,0,8,8" IsEnabled="{Binding !IsBusy}" AutomationProperties.Name="{DynamicResource Text.ui.project.inspection.protected.choose}"><AccessText Text="{DynamicResource Text.ui.project.inspection.protected.choose}" TextWrapping="Wrap" /></Button>
+          <Button Classes="subtle" x:Name="ClearProtectedProjectInspectionAction" Margin="0,0,8,8" AutomationProperties.Name="{DynamicResource Text.ui.project.inspection.protected.clear}"><AccessText Text="{DynamicResource Text.ui.project.inspection.protected.clear}" TextWrapping="Wrap" /></Button>
+        </WrapPanel>
+        <StackPanel x:Name="ProtectedProjectInspectionPanel" IsVisible="{Binding HasProtectedProjectInspection}" Spacing="6">
+          <TextBlock Text="{DynamicResource Text.ui.project.inspection.protected.untrusted.notice}" FontWeight="SemiBold" TextWrapping="Wrap" />
+          <TextBlock Text="{Binding ProtectedProjectSelectedFileLine}" TextWrapping="Wrap" />
+          <TextBlock Text="{Binding ProtectedProjectClaimedNameLine}" TextWrapping="Wrap" />
+          <TextBlock Text="{Binding ProtectedProjectClaimedIdLine}" TextWrapping="Wrap" />
+          <TextBlock Text="{Binding ProtectedProjectClaimedRevisionLine}" TextWrapping="Wrap" />
+          <TextBlock Text="{Binding ProtectedProjectTasksLine}" TextWrapping="Wrap" />
+          <TextBlock Text="{Binding ProtectedProjectObservationsLine}" TextWrapping="Wrap" />
+          <TextBlock Text="{Binding ProtectedProjectMediaLine}" TextWrapping="Wrap" />
+          <TextBlock Text="{DynamicResource Text.ui.project.snapshot.inspection.limits}" TextWrapping="Wrap" />
+          <CheckBox IsChecked="{Binding SkipDuplicateSnapshotImports}" IsVisible="{Binding CanImportProtectedSnapshotLocally}"><AccessText Text="{DynamicResource Text.ui.project.snapshot.import.skip.duplicate}" TextWrapping="Wrap" /></CheckBox>
+          <Button Classes="primary" x:Name="ImportProtectedProjectSnapshotAction" IsVisible="{Binding CanImportProtectedSnapshotLocally}" IsEnabled="{Binding CanImportProtectedSnapshotLocally}" AutomationProperties.Name="{DynamicResource Text.ui.project.snapshot.import.local}"><AccessText Text="{DynamicResource Text.ui.project.snapshot.import.local}" TextWrapping="Wrap" /></Button>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+    <Border Classes="aqua-spatial-card" Padding="18">
+      <StackPanel Spacing="12" IsEnabled="{Binding !IsBusy}">
+        <TextBlock Classes="micro" Foreground="{DynamicResource AquaAccentBrush}" Text="03 · ENCRYPTED WORKSPACE · AQVBACK1" />
+        <TextBlock Text="{DynamicResource Text.recovery}" FontSize="{DynamicResource InnvtFontBody}" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <TextBlock Classes="secondary" Text="{DynamicResource Text.ui.recovery.workspace.scope}" TextWrapping="Wrap" />
+        <TextBlock Classes="caption" Text="OAuth credentials and device secrets remain outside AQVBACK1 archives and survive rollback rotations independently." TextWrapping="Wrap" />
+        <TextBlock Text="{DynamicResource Text.ui.recovery.password}" TextWrapping="Wrap" />
+        <TextBox Text="{Binding Password}" PasswordChar="●" AutomationProperties.Name="{DynamicResource Text.ui.recovery.password.at.least.twelve.characters}" />
+        <WrapPanel>
+          <Button Classes="primary" x:Name="ExportAction" Margin="0,0,8,8"><AccessText Text="{DynamicResource Text.ui.export.encrypted.workspace}" TextWrapping="Wrap" /></Button>
+          <Button Classes="subtle" x:Name="PreviewAction" Margin="0,0,8,8"><AccessText Text="{DynamicResource Text.ui.choose.archive.and.preview.restore}" TextWrapping="Wrap" /></Button>
+          <Button Classes="subtle" x:Name="ClearRecoveryAction" Margin="0,0,8,8" IsVisible="{Binding !HasPreview}"><AccessText Text="{DynamicResource Text.ui.departure.clear.recovery}" TextWrapping="Wrap" /></Button>
+        </WrapPanel>
+        <StackPanel IsVisible="{Binding HasPreview}" Spacing="12">
+          <TextBlock Text="{Binding PreviewDescription}" FontWeight="SemiBold" TextWrapping="Wrap" />
+          <CheckBox IsChecked="{Binding RestorePreferences}"><AccessText Text="{DynamicResource Text.ui.also.restore.this.device.s.name.and.currency.preferences}" TextWrapping="Wrap" /></CheckBox>
+          <WrapPanel>
+            <Button Classes="primary" x:Name="RestoreAction" Margin="0,0,8,8"><AccessText Text="{DynamicResource Text.ui.restore.alongside.current.work}" TextWrapping="Wrap" /></Button>
+            <Button Classes="subtle" x:Name="CancelRestoreAction" Margin="0,0,8,8"><AccessText Text="{DynamicResource Text.ui.departure.clear.recovery}" TextWrapping="Wrap" /></Button>
+          </WrapPanel>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</UserControl>

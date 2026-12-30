@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Aquavelle.Platform.Contracts/Aquavelle.Platform.Contracts.csproj" />
+    <Project Path="src/Aquavelle.Platform.Client/Aquavelle.Platform.Client.csproj" />
+    <Project Path="src/Aquavelle.Assistant.Core/Aquavelle.Assistant.Core.csproj" />
+    <Project Path="src/Aquavelle.Presentation/Aquavelle.Presentation.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Aquavelle.Platform.Tests/Aquavelle.Platform.Tests.csproj" />
+    <Project Path="tests/Aquavelle.Assistant.Core.Tests/Aquavelle.Assistant.Core.Tests.csproj" />
+  </Folder>
+</Solution>

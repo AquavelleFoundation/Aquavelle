@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "name": "Aquavelle semantic icon aliases",
+  "description": "Product vocabulary over Innvt canonical familiar outline symbols. The original brand mark remains the assistant entry point.",
+  "aliases": {
+    "project": "folder",
+    "assistant-fallback": "help",
+    "local-help": "help",
+    "assistant": "help",
+    "features": "sparkles",
+    "resources": "book",
+    "roadmap": "route",
+    "news": "newspaper",
+    "about": "info",
+    "contact": "mail",
+    "privacy": "shield",
+    "terms": "document",
+    "water": "droplet",
+    "guide": "book",
+    "map": "route",
+    "arrow": "arrow-right",
+    "updates": "newspaper",
+    "availability": "check-circle"
+  }
+}

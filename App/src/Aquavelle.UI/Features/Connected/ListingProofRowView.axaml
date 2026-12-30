@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<StackPanel xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:vm="using:Aquavelle.UI.Features.Connected" x:Class="Aquavelle.UI.Features.Connected.ListingProofRowView"
+ x:DataType="vm:ListingProofReviewChoice" DataContext="{x:Null}"><TextBlock Text="{Binding Evidence.Kind}" FontWeight="SemiBold" /><TextBlock Text="{Binding Evidence.Description}" TextWrapping="Wrap" /><TextBlock Text="{Binding Evidence.ObservedAtUtc}" /><TextBlock Text="{Binding Evidence.ExpiresAtUtc}" /><vm:ListingProofAcceptedCheckBox x:Name="AcceptProofAction" IsChecked="{Binding Accepted}" AutomationProperties.Name="{DynamicResource Text.ui.market.proof.accept.record}"><AccessText Text="{DynamicResource Text.ui.market.proof.accept.record}" TextWrapping="Wrap" /></vm:ListingProofAcceptedCheckBox></StackPanel>

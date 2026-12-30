@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Aquavelle.Presentation.Controls.AssistantActionsView">
+  <StackPanel x:Name="Rows" />
+</UserControl>

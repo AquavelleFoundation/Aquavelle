@@ -1,0 +1,128 @@
+# SPDX-License-Identifier: MPL-2.0
+# Copyright Aquavelle contributors
+name: Public clients
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  canonical:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Public source coding readiness
+        run: python3 -c 'import json; p=json.load(open("Shared/release/readiness.json")); assert p["schemaVersion"] == 1 and p["codingComplete"] is True, "Whole-platform coding gate is closed"'
+      - run: python3 -B -m unittest discover -s Dependencies/InnvtFramework/tests -p test_framework_root.py -v
+      - run: python3 -B Dependencies/InnvtFramework/scripts/design/generate-design.py --check
+      - run: python3 -B Shared/scripts/generate-design.py --check
+      - run: python3 -B -m unittest discover -s Shared/tests/design
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: Shared/package-lock.json
+      - run: npm ci --prefix Shared --ignore-scripts
+      - run: npm run check:app-icons --prefix Shared
+  clients:
+    needs: canonical
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      INNVT_FRAMEWORK_ROOT: ${{ github.workspace }}/Dependencies/InnvtFramework
+    defaults:
+      run:
+        shell: bash
+        working-directory: App
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
+        with:
+          global-json-file: App/global.json
+      - name: Locate the selected SDK executable for canonical bootstrap
+        run: |
+          python -B - <<'PYSDK'
+          import os
+          from pathlib import Path
+          import shutil
+          selected = shutil.which('dotnet')
+          if selected is None:
+              raise SystemExit('The setup-dotnet executable is unavailable.')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as output:
+              output.write(f'AQUAVELLE_DOTNET_EXECUTABLE={Path(selected).absolute()}\n')
+          PYSDK
+      - name: Restore and build the strict desktop head in one prepared phase
+        run: python3 "$INNVT_FRAMEWORK_ROOT/scripts/bootstrap-owned-sdk.py" --consumer-root "$GITHUB_WORKSPACE/App" --consumer-name Aquavelle --dotnet "$AQUAVELLE_DOTNET_EXECUTABLE" --host-config "$GITHUB_WORKSPACE/App/nuget.config" --owned-source-key innvt-owned-sdk -- phase "$GITHUB_WORKSPACE/App/scripts/sdk-phases/desktop.json" "-p:InnvtFrameworkRoot=$INNVT_FRAMEWORK_ROOT" "-p:InnvtBuildArtifactsBase=$GITHUB_WORKSPACE/App/artifacts/innvt-sdk-phase"
+      - name: Restore, build and verify App plus Shared behavior in one prepared phase
+        run: python3 "$INNVT_FRAMEWORK_ROOT/scripts/bootstrap-owned-sdk.py" --consumer-root "$GITHUB_WORKSPACE/App" --consumer-name Aquavelle --dotnet "$AQUAVELLE_DOTNET_EXECUTABLE" --host-config "$GITHUB_WORKSPACE/App/nuget.config" --owned-source-key innvt-owned-sdk -- phase "$GITHUB_WORKSPACE/App/scripts/sdk-phases/app-tests.json" "-p:InnvtFrameworkRoot=$INNVT_FRAMEWORK_ROOT" "-p:InnvtBuildArtifactsBase=$GITHUB_WORKSPACE/App/artifacts/innvt-sdk-phase"
+      - name: Windows native media head
+        if: runner.os == 'Windows'
+        run: python3 "$INNVT_FRAMEWORK_ROOT/scripts/bootstrap-owned-sdk.py" --consumer-root "$GITHUB_WORKSPACE/App" --consumer-name Aquavelle --dotnet "$AQUAVELLE_DOTNET_EXECUTABLE" --host-config "$GITHUB_WORKSPACE/App/nuget.config" --owned-source-key innvt-owned-sdk -- phase "$GITHUB_WORKSPACE/App/scripts/sdk-phases/windows-desktop.json" "-p:InnvtFrameworkRoot=$INNVT_FRAMEWORK_ROOT" "-p:InnvtBuildArtifactsBase=$GITHUB_WORKSPACE/App/artifacts/innvt-sdk-phase"
+  android:
+    needs: canonical
+    runs-on: ubuntu-latest
+    env:
+      INNVT_FRAMEWORK_ROOT: ${{ github.workspace }}/Dependencies/InnvtFramework
+    defaults:
+      run:
+        shell: bash
+        working-directory: App
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
+        with:
+          global-json-file: App/global.json
+      - name: Locate the selected SDK executable for canonical bootstrap
+        run: |
+          python -B - <<'PYSDK'
+          import os
+          from pathlib import Path
+          import shutil
+          selected = shutil.which('dotnet')
+          if selected is None:
+              raise SystemExit('The setup-dotnet executable is unavailable.')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as output:
+              output.write(f'AQUAVELLE_DOTNET_EXECUTABLE={Path(selected).absolute()}\n')
+          PYSDK
+      - name: Use the hosted complete SDK and JDK 21
+        run: |
+          test -d "$ANDROID_HOME/platforms/android-36"
+          test -x "$JAVA_HOME_21_X64/bin/java"
+          python3 "$INNVT_FRAMEWORK_ROOT/scripts/bootstrap-owned-sdk.py" --consumer-root "$GITHUB_WORKSPACE/App" --consumer-name Aquavelle --dotnet "$AQUAVELLE_DOTNET_EXECUTABLE" --host-config "$GITHUB_WORKSPACE/App/nuget.config" --owned-source-key innvt-owned-sdk -- phase "$GITHUB_WORKSPACE/App/scripts/sdk-phases/android.json" "-p:InnvtFrameworkRoot=$INNVT_FRAMEWORK_ROOT" "-p:InnvtBuildArtifactsBase=$GITHUB_WORKSPACE/App/artifacts/innvt-sdk-phase" "-p:AndroidSdkDirectory=$ANDROID_HOME" "-p:JavaSdkDirectory=$JAVA_HOME_21_X64"
+  ios-simulator:
+    needs: canonical
+    runs-on: macos-latest
+    env:
+      INNVT_FRAMEWORK_ROOT: ${{ github.workspace }}/Dependencies/InnvtFramework
+    defaults:
+      run:
+        shell: bash
+        working-directory: App
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
+        with:
+          global-json-file: App/global.json
+      - name: Locate the selected SDK executable for canonical bootstrap
+        run: |
+          python -B - <<'PYSDK'
+          import os
+          from pathlib import Path
+          import shutil
+          selected = shutil.which('dotnet')
+          if selected is None:
+              raise SystemExit('The setup-dotnet executable is unavailable.')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as output:
+              output.write(f'AQUAVELLE_DOTNET_EXECUTABLE={Path(selected).absolute()}\n')
+          PYSDK
+      - name: Build with the operator-selected supported Xcode
+        env:
+          DEVELOPER_DIR: ${{ vars.AQUAVELLE_CI_XCODE_DEVELOPER_DIR }}
+        run: |
+          test -n "$DEVELOPER_DIR"
+          test -x "$DEVELOPER_DIR/usr/bin/xcodebuild"
+          "$DEVELOPER_DIR/usr/bin/xcodebuild" -version
+          python3 "$INNVT_FRAMEWORK_ROOT/scripts/bootstrap-owned-sdk.py" --consumer-root "$GITHUB_WORKSPACE/App" --consumer-name Aquavelle --dotnet "$AQUAVELLE_DOTNET_EXECUTABLE" --host-config "$GITHUB_WORKSPACE/App/nuget.config" --owned-source-key innvt-owned-sdk -- phase "$GITHUB_WORKSPACE/App/scripts/sdk-phases/ios-simulator.json" "-p:InnvtFrameworkRoot=$INNVT_FRAMEWORK_ROOT" "-p:InnvtBuildArtifactsBase=$GITHUB_WORKSPACE/App/artifacts/innvt-sdk-phase"

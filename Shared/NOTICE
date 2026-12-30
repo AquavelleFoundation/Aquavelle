@@ -1,0 +1,21 @@
+Aquavelle public Shared source
+
+Copyright 2026 Aquavelle contributors. Individual contributors retain their
+copyright; contribution acceptance does not transfer ownership.
+
+This Source Code Form is subject to the terms of the Mozilla Public License,
+v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain
+one at https://mozilla.org/MPL/2.0/.
+
+This notice applies to Aquavelle-authored Shared source, public contracts,
+client SDK, presentation, generators, design resources and their generated
+representations. Retained third-party works keep their own licences and notices;
+see THIRD_PARTY_NOTICES.md. The unchanged original logo has an adjacent licence
+sidecar. No trademark rights are granted by the software licence.
+
+The sibling private Server and Website implementation, internal Tools,
+operational records, credentials and private development evidence are outside
+this public source grant. Covered Shared files served to a browser remain
+covered; private Website files do not become covered merely by linking them.
+
+See docs/SOURCE_AVAILABILITY.md for version-matched corresponding source.

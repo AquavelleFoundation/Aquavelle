@@ -1,0 +1,24 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Aquavelle.UI.Features.Welcome"
+             x:Class="Aquavelle.UI.Features.Welcome.WelcomeActionsBar"
+             x:DataType="vm:WelcomeViewModel">
+  <WrapPanel ItemSpacing="10" LineSpacing="10" VerticalAlignment="Center">
+    <Border CornerRadius="8" MinHeight="32" Padding="3" Background="{DynamicResource InnvtGlassSubtleFillBrush}" BorderBrush="{DynamicResource InnvtCmdBarBorderBrush}" BorderThickness="1">
+      <StackPanel Orientation="Horizontal" Spacing="2">
+        <Button x:Name="SelectMemberModeAction" Classes="aqua-segment-btn" Classes.selected="{Binding IsMemberMode}" VerticalAlignment="Center" AutomationProperties.Name="Member mode">
+          <TextBlock Classes="control-label" Text="Member" VerticalAlignment="Center" />
+        </Button>
+        <Button x:Name="SelectVendorModeAction" Classes="aqua-segment-btn" Classes.selected="{Binding IsVendorMode}" VerticalAlignment="Center" AutomationProperties.Name="Vendor mode">
+          <TextBlock Classes="control-label" Text="Vendor" VerticalAlignment="Center" />
+        </Button>
+      </StackPanel>
+    </Border>
+    <Border x:Name="WelcomeLanguagePill" Classes="aqua-pill-tag" VerticalAlignment="Center" MinHeight="32" Padding="10,0">
+      <TextBlock Classes="caption" VerticalAlignment="Center" Text="{Binding SelectedLanguageLabel}" />
+    </Border>
+    <Button x:Name="EnterStreamAction" Classes="primary aqua-compact-btn" CornerRadius="8" Padding="16,0" VerticalAlignment="Center" AutomationProperties.Name="{Binding EnterStreamLabel}">
+      <TextBlock Classes="control-label" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource AquaOnAccentBrush}" Text="{Binding EnterStreamLabel}" />
+    </Button>
+  </WrapPanel>
+</UserControl>

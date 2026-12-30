@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<!-- Copyright Aquavelle contributors. -->
+<resources>
+  <!-- Native system controls preserve platform text scaling. Product token/theme
+       projection and final round/rotary/accessibility observation remain pending. -->
+  <style name="AquavelleWearTheme" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="android:windowActionModeOverlay">true</item>
+    <item name="android:windowNoTitle">true</item>
+  </style>
+</resources>

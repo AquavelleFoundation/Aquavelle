@@ -1,0 +1,1475 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-10-05T01:13:25.625051+00:00",
+  "scope": "Complete Android115/Windows58/retained Desktop54/iOS51 restore union135. The R333 successor reads only six added graph-declared nuspecs and six supplied legal texts; earlier R330 acquisitions remain preserved, not reread as new acquisitions. Exact package-file hashes share unchanged originals. All new reads guarded ordinary/no-symlink; no cache walk, archive import, native library, build, restore or tests.",
+  "files": [
+    {
+      "file": "ANGLE-2.1.25547.20250602-BSD.txt",
+      "sha256": "54aff7276217df9f6b5181613999d208c9e40d2b1d51bf55217837e6871a4a63",
+      "bytes": 1675,
+      "sources": [
+        {
+          "package": "Avalonia.Angle.Windows.Natives/2.1.25547.20250602",
+          "packageFile": "LICENSE"
+        }
+      ]
+    },
+    {
+      "file": "CommunityToolkit-8.4.0-MIT.txt",
+      "sha256": "651997ef19dbb9ecb8dd660dbc86444a65af21f18cfe08daa69bf201cd5cfdfc",
+      "bytes": 1158,
+      "sources": [
+        {
+          "package": "CommunityToolkit.Mvvm/8.4.0",
+          "packageFile": "License.md"
+        }
+      ]
+    },
+    {
+      "file": "CommunityToolkit-8.4.0-THIRD-PARTY-NOTICES.txt",
+      "sha256": "7774f8b0ab66bfb47ec154ce24a2d6d574febc44a74d940b8a037d1c56756163",
+      "bytes": 8600,
+      "sources": [
+        {
+          "package": "CommunityToolkit.Mvvm/8.4.0",
+          "packageFile": "ThirdPartyNotices.txt"
+        }
+      ]
+    },
+    {
+      "file": "SkiaSharp-MIT.txt",
+      "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938",
+      "bytes": 1129,
+      "sources": [
+        {
+          "package": "HarfBuzzSharp.NativeAssets.Android/8.3.1.1",
+          "packageFile": "LICENSE.txt"
+        },
+        {
+          "package": "HarfBuzzSharp.NativeAssets.Linux/8.3.1.1",
+          "packageFile": "LICENSE.txt"
+        },
+        {
+          "package": "HarfBuzzSharp.NativeAssets.WebAssembly/8.3.1.1",
+          "packageFile": "LICENSE.txt"
+        },
+        {
+          "package": "HarfBuzzSharp.NativeAssets.Win32/8.3.1.1",
+          "packageFile": "LICENSE.txt"
+        },
+        {
+          "package": "HarfBuzzSharp.NativeAssets.macOS/8.3.1.1",
+          "packageFile": "LICENSE.txt"
+        },
+        {
+          "package": "HarfBuzzSharp/8.3.1.1",
+          "packageFile": "LICENSE.txt"
+        },
+        {
+          "package": "SkiaSharp.NativeAssets.Android/3.119.4",
+          "packageFile": "LICENSE.txt"
+        },
+        {
+          "package": "SkiaSharp.NativeAssets.Linux/2.88.9",
+          "packageFile": "LICENSE.txt"
+        },
+        {
+          "package": "SkiaSharp.NativeAssets.WebAssembly/2.88.9",
+          "packageFile": "LICENSE.txt"
+        },
+        {
+          "package": "SkiaSharp.NativeAssets.Win32/2.88.9",
+          "packageFile": "LICENSE.txt"
+        },
+        {
+          "package": "SkiaSharp.NativeAssets.macOS/2.88.9",
+          "packageFile": "LICENSE.txt"
+        },
+        {
+          "package": "SkiaSharp/2.88.9",
+          "packageFile": "LICENSE.txt"
+        },
+        {
+          "package": "SkiaSharp/3.119.4",
+          "packageFile": "LICENSE.txt"
+        },
+        {
+          "package": "HarfBuzzSharp.NativeAssets.iOS/8.3.1.1",
+          "packageFile": "LICENSE.txt"
+        },
+        {
+          "package": "SkiaSharp.NativeAssets.iOS/2.88.9",
+          "packageFile": "LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "file": "Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt",
+      "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5",
+      "bytes": 139775,
+      "sources": [
+        {
+          "package": "HarfBuzzSharp.NativeAssets.Android/8.3.1.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "HarfBuzzSharp.NativeAssets.Linux/8.3.1.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "HarfBuzzSharp.NativeAssets.WebAssembly/8.3.1.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "HarfBuzzSharp.NativeAssets.Win32/8.3.1.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "HarfBuzzSharp.NativeAssets.macOS/8.3.1.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "SkiaSharp.NativeAssets.Android/3.119.4",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "SkiaSharp.NativeAssets.Linux/2.88.9",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "SkiaSharp.NativeAssets.WebAssembly/2.88.9",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "SkiaSharp.NativeAssets.Win32/2.88.9",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "SkiaSharp.NativeAssets.macOS/2.88.9",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "SkiaSharp/2.88.9",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "HarfBuzzSharp.NativeAssets.iOS/8.3.1.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "SkiaSharp.NativeAssets.iOS/2.88.9",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        }
+      ]
+    },
+    {
+      "file": "DotNet-Bcl-Cryptography-10.0.2-THIRD-PARTY-NOTICES.txt",
+      "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
+      "bytes": 78041,
+      "sources": [
+        {
+          "package": "Microsoft.Bcl.Cryptography/10.0.2",
+          "packageFile": "THIRD-PARTY-NOTICES.TXT"
+        },
+        {
+          "package": "Microsoft.NET.ILLink.Tasks/10.0.12",
+          "packageFile": "THIRD-PARTY-NOTICES.TXT"
+        }
+      ]
+    },
+    {
+      "file": "DotNet-Extensions-9.0.3-MIT.txt",
+      "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b",
+      "bytes": 1139,
+      "sources": [
+        {
+          "package": "Microsoft.Extensions.Caching.Abstractions/9.0.3",
+          "packageFile": "LICENSE.TXT"
+        },
+        {
+          "package": "Microsoft.Extensions.Caching.Memory/9.0.3",
+          "packageFile": "LICENSE.TXT"
+        },
+        {
+          "package": "Microsoft.Extensions.Configuration.Abstractions/9.0.3",
+          "packageFile": "LICENSE.TXT"
+        },
+        {
+          "package": "Microsoft.Extensions.DependencyInjection.Abstractions/9.0.3",
+          "packageFile": "LICENSE.TXT"
+        },
+        {
+          "package": "Microsoft.Extensions.DependencyInjection/9.0.3",
+          "packageFile": "LICENSE.TXT"
+        },
+        {
+          "package": "Microsoft.Extensions.DependencyModel/9.0.3",
+          "packageFile": "LICENSE.TXT"
+        },
+        {
+          "package": "Microsoft.Extensions.Logging.Abstractions/9.0.3",
+          "packageFile": "LICENSE.TXT"
+        },
+        {
+          "package": "Microsoft.Extensions.Logging.Debug/9.0.3",
+          "packageFile": "LICENSE.TXT"
+        },
+        {
+          "package": "Microsoft.Extensions.Logging/9.0.3",
+          "packageFile": "LICENSE.TXT"
+        },
+        {
+          "package": "Microsoft.Extensions.Options/9.0.3",
+          "packageFile": "LICENSE.TXT"
+        },
+        {
+          "package": "Microsoft.Extensions.Primitives/9.0.3",
+          "packageFile": "LICENSE.TXT"
+        },
+        {
+          "package": "System.Runtime.InteropServices.NFloat.Internal/6.0.1",
+          "packageFile": "LICENSE.TXT"
+        }
+      ]
+    },
+    {
+      "file": "DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt",
+      "sha256": "40686c6447a7d5b5d3693068e4571b5f483d7ed335aeee773ef662440de4c5d5",
+      "bytes": 75640,
+      "sources": [
+        {
+          "package": "Microsoft.Extensions.Caching.Abstractions/9.0.3",
+          "packageFile": "THIRD-PARTY-NOTICES.TXT"
+        },
+        {
+          "package": "Microsoft.Extensions.Caching.Memory/9.0.3",
+          "packageFile": "THIRD-PARTY-NOTICES.TXT"
+        },
+        {
+          "package": "Microsoft.Extensions.Configuration.Abstractions/9.0.3",
+          "packageFile": "THIRD-PARTY-NOTICES.TXT"
+        },
+        {
+          "package": "Microsoft.Extensions.DependencyInjection.Abstractions/9.0.3",
+          "packageFile": "THIRD-PARTY-NOTICES.TXT"
+        },
+        {
+          "package": "Microsoft.Extensions.DependencyInjection/9.0.3",
+          "packageFile": "THIRD-PARTY-NOTICES.TXT"
+        },
+        {
+          "package": "Microsoft.Extensions.DependencyModel/9.0.3",
+          "packageFile": "THIRD-PARTY-NOTICES.TXT"
+        },
+        {
+          "package": "Microsoft.Extensions.Logging.Abstractions/9.0.3",
+          "packageFile": "THIRD-PARTY-NOTICES.TXT"
+        },
+        {
+          "package": "Microsoft.Extensions.Logging.Debug/9.0.3",
+          "packageFile": "THIRD-PARTY-NOTICES.TXT"
+        },
+        {
+          "package": "Microsoft.Extensions.Logging/9.0.3",
+          "packageFile": "THIRD-PARTY-NOTICES.TXT"
+        },
+        {
+          "package": "Microsoft.Extensions.Options/9.0.3",
+          "packageFile": "THIRD-PARTY-NOTICES.TXT"
+        },
+        {
+          "package": "Microsoft.Extensions.Primitives/9.0.3",
+          "packageFile": "THIRD-PARTY-NOTICES.TXT"
+        }
+      ]
+    },
+    {
+      "file": "WebView2-1.0.4258.31-LICENSE.txt",
+      "sha256": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55",
+      "bytes": 1487,
+      "sources": [
+        {
+          "package": "Microsoft.Web.WebView2/1.0.4258.31",
+          "packageFile": "LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "file": "WebView2-1.0.4258.31-NOTICE.txt",
+      "sha256": "106423785c5b7eba0a8e61d1837f2132e9c828e20ad530f565d981c1df60dd90",
+      "bytes": 3894,
+      "sources": [
+        {
+          "package": "Microsoft.Web.WebView2/1.0.4258.31",
+          "packageFile": "NOTICE.txt"
+        }
+      ]
+    },
+    {
+      "file": "AndroidX-legacy-bindings-MIT.txt",
+      "sha256": "210a137c737de250b7d17d0276200617537f402c6d3967d681f90e87f06fda83",
+      "bytes": 1111,
+      "sources": [
+        {
+          "package": "Xamarin.AndroidX.Activity/1.8.0.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.AppCompat.AppCompatResources/1.6.1.6",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.AppCompat/1.6.1.5",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.CursorAdapter/1.0.0.21",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.DrawerLayout/1.2.0.5",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Emoji2.ViewsHelper/1.4.0.2",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Emoji2/1.4.0.2",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Fragment/1.6.1.2",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Lifecycle.LiveData.Core/2.6.2.2",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Lifecycle.Process/2.6.2.2",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Lifecycle.ViewModel/2.6.2.2",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Lifecycle.ViewModelSavedState/2.6.2.2",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Loader/1.1.0.21",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.ResourceInspection.Annotation/1.0.1.9",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.SavedState/1.2.1.5",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.VectorDrawable.Animated/1.1.0.21",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.VectorDrawable/1.1.0.21",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.ViewPager/1.0.0.21",
+          "packageFile": "LICENSE.md"
+        }
+      ]
+    },
+    {
+      "file": "AndroidX-legacy-THIRD-PARTY-NOTICES.txt",
+      "sha256": "6bfebfe7c33c8fb9f0394b20e58fcfb296476cbff76cec13edd8813d3e9f055f",
+      "bytes": 12373,
+      "sources": [
+        {
+          "package": "Xamarin.AndroidX.Activity/1.8.0.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.AppCompat.AppCompatResources/1.6.1.6",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.AppCompat/1.6.1.5",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.CursorAdapter/1.0.0.21",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.DrawerLayout/1.2.0.5",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Emoji2.ViewsHelper/1.4.0.2",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Emoji2/1.4.0.2",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Fragment/1.6.1.2",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Lifecycle.LiveData.Core/2.6.2.2",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Lifecycle.Process/2.6.2.2",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Lifecycle.ViewModel/2.6.2.2",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Lifecycle.ViewModelSavedState/2.6.2.2",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Loader/1.1.0.21",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.ResourceInspection.Annotation/1.0.1.9",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.SavedState/1.2.1.5",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.VectorDrawable.Animated/1.1.0.21",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.VectorDrawable/1.1.0.21",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.ViewPager/1.0.0.21",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        }
+      ]
+    },
+    {
+      "file": "Android-bindings-MIT.txt",
+      "sha256": "7f92be6c840f2584494d4986060fe7dfe8bbf02d6ab122980fa1d43ffb2ecb0f",
+      "bytes": 1480,
+      "sources": [
+        {
+          "package": "Xamarin.AndroidX.Annotation.Experimental/1.6.0.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Annotation.Jvm/1.10.0.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Annotation/1.10.0.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Arch.Core.Common/2.2.0.21",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Arch.Core.Runtime/2.2.0.21",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Collection.Jvm/1.6.0.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Collection/1.6.0.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Concurrent.Futures/1.3.0.4",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Core.Core.Ktx/1.19.0.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Core.SplashScreen/1.0.1.15",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Core.ViewTree/1.0.0.6",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Core/1.19.0.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.CustomView.PoolingContainer/1.1.0.4",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.CustomView/1.2.0.4",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.ExifInterface/1.4.2.3",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Interpolator/1.0.0.37",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Lifecycle.Common.Jvm/2.11.0.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Lifecycle.Common/2.11.0.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Lifecycle.Runtime.Android/2.11.0.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Lifecycle.Runtime/2.11.0.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Media3.Common/1.11.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Media3.Container/1.11.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Media3.DataSource/1.11.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Media3.Database/1.11.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Media3.Decoder/1.11.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Media3.ExoPlayer.Hls/1.11.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Media3.ExoPlayer/1.11.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Media3.Extractor/1.11.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Media3.Ui/1.11.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.ProfileInstaller.ProfileInstaller/1.4.1.8",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.RecyclerView/1.4.0.6",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Startup.StartupRuntime/1.2.0.8",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Tracing.Tracing.Android/1.3.0.4",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.Tracing.Tracing/1.3.0.4",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.AndroidX.VersionedParcelable/1.2.1.6",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.Google.ErrorProne.Annotations/2.50.0.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.Google.Guava.FailureAccess/1.0.3.6",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.Google.Guava/33.7.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.Google.J2Objc.Annotations/3.1.0.3",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.JSpecify/1.0.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.Jetbrains.Annotations/26.1.0.2",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.Kotlin.StdLib/2.4.0.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.KotlinX.Coroutines.Android/1.11.0.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.KotlinX.Coroutines.Core.Jvm/1.11.0.1",
+          "packageFile": "LICENSE.md"
+        },
+        {
+          "package": "Xamarin.KotlinX.Coroutines.Core/1.11.0.1",
+          "packageFile": "LICENSE.md"
+        }
+      ]
+    },
+    {
+      "file": "Media3-1.11.1-THIRD-PARTY-NOTICES.txt",
+      "sha256": "1a14e25264f604fca355c489c0d5877480ddb738cec665008bcf494ad1cdc787",
+      "bytes": 12123,
+      "sources": [
+        {
+          "package": "Xamarin.AndroidX.Annotation.Experimental/1.6.0.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Annotation.Jvm/1.10.0.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Annotation/1.10.0.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Arch.Core.Common/2.2.0.21",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Arch.Core.Runtime/2.2.0.21",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Collection.Jvm/1.6.0.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Collection/1.6.0.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Concurrent.Futures/1.3.0.4",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Core.Core.Ktx/1.19.0.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Core.SplashScreen/1.0.1.15",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Core.ViewTree/1.0.0.6",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Core/1.19.0.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.CustomView.PoolingContainer/1.1.0.4",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.CustomView/1.2.0.4",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.ExifInterface/1.4.2.3",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Interpolator/1.0.0.37",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Lifecycle.Common.Jvm/2.11.0.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Lifecycle.Common/2.11.0.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Lifecycle.Runtime.Android/2.11.0.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Lifecycle.Runtime/2.11.0.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Media3.Common/1.11.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Media3.Container/1.11.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Media3.DataSource/1.11.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Media3.Database/1.11.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Media3.Decoder/1.11.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Media3.ExoPlayer.Hls/1.11.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Media3.ExoPlayer/1.11.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Media3.Extractor/1.11.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Media3.Ui/1.11.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.ProfileInstaller.ProfileInstaller/1.4.1.8",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.RecyclerView/1.4.0.6",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Startup.StartupRuntime/1.2.0.8",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Tracing.Tracing.Android/1.3.0.4",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.Tracing.Tracing/1.3.0.4",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.AndroidX.VersionedParcelable/1.2.1.6",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        }
+      ]
+    },
+    {
+      "file": "ErrorProne-2.50.0.1-THIRD-PARTY-NOTICES.txt",
+      "sha256": "fcc5a0baffb2f1b01b593349b7275518b56621a862f44cbcfbf6bd4476b23461",
+      "bytes": 12093,
+      "sources": [
+        {
+          "package": "Xamarin.Google.ErrorProne.Annotations/2.50.0.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        }
+      ]
+    },
+    {
+      "file": "Guava-FailureAccess-1.0.3.6-THIRD-PARTY-NOTICES.txt",
+      "sha256": "9133ba7182dfd4dc7c5a3205e2ee6e979fedf299e14020834e718d6aae95a600",
+      "bytes": 12110,
+      "sources": [
+        {
+          "package": "Xamarin.Google.Guava.FailureAccess/1.0.3.6",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.Google.Guava/33.7.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.Google.J2Objc.Annotations/3.1.0.3",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        }
+      ]
+    },
+    {
+      "file": "Guava-ListenableFuture-9999.0.0-THIRD-PARTY-NOTICES.txt",
+      "sha256": "7a600645908c6cabcef12ade96a42cef9c4072f662f620f2aaddfdfa6426e3e1",
+      "bytes": 12103,
+      "sources": [
+        {
+          "package": "Xamarin.Google.Guava.ListenableFuture/9999.0.0",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        }
+      ]
+    },
+    {
+      "file": "JSpecify-1.0.1-THIRD-PARTY-NOTICES.txt",
+      "sha256": "550c765e696f8b24ca17254f722f1772365f46b142367d11db1b604645fec683",
+      "bytes": 12114,
+      "sources": [
+        {
+          "package": "Xamarin.JSpecify/1.0.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        }
+      ]
+    },
+    {
+      "file": "JetBrains-26.1.0.2-THIRD-PARTY-NOTICES.txt",
+      "sha256": "872d4dac04f9505fd782be74a4ff099208cdbc23fba6df9c0ac73dfdfc5aa482",
+      "bytes": 12124,
+      "sources": [
+        {
+          "package": "Xamarin.Jetbrains.Annotations/26.1.0.2",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        }
+      ]
+    },
+    {
+      "file": "Kotlin-2.4.0.1-THIRD-PARTY-NOTICES.txt",
+      "sha256": "f898db982a6260602fed352bb101b4c5be69dcdf8ffd21ab0d504c4e3b01c176",
+      "bytes": 12093,
+      "sources": [
+        {
+          "package": "Xamarin.Kotlin.StdLib/2.4.0.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        }
+      ]
+    },
+    {
+      "file": "KotlinX-Coroutines-1.11.0.1-THIRD-PARTY-NOTICES.txt",
+      "sha256": "7e1405f51bf00284ff8b7a63ac55a3c87b2b3c78ab13aef90d2541f247f359f3",
+      "bytes": 12094,
+      "sources": [
+        {
+          "package": "Xamarin.KotlinX.Coroutines.Android/1.11.0.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.KotlinX.Coroutines.Core.Jvm/1.11.0.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        },
+        {
+          "package": "Xamarin.KotlinX.Coroutines.Core/1.11.0.1",
+          "packageFile": "THIRD-PARTY-NOTICES.txt"
+        }
+      ]
+    },
+    {
+      "file": "DotNet-NFloat-6.0.1-THIRD-PARTY-NOTICES.txt",
+      "sha256": "a6344bfb229bc08d1071cec400eea216e307439f961c5943ec1b56d2245acb95",
+      "bytes": 46990,
+      "sources": [
+        {
+          "package": "System.Runtime.InteropServices.NFloat.Internal/6.0.1",
+          "packageFile": "THIRD-PARTY-NOTICES.TXT"
+        }
+      ]
+    }
+  ],
+  "retainedOriginals": [
+    {
+      "path": "Shared/docs/third-party/Inter-OFL-1.1.txt",
+      "bytes": 4380,
+      "lines": 92,
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+    },
+    {
+      "path": "Shared/docs/third-party/Avalonia-11.3.12-MIT.txt",
+      "bytes": 1096,
+      "lines": 22,
+      "sha256": "213814d306090074d234d760239ff0f67eb9b8d20eefb4d5631bb39dbe0b769b"
+    },
+    {
+      "path": "Shared/docs/third-party/SQLCipher-BSD-3-Clause.txt",
+      "bytes": 1463,
+      "lines": 24,
+      "sha256": "2a2826f6acf46fa650730cf42cbb22a642be33a7ef119c9c4f4bf6daf3bef48e"
+    },
+    {
+      "path": "Shared/docs/third-party/Sharp-Apache-2.0.txt",
+      "bytes": 10273,
+      "lines": 191,
+      "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
+    },
+    {
+      "path": "Shared/docs/third-party/SkiaSharp-MIT.txt",
+      "bytes": 1129,
+      "lines": 19,
+      "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+    },
+    {
+      "path": "Shared/docs/third-party/Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt",
+      "bytes": 139775,
+      "lines": 2716,
+      "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+    },
+    {
+      "path": "Shared/docs/third-party/Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt",
+      "bytes": 139775,
+      "lines": 2716,
+      "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+    },
+    {
+      "path": "Shared/docs/third-party/MicroCom-0.11-MIT.txt",
+      "bytes": 1072,
+      "lines": 21,
+      "sha256": "6ee769c9ac4dac9abb16b98b1341e9528ff9f4ab685481410d3376d14148f3a9"
+    },
+    {
+      "path": "Shared/docs/third-party/Tmds-0.21.3-MIT.txt",
+      "bytes": 1151,
+      "lines": 21,
+      "sha256": "aca3b49277abcc7886ccb2f115603a9f5b15fc3f96019a10c00f2974098b210c"
+    },
+    {
+      "path": "Shared/docs/third-party/IdentityModel-8.23-MIT.txt",
+      "bytes": 1085,
+      "lines": 20,
+      "sha256": "cba03f5387b05405e56b688376421acae396136af4b5116738dc6e5160f87ddd"
+    },
+    {
+      "path": "Shared/docs/third-party/SQLitePCLRaw-2.1.11-Apache-2.0.txt",
+      "bytes": 11358,
+      "lines": 202,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "Shared/docs/third-party/SQLCipher-4.5.2-BSD-3-Clause.txt",
+      "bytes": 1463,
+      "lines": 24,
+      "sha256": "3eee3c7964a9becc94d747bd36703d31fc86eb994680b06a61bfd4f2661eaac8"
+    },
+    {
+      "path": "Shared/docs/third-party/SQLite-public-domain.txt",
+      "bytes": 263,
+      "lines": 6,
+      "sha256": "9c6479123f32a1ed50d9a0af203dfe8972e65035b0cdeef436b5f8d0924517fe"
+    },
+    {
+      "path": "Shared/docs/third-party/LibTomCrypt-license.txt",
+      "bytes": 719,
+      "lines": 29,
+      "sha256": "8f196cb13afd271f5e267fd29543fc454596382ad580e7592709492843996ac8"
+    },
+    {
+      "path": "Shared/docs/third-party/EFCore-9.0.3-MIT.txt",
+      "bytes": 1115,
+      "lines": 22,
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+    },
+    {
+      "path": "Shared/docs/third-party/ANGLE-2.1.25547.20250602-BSD.txt",
+      "bytes": 1675,
+      "lines": 32,
+      "sha256": "54aff7276217df9f6b5181613999d208c9e40d2b1d51bf55217837e6871a4a63"
+    },
+    {
+      "path": "Shared/docs/third-party/CommunityToolkit-8.4.0-MIT.txt",
+      "bytes": 1158,
+      "lines": 13,
+      "sha256": "651997ef19dbb9ecb8dd660dbc86444a65af21f18cfe08daa69bf201cd5cfdfc"
+    },
+    {
+      "path": "Shared/docs/third-party/CommunityToolkit-8.4.0-THIRD-PARTY-NOTICES.txt",
+      "bytes": 8600,
+      "lines": 142,
+      "sha256": "7774f8b0ab66bfb47ec154ce24a2d6d574febc44a74d940b8a037d1c56756163"
+    },
+    {
+      "path": "Shared/docs/third-party/DotNet-Extensions-9.0.3-MIT.txt",
+      "bytes": 1139,
+      "lines": 23,
+      "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b"
+    },
+    {
+      "path": "Shared/docs/third-party/DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt",
+      "bytes": 75640,
+      "lines": 1396,
+      "sha256": "40686c6447a7d5b5d3693068e4571b5f483d7ed335aeee773ef662440de4c5d5"
+    },
+    {
+      "path": "Shared/docs/third-party/DotNet-Bcl-Cryptography-10.0.2-THIRD-PARTY-NOTICES.txt",
+      "bytes": 78041,
+      "lines": 1418,
+      "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+    },
+    {
+      "path": "Shared/docs/third-party/DotNet-10.0.401-MIT.txt",
+      "bytes": 1116,
+      "lines": 23,
+      "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+    },
+    {
+      "path": "Shared/docs/third-party/DotNet-10.0.401-THIRD-PARTY-NOTICES.txt",
+      "bytes": 77436,
+      "lines": 1451,
+      "sha256": "2dc8f8c5a39401e928b5784ab564eb8b3ceb99ead3df8f260e0cab7e0bbecc7a"
+    },
+    {
+      "path": "Shared/docs/third-party/Android-bindings-MIT.txt",
+      "bytes": 1480,
+      "lines": 28,
+      "sha256": "7f92be6c840f2584494d4986060fe7dfe8bbf02d6ab122980fa1d43ffb2ecb0f"
+    },
+    {
+      "path": "Shared/docs/third-party/Media3-1.11.1-THIRD-PARTY-NOTICES.txt",
+      "bytes": 12123,
+      "lines": 215,
+      "sha256": "1a14e25264f604fca355c489c0d5877480ddb738cec665008bcf494ad1cdc787"
+    },
+    {
+      "path": "Shared/docs/third-party/Kotlin-2.4.0.1-THIRD-PARTY-NOTICES.txt",
+      "bytes": 12093,
+      "lines": 215,
+      "sha256": "f898db982a6260602fed352bb101b4c5be69dcdf8ffd21ab0d504c4e3b01c176"
+    },
+    {
+      "path": "Shared/docs/third-party/WebView2-1.0.4258.31-LICENSE.txt",
+      "bytes": 1487,
+      "lines": 26,
+      "sha256": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55"
+    },
+    {
+      "path": "Shared/docs/third-party/WebView2-1.0.4258.31-NOTICE.txt",
+      "bytes": 3894,
+      "lines": 85,
+      "sha256": "106423785c5b7eba0a8e61d1837f2132e9c828e20ad530f565d981c1df60dd90"
+    }
+  ],
+  "currentDesktopReconciliation": {
+    "recordedOn": "2026-10-07",
+    "scope": "Current Desktop56 metadata and exact rights associations only; historical22 file mappings and28 originals remain unchanged.",
+    "inputSha256": "7828d24764a5a4aa74d9a78d2f454e40ada7a7e49d092299c2f52d9b2ea4eb02",
+    "licenseSources": [
+      {
+        "retainedFile": "Avalonia-11.3.12-MIT.txt",
+        "sha256": "213814d306090074d234d760239ff0f67eb9b8d20eefb4d5631bb39dbe0b769b",
+        "bytes": 1096,
+        "source": "https://raw.githubusercontent.com/AvaloniaUI/Avalonia/8eeda4f6f546165b3f72e63c9f42247abb306905/licence.md",
+        "packages": [
+          "Avalonia/12.1.3",
+          "Avalonia.Desktop/12.1.3",
+          "Avalonia.Fonts.Inter/12.1.3",
+          "Avalonia.FreeDesktop/12.1.3",
+          "Avalonia.FreeDesktop.AtSpi/12.1.3",
+          "Avalonia.HarfBuzz/12.1.3",
+          "Avalonia.Native/12.1.3",
+          "Avalonia.Remote.Protocol/12.1.3",
+          "Avalonia.Skia/12.1.3",
+          "Avalonia.Themes.Fluent/12.1.3",
+          "Avalonia.Win32/12.1.3",
+          "Avalonia.X11/12.1.3"
+        ],
+        "qualification": "Exact declared repository commit licence bytes equal the retained original; the filename remains historical."
+      },
+      {
+        "retainedFile": "MicroCom-0.11-MIT.txt",
+        "sha256": "6ee769c9ac4dac9abb16b98b1341e9528ff9f4ab685481410d3376d14148f3a9",
+        "bytes": 1072,
+        "source": "https://raw.githubusercontent.com/kekekeks/MicroCom/76785efcafd91b5902fd19dd11145f6dd655b7b4/LICENSE",
+        "packages": [
+          "MicroCom.Runtime/0.11.6"
+        ],
+        "qualification": "Exact declared repository commit licence bytes equal the retained original; the filename remains historical."
+      },
+      {
+        "retainedFile": "Tmds-0.21.3-MIT.txt",
+        "sha256": "aca3b49277abcc7886ccb2f115603a9f5b15fc3f96019a10c00f2974098b210c",
+        "bytes": 1151,
+        "source": "https://raw.githubusercontent.com/tmds/Tmds.DBus/b4a7fed0b878f74cb54f7cca84d2889af4e596ba/COPYING",
+        "packages": [
+          "Tmds.DBus.Protocol/0.94.1"
+        ],
+        "qualification": "Exact declared repository commit licence bytes equal the retained original; the filename remains historical."
+      },
+      {
+        "retainedFile": "DotNet-10.0.401-MIT.txt",
+        "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
+        "bytes": 1116,
+        "source": "https://raw.githubusercontent.com/dotnet/dotnet/95017c711e6afc1085133d440e42b4bd78155701/src/runtime/LICENSE.TXT",
+        "packages": [
+          "Microsoft.Extensions.Caching.Abstractions/10.0.12",
+          "Microsoft.Extensions.Caching.Memory/10.0.12",
+          "Microsoft.Extensions.Configuration.Abstractions/10.0.12",
+          "Microsoft.Extensions.DependencyInjection/10.0.12",
+          "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.12",
+          "Microsoft.Extensions.DependencyModel/10.0.12",
+          "Microsoft.Extensions.Logging/10.0.12",
+          "Microsoft.Extensions.Logging.Abstractions/10.0.12",
+          "Microsoft.Extensions.Logging.Debug/10.0.12",
+          "Microsoft.Extensions.Options/10.0.12",
+          "Microsoft.Extensions.Primitives/10.0.12"
+        ],
+        "qualification": "Exact declared repository commit licence bytes equal the retained original; the filename remains historical."
+      },
+      {
+        "retainedFile": "EFCore-9.0.3-MIT.txt",
+        "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b",
+        "bytes": 1115,
+        "source": "https://raw.githubusercontent.com/dotnet/dotnet/95017c711e6afc1085133d440e42b4bd78155701/src/efcore/LICENSE.txt",
+        "packages": [
+          "Microsoft.Data.Sqlite.Core/10.0.12",
+          "Microsoft.EntityFrameworkCore/10.0.12",
+          "Microsoft.EntityFrameworkCore.Abstractions/10.0.12",
+          "Microsoft.EntityFrameworkCore.Analyzers/10.0.12",
+          "Microsoft.EntityFrameworkCore.Relational/10.0.12",
+          "Microsoft.EntityFrameworkCore.Sqlite.Core/10.0.12"
+        ],
+        "qualification": "Exact declared repository commit licence bytes equal the retained original; the filename remains historical."
+      }
+    ],
+    "files": [
+      {
+        "file": "ANGLE-2.1.25547.20250602-BSD.txt",
+        "sha256": "54aff7276217df9f6b5181613999d208c9e40d2b1d51bf55217837e6871a4a63",
+        "bytes": 1675,
+        "sources": [
+          {
+            "package": "Avalonia.Angle.Windows.Natives/2.1.27548.20260419",
+            "packageFile": "LICENSE",
+            "sha256": "54aff7276217df9f6b5181613999d208c9e40d2b1d51bf55217837e6871a4a63"
+          }
+        ]
+      },
+      {
+        "file": "CommunityToolkit-8.4.0-MIT.txt",
+        "sha256": "651997ef19dbb9ecb8dd660dbc86444a65af21f18cfe08daa69bf201cd5cfdfc",
+        "bytes": 1158,
+        "sources": [
+          {
+            "package": "CommunityToolkit.Mvvm/8.4.2",
+            "packageFile": "License.md",
+            "sha256": "651997ef19dbb9ecb8dd660dbc86444a65af21f18cfe08daa69bf201cd5cfdfc"
+          }
+        ]
+      },
+      {
+        "file": "CommunityToolkit-8.4.0-THIRD-PARTY-NOTICES.txt",
+        "sha256": "7774f8b0ab66bfb47ec154ce24a2d6d574febc44a74d940b8a037d1c56756163",
+        "bytes": 8600,
+        "sources": [
+          {
+            "package": "CommunityToolkit.Mvvm/8.4.2",
+            "packageFile": "ThirdPartyNotices.txt",
+            "sha256": "7774f8b0ab66bfb47ec154ce24a2d6d574febc44a74d940b8a037d1c56756163"
+          }
+        ]
+      },
+      {
+        "file": "DotNet-Bcl-Cryptography-10.0.2-THIRD-PARTY-NOTICES.txt",
+        "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
+        "bytes": 78041,
+        "sources": [
+          {
+            "package": "Microsoft.Bcl.Cryptography/10.0.2",
+            "packageFile": "THIRD-PARTY-NOTICES.TXT",
+            "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+          },
+          {
+            "package": "Microsoft.Extensions.Caching.Abstractions/10.0.12",
+            "packageFile": "THIRD-PARTY-NOTICES.TXT",
+            "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+          },
+          {
+            "package": "Microsoft.Extensions.Caching.Memory/10.0.12",
+            "packageFile": "THIRD-PARTY-NOTICES.TXT",
+            "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+          },
+          {
+            "package": "Microsoft.Extensions.Configuration.Abstractions/10.0.12",
+            "packageFile": "THIRD-PARTY-NOTICES.TXT",
+            "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+          },
+          {
+            "package": "Microsoft.Extensions.DependencyInjection/10.0.12",
+            "packageFile": "THIRD-PARTY-NOTICES.TXT",
+            "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+          },
+          {
+            "package": "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.12",
+            "packageFile": "THIRD-PARTY-NOTICES.TXT",
+            "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+          },
+          {
+            "package": "Microsoft.Extensions.DependencyModel/10.0.12",
+            "packageFile": "THIRD-PARTY-NOTICES.TXT",
+            "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+          },
+          {
+            "package": "Microsoft.Extensions.Logging/10.0.12",
+            "packageFile": "THIRD-PARTY-NOTICES.TXT",
+            "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+          },
+          {
+            "package": "Microsoft.Extensions.Logging.Abstractions/10.0.12",
+            "packageFile": "THIRD-PARTY-NOTICES.TXT",
+            "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+          },
+          {
+            "package": "Microsoft.Extensions.Logging.Debug/10.0.12",
+            "packageFile": "THIRD-PARTY-NOTICES.TXT",
+            "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+          },
+          {
+            "package": "Microsoft.Extensions.Options/10.0.12",
+            "packageFile": "THIRD-PARTY-NOTICES.TXT",
+            "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+          },
+          {
+            "package": "Microsoft.Extensions.Primitives/10.0.12",
+            "packageFile": "THIRD-PARTY-NOTICES.TXT",
+            "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+          }
+        ]
+      },
+      {
+        "file": "SQLitePCLRaw-2.1.11-Apache-2.0.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "bytes": 11358,
+        "sources": [
+          {
+            "package": "SQLitePCLRaw.core/3.0.6-innvt.owned1",
+            "packageFile": "LICENSE.TXT",
+            "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+          }
+        ]
+      },
+      {
+        "file": "Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt",
+        "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5",
+        "bytes": 139775,
+        "sources": [
+          {
+            "package": "HarfBuzzSharp.NativeAssets.Linux/14.2.1.301",
+            "packageFile": "THIRD-PARTY-NOTICES.txt",
+            "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+          },
+          {
+            "package": "HarfBuzzSharp.NativeAssets.macOS/14.2.1.301",
+            "packageFile": "THIRD-PARTY-NOTICES.txt",
+            "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+          },
+          {
+            "package": "HarfBuzzSharp.NativeAssets.WebAssembly/14.2.1.301",
+            "packageFile": "THIRD-PARTY-NOTICES.txt",
+            "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+          },
+          {
+            "package": "HarfBuzzSharp.NativeAssets.Win32/14.2.1.301",
+            "packageFile": "THIRD-PARTY-NOTICES.txt",
+            "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+          },
+          {
+            "package": "SkiaSharp.NativeAssets.Linux/4.153.1",
+            "packageFile": "THIRD-PARTY-NOTICES.txt",
+            "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+          },
+          {
+            "package": "SkiaSharp.NativeAssets.macOS/4.153.1",
+            "packageFile": "THIRD-PARTY-NOTICES.txt",
+            "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+          },
+          {
+            "package": "SkiaSharp.NativeAssets.WebAssembly/4.153.1",
+            "packageFile": "THIRD-PARTY-NOTICES.txt",
+            "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+          },
+          {
+            "package": "SkiaSharp.NativeAssets.Win32/4.153.1",
+            "packageFile": "THIRD-PARTY-NOTICES.txt",
+            "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+          }
+        ]
+      },
+      {
+        "file": "Skia-native-3.119.4-THIRD-PARTY-NOTICES.txt",
+        "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5",
+        "bytes": 139775,
+        "sources": [
+          {
+            "package": "HarfBuzzSharp.NativeAssets.Linux/14.2.1.301",
+            "packageFile": "THIRD-PARTY-NOTICES.txt",
+            "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+          },
+          {
+            "package": "HarfBuzzSharp.NativeAssets.macOS/14.2.1.301",
+            "packageFile": "THIRD-PARTY-NOTICES.txt",
+            "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+          },
+          {
+            "package": "HarfBuzzSharp.NativeAssets.WebAssembly/14.2.1.301",
+            "packageFile": "THIRD-PARTY-NOTICES.txt",
+            "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+          },
+          {
+            "package": "HarfBuzzSharp.NativeAssets.Win32/14.2.1.301",
+            "packageFile": "THIRD-PARTY-NOTICES.txt",
+            "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+          },
+          {
+            "package": "SkiaSharp.NativeAssets.Linux/4.153.1",
+            "packageFile": "THIRD-PARTY-NOTICES.txt",
+            "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+          },
+          {
+            "package": "SkiaSharp.NativeAssets.macOS/4.153.1",
+            "packageFile": "THIRD-PARTY-NOTICES.txt",
+            "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+          },
+          {
+            "package": "SkiaSharp.NativeAssets.WebAssembly/4.153.1",
+            "packageFile": "THIRD-PARTY-NOTICES.txt",
+            "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+          },
+          {
+            "package": "SkiaSharp.NativeAssets.Win32/4.153.1",
+            "packageFile": "THIRD-PARTY-NOTICES.txt",
+            "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+          }
+        ]
+      },
+      {
+        "file": "SkiaSharp-MIT.txt",
+        "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938",
+        "bytes": 1129,
+        "sources": [
+          {
+            "package": "HarfBuzzSharp/14.2.1.301",
+            "packageFile": "LICENSE.txt",
+            "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+          },
+          {
+            "package": "HarfBuzzSharp.NativeAssets.Linux/14.2.1.301",
+            "packageFile": "LICENSE.txt",
+            "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+          },
+          {
+            "package": "HarfBuzzSharp.NativeAssets.macOS/14.2.1.301",
+            "packageFile": "LICENSE.txt",
+            "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+          },
+          {
+            "package": "HarfBuzzSharp.NativeAssets.WebAssembly/14.2.1.301",
+            "packageFile": "LICENSE.txt",
+            "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+          },
+          {
+            "package": "HarfBuzzSharp.NativeAssets.Win32/14.2.1.301",
+            "packageFile": "LICENSE.txt",
+            "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+          },
+          {
+            "package": "SkiaSharp/4.153.1",
+            "packageFile": "LICENSE.txt",
+            "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+          },
+          {
+            "package": "SkiaSharp.NativeAssets.Linux/4.153.1",
+            "packageFile": "LICENSE.txt",
+            "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+          },
+          {
+            "package": "SkiaSharp.NativeAssets.macOS/4.153.1",
+            "packageFile": "LICENSE.txt",
+            "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+          },
+          {
+            "package": "SkiaSharp.NativeAssets.WebAssembly/4.153.1",
+            "packageFile": "LICENSE.txt",
+            "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+          },
+          {
+            "package": "SkiaSharp.NativeAssets.Win32/4.153.1",
+            "packageFile": "LICENSE.txt",
+            "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+          }
+        ]
+      }
+    ],
+    "directFrameworkRights": [
+      {
+        "source": "Dependencies/InnvtFramework/third_party/SQLitePCLRaw.Core/LICENSE.TXT",
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "embeddedLogicalName": "Aquavelle.UI.Notices.Framework.SQLitePCLRaw.Core.LICENSE.TXT",
+        "looseOutput": "Licences/framework/third-party/SQLitePCLRaw.Core/LICENSE.TXT"
+      },
+      {
+        "source": "Dependencies/InnvtFramework/third_party/SQLitePCLRaw.Core/NOTICE.TXT",
+        "bytes": 1697,
+        "sha256": "5a1ab2f670f86dd2f8d42e40a8459cc278ca6d5225a7e2a5fa3ea0184396a6d9",
+        "embeddedLogicalName": "Aquavelle.UI.Notices.Framework.SQLitePCLRaw.Core.NOTICE.TXT",
+        "looseOutput": "Licences/framework/third-party/SQLitePCLRaw.Core/NOTICE.TXT"
+      },
+      {
+        "source": "Dependencies/InnvtFramework/third_party/SQLitePCLRaw.Core/PROVENANCE.md",
+        "bytes": 6678,
+        "sha256": "0e36a588ef1c5e6fed7e5899e53aea9dff2e5a091e36388555c93352d75705fe",
+        "embeddedLogicalName": "Aquavelle.UI.Notices.Framework.SQLitePCLRaw.Core.PROVENANCE.md",
+        "looseOutput": "Licences/framework/third-party/SQLitePCLRaw.Core/PROVENANCE.md"
+      }
+    ],
+    "unmappedBuildOnlyOriginals": [
+      {
+        "package": "SkiaSharp.NativeAssets.WebAssembly/4.153.1",
+        "packageFile": "buildTransitive/netstandard1.0/emdawnwebgpu_pkg/webgpu/src/LICENSE",
+        "bytes": 3291,
+        "sha256": "2f79bf3699b0870251255b381670237f73f21a04a38c094f791eba39c5fd1df7",
+        "retainedTexts": [],
+        "qualification": "WebAssembly build-only content; not mapped to a Desktop runtime payload. Retain this exact original if this build tool/content is later redistributed."
+      },
+      {
+        "package": "SkiaSharp.NativeAssets.WebAssembly/4.153.1",
+        "packageFile": "buildTransitive/netstandard1.0/emdawnwebgpu_pkg/webgpu_cpp/LICENSE",
+        "bytes": 1561,
+        "sha256": "7e1efc85a78732a13d7ddfc8b52912da7c8f8d3c6d334624b20e3f3a96297de0",
+        "retainedTexts": [],
+        "qualification": "WebAssembly build-only content; not mapped to a Desktop runtime payload. Retain this exact original if this build tool/content is later redistributed."
+      }
+    ],
+    "qualification": {
+      "status": "Restore metadata and legal-source reconciliation only; host build failed AVLN3000 and no test or final package/native execution follows.",
+      "scope": "Only the successful Desktop net10.0 restore. Historical Android/Windows/iOS records remain dated and no current other-head graph is inferred.",
+      "payload": "A restored native package or a retained licence is not proof that its native binaries/fonts are distributed, active, ABI-compatible or fully attributed in a final artifact.",
+      "font": "Inter original OFL is retained separately from the MIT wrapper. Current bundled font byte/version/source identity remains to be verified from final redistributed font payload.",
+      "webAssembly": "The two WebGPU originals occur in WebAssembly build-only content. They are not qualified as Desktop runtime; any later redistribution of that build tool/content must retain its exact rights.",
+      "release": "Local review only. Final notice packaging/actual native graphics/SQLCipher/cryptographic payload reconciliation remains pending; corresponding source URLs stay governed by release readiness."
+    }
+  }
+}

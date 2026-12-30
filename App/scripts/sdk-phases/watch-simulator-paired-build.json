@@ -1,0 +1,19 @@
+{
+  "schema": "innvt.prepared-sdk-phase.v1",
+  "project": "src/Aquavelle.Platform.iOS/Aquavelle.Platform.iOS.csproj",
+  "properties": {
+    "Configuration": "Release",
+    "TargetFramework": "net10.0-ios",
+    "RuntimeIdentifier": "iossimulator-arm64",
+    "AquavelleBuildMobile": "true",
+    "AquavelleWatchPlatform": "watchsimulator",
+    "AquavelleEmbedWatchSimulator": "true",
+    "EnableCodeSigning": "true",
+    "CodesignKey": "-"
+  },
+  "steps": [
+    { "kind": "workload-restore", "skipManifestUpdate": true },
+    { "kind": "restore" },
+    { "kind": "build" }
+  ]
+}

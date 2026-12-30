@@ -1,0 +1,207 @@
+<!-- SPDX-License-Identifier: MPL-2.0; Copyright Aquavelle contributors. -->
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:locale="using:Aquavelle.Presentation.Localization"
+        xmlns:frame="using:Innvt.Framework.Avalonia.Controls"
+        xmlns:controls="using:Aquavelle.Presentation.Controls">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <!-- Common defaults precede the locked Clear Water light/dark Liquid Glass v2 palette. -->
+        <ResourceInclude Source="avares://Innvt.Framework.Design/Themes/DesignTokens.axaml" />
+        <ResourceInclude Source="avares://Aquavelle.Presentation/Themes/DesignTokens.axaml" />
+        <locale:OriginalTextResources />
+      </ResourceDictionary.MergedDictionaries>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <LinearGradientBrush x:Key="AquaHeroGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Offset="0.0" Color="#B8FFFFFF" />
+            <GradientStop Offset="0.58" Color="#B8F4F9FF" />
+            <GradientStop Offset="1.0" Color="#B8EAF7FC" />
+          </LinearGradientBrush>
+          <LinearGradientBrush x:Key="AquaWelcomeScrimBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+            <GradientStop Offset="0.0" Color="#00FFFFFF" />
+            <GradientStop Offset="0.55" Color="#28E8F4FC" />
+            <GradientStop Offset="1.0" Color="#EBFFFFFF" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="AquaAccentSubtleBrush" Color="#1A0A6AC4" />
+          <SolidColorBrush x:Key="AquaAccentBorderBrush" Color="#420A6AC4" />
+          <SolidColorBrush x:Key="AquaPillTagBrush" Color="#0F0F172A" />
+          <RadialGradientBrush x:Key="AquaGlowOrbOceanBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+            <GradientStop Offset="0.0" Color="#290A6AC4" />
+            <GradientStop Offset="1.0" Color="#000A6AC4" />
+          </RadialGradientBrush>
+          <RadialGradientBrush x:Key="AquaGlowOrbCyanBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+            <GradientStop Offset="0.0" Color="#3856D6EC" />
+            <GradientStop Offset="1.0" Color="#0056D6EC" />
+          </RadialGradientBrush>
+          <RadialGradientBrush x:Key="AquaGlowOrbMintBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+            <GradientStop Offset="0.0" Color="#2634D399" />
+            <GradientStop Offset="1.0" Color="#0034D399" />
+          </RadialGradientBrush>
+          <SolidColorBrush x:Key="AquaChromeDividerBrush" Color="#140F172A" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <LinearGradientBrush x:Key="AquaHeroGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Offset="0.0" Color="#14FFFFFF" />
+            <GradientStop Offset="0.55" Color="#0CFFFFFF" />
+            <GradientStop Offset="1.0" Color="#1656D6EC" />
+          </LinearGradientBrush>
+          <LinearGradientBrush x:Key="AquaWelcomeScrimBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+            <GradientStop Offset="0.0" Color="#0009090B" />
+            <GradientStop Offset="0.55" Color="#660C1118" />
+            <GradientStop Offset="1.0" Color="#EB0F1117" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="AquaAccentSubtleBrush" Color="#2456D6EC" />
+          <SolidColorBrush x:Key="AquaAccentBorderBrush" Color="#5756D6EC" />
+          <SolidColorBrush x:Key="AquaPillTagBrush" Color="#14FFFFFF" />
+          <RadialGradientBrush x:Key="AquaGlowOrbOceanBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+            <GradientStop Offset="0.0" Color="#420A6AC4" />
+            <GradientStop Offset="1.0" Color="#000A6AC4" />
+          </RadialGradientBrush>
+          <RadialGradientBrush x:Key="AquaGlowOrbCyanBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+            <GradientStop Offset="0.0" Color="#3356D6EC" />
+            <GradientStop Offset="1.0" Color="#0056D6EC" />
+          </RadialGradientBrush>
+          <RadialGradientBrush x:Key="AquaGlowOrbMintBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+            <GradientStop Offset="0.0" Color="#2410B981" />
+            <GradientStop Offset="1.0" Color="#0010B981" />
+          </RadialGradientBrush>
+          <SolidColorBrush x:Key="AquaChromeDividerBrush" Color="#14FFFFFF" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <StyleInclude Source="avares://Innvt.Framework.Design/Themes/InnvtTheme.axaml" />
+
+  <!-- Preserve dynamic accessibility scaling on TextBlock.caption over Framework Wave 18's static 12 fallback -->
+  <Style Selector="TextBlock.caption">
+    <Setter Property="FontSize" Value="{DynamicResource AquaFontCaption}" />
+  </Style>
+
+  <!-- Clear Water NavigationBar Subtle Jewelry-Grade Tints (standalone test/fallback surface; InnvtSpatialShell owns live nav) -->
+  <Style Selector="frame|NavigationBar">
+    <Setter Property="ItemBackground" Value="Transparent" />
+    <Setter Property="ItemBorderBrush" Value="Transparent" />
+    <Setter Property="HoverBackground" Value="{DynamicResource AquaHoverBrush}" />
+    <Setter Property="CurrentBackground" Value="{DynamicResource AquaAccentSubtleBrush}" />
+    <Setter Property="CurrentForeground" Value="{DynamicResource AquaAccentBrush}" />
+    <Setter Property="CurrentBorderBrush" Value="{DynamicResource AquaAccentBorderBrush}" />
+  </Style>
+  <Style Selector="Button.innvt-navigation:current:not(:disabled) /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" />
+  </Style>
+  <Style Selector="Button.innvt-navigation /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" />
+  </Style>
+
+  <!-- Ensure subtle icon-only square buttons keep Padding=0 over Button.subtle's Padding=12,0 -->
+  <Style Selector="Button.subtle.icon-only">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Width" Value="32" />
+    <Setter Property="Height" Value="32" />
+  </Style>
+  <Style Selector="Button.aqua-compact-btn">
+    <Setter Property="Height" Value="32" />
+    <Setter Property="MinHeight" Value="32" />
+  </Style>
+  <Style Selector=".compact-touch Button.aqua-compact-btn">
+    <Setter Property="Height" Value="44" />
+    <Setter Property="MinHeight" Value="44" />
+    <Setter Property="MinWidth" Value="44" />
+  </Style>
+  <Style Selector=".compact-touch Button.subtle.icon-only">
+    <Setter Property="Width" Value="44" />
+    <Setter Property="Height" Value="44" />
+    <Setter Property="MinWidth" Value="44" />
+    <Setter Property="MinHeight" Value="44" />
+  </Style>
+
+  <!-- Clear Water Spatial Glassmorphism v3 Surface & Tag Helpers (CornerRadius=14 cards, CornerRadius=6 slim tags, ZERO egg buttons) -->
+  <Style Selector="Border.aqua-spatial-card, Border.aqua-hero-card, Border.aqua-bento-card">
+    <Setter Property="Background" Value="{DynamicResource InnvtCardGlassBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource InnvtCardBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="Padding" Value="18" />
+    <Setter Property="BoxShadow" Value="{DynamicResource InnvtCardShadow}" />
+  </Style>
+  <Style Selector="Border.aqua-subtile">
+    <Setter Property="Background" Value="{DynamicResource InnvtCardGlassBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource InnvtCardBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Padding" Value="14,12" />
+  </Style>
+  <Style Selector="Border.aqua-pill-tag">
+    <Setter Property="Background" Value="{DynamicResource AquaPillTagBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource InnvtBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="8,3" />
+  </Style>
+  <Style Selector="Border.aqua-accent-tag">
+    <Setter Property="Background" Value="{DynamicResource AquaAccentSubtleBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AquaAccentBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="8,3" />
+  </Style>
+
+  <Style Selector="Button.aqua-segment-btn">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Height" Value="26" />
+    <Setter Property="MinHeight" Value="26" />
+    <Setter Property="Padding" Value="10,0" />
+    <Setter Property="Foreground" Value="{DynamicResource InnvtMutedTextBrush}" />
+  </Style>
+  <Style Selector="Button.aqua-segment-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AquaHoverBrush}" />
+  </Style>
+  <Style Selector="Button.aqua-segment-btn.selected">
+    <Setter Property="Background" Value="{DynamicResource AquaAccentSubtleBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AquaAccentBorderBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AquaAccentBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Button.aqua-segment-btn.selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AquaAccentSubtleBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AquaAccentBorderBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AquaAccentBrush}" />
+  </Style>
+  <Style Selector=".compact-touch Button.aqua-segment-btn">
+    <Setter Property="Height" Value="44" />
+    <Setter Property="MinHeight" Value="44" />
+    <Setter Property="MinWidth" Value="44" />
+  </Style>
+
+  <Style Selector="Button.aqua-spatial-card-btn">
+    <Setter Property="Background" Value="{DynamicResource InnvtCardGlassBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource InnvtCardBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="Padding" Value="16" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Top" />
+  </Style>
+  <Style Selector="Button.aqua-spatial-card-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AquaHoverBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AquaAccentBorderBrush}" />
+  </Style>
+
+  <Style Selector=".high-contrast Border.aqua-spatial-card, .high-contrast Border.aqua-hero-card, .high-contrast Border.aqua-bento-card, .high-contrast Border.aqua-subtile">
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AquaTextBrush}" />
+    <Setter Property="BoxShadow" Value="none" />
+  </Style>
+  <Style Selector=".high-contrast Button.aqua-spatial-card-btn">
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AquaTextBrush}" />
+  </Style>
+</Styles>

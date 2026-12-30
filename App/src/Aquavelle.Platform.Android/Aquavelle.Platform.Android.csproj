@@ -1,0 +1,104 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AquavelleBuildMobile Condition="'$(AquavelleBuildMobile)' == ''">false</AquavelleBuildMobile>
+    <OutputType Condition="'$(AquavelleBuildMobile)' == 'true'">Exe</OutputType>
+    <OutputType Condition="'$(AquavelleBuildMobile)' != 'true'">Library</OutputType>
+    <TargetFramework Condition="'$(AquavelleBuildMobile)' == 'true'">net10.0-android</TargetFramework>
+    <TargetFramework Condition="'$(AquavelleBuildMobile)' != 'true'">net10.0</TargetFramework>
+    <EnableDefaultCompileItems Condition="'$(AquavelleBuildMobile)' != 'true'">false</EnableDefaultCompileItems>
+    <SupportedOSPlatformVersion Condition="'$(AquavelleBuildMobile)' == 'true'">24</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Aquavelle.Platform.Android</RootNamespace>
+    <ApplicationId Condition="'$(AquavelleBuildMobile)' == 'true'">com.innvt.aquavelle</ApplicationId>
+    <ApplicationVersion Condition="'$(AquavelleBuildMobile)' == 'true'">$(AppVersionCode)</ApplicationVersion>
+    <ApplicationDisplayVersion Condition="'$(AquavelleBuildMobile)' == 'true'">$(AppDisplayVersion)</ApplicationDisplayVersion>
+    <AndroidPackageFormat Condition="'$(AquavelleBuildMobile)' == 'true'">apk</AndroidPackageFormat>
+    <AndroidEnableProfiledAot Condition="'$(AquavelleBuildMobile)' == 'true'">false</AndroidEnableProfiledAot>
+    <InnvtPackageAvaAndroidNative Condition="'$(AquavelleBuildMobile)' == 'true'">true</InnvtPackageAvaAndroidNative>
+    <InnvtPackageProfileAndroidNative Condition="'$(AquavelleBuildMobile)' == 'true'">true</InnvtPackageProfileAndroidNative>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(AquavelleBuildMobile)' != 'true'">
+    <Compile Include="PlatformHeadMarker.cs" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(AquavelleBuildMobile)' == 'true'">
+    <PackageReference Include="Avalonia.Android" />
+    <PackageReference Include="Xamarin.AndroidX.Media3.ExoPlayer" />
+    <PackageReference Include="Xamarin.AndroidX.Media3.Ui" />
+    <PackageReference Include="Xamarin.AndroidX.Media3.ExoPlayer.Hls" />
+    <PackageReference Include="Xamarin.AndroidX.Lifecycle.Process" />
+    <PackageReference Include="Xamarin.AndroidX.Lifecycle.ViewModelSavedState" />
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Android" />
+    <PackageReference Include="SQLitePCLRaw.provider.sqlcipher" />
+    <!-- Keep the managed bundle on other platforms; do not package its obsolete Android native AAR. -->
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlcipher.android" ExcludeAssets="all" />
+    <!-- Only the native C API is used. The Java API and its dependencies are not consumed. -->
+    <AndroidMavenLibrary Include="net.zetetic:sqlcipher-android" Version="4.19.1" Bind="false" VerifyDependencies="false" />
+    <PackageReference Include="Xamarin.AndroidX.Core.SplashScreen" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(AquavelleBuildMobile)' == 'true'">
+    <!-- Canonical launcher exports are shared; Link supplies Android's density resource names. -->
+    <!-- Canonical design-token Background supplies static light/dark launch palette. -->
+    <AndroidResource Include="../../../Shared/native/android/values/colors.xml" Link="Resources/values/colors.xml" />
+    <AndroidResource Include="../../../Shared/native/android/values-night/colors.xml" Link="Resources/values-night/colors.xml" />
+    <AndroidResource Include="../../../Shared/design/brand/app-icons/android/values/app_icon.xml"
+        Link="Resources/values/app_icon.xml" />
+    <AndroidResource Include="../../../Shared/design/brand/app-icons/android/mipmap-mdpi/ic_launcher.png"
+        Link="Resources/mipmap-mdpi/ic_launcher.png" />
+    <AndroidResource Include="../../../Shared/design/brand/app-icons/android/mipmap-mdpi/ic_launcher_foreground.png"
+        Link="Resources/mipmap-mdpi/ic_launcher_foreground.png" />
+    <AndroidResource Include="../../../Shared/design/brand/app-icons/android/mipmap-hdpi/ic_launcher.png"
+        Link="Resources/mipmap-hdpi/ic_launcher.png" />
+    <AndroidResource Include="../../../Shared/design/brand/app-icons/android/mipmap-hdpi/ic_launcher_foreground.png"
+        Link="Resources/mipmap-hdpi/ic_launcher_foreground.png" />
+    <AndroidResource Include="../../../Shared/design/brand/app-icons/android/mipmap-xhdpi/ic_launcher.png"
+        Link="Resources/mipmap-xhdpi/ic_launcher.png" />
+    <AndroidResource Include="../../../Shared/design/brand/app-icons/android/mipmap-xhdpi/ic_launcher_foreground.png"
+        Link="Resources/mipmap-xhdpi/ic_launcher_foreground.png" />
+    <AndroidResource Include="../../../Shared/design/brand/app-icons/android/mipmap-xxhdpi/ic_launcher.png"
+        Link="Resources/mipmap-xxhdpi/ic_launcher.png" />
+    <AndroidResource Include="../../../Shared/design/brand/app-icons/android/mipmap-xxhdpi/ic_launcher_foreground.png"
+        Link="Resources/mipmap-xxhdpi/ic_launcher_foreground.png" />
+    <AndroidResource Include="../../../Shared/design/brand/app-icons/android/mipmap-xxxhdpi/ic_launcher.png"
+        Link="Resources/mipmap-xxxhdpi/ic_launcher.png" />
+    <AndroidResource Include="../../../Shared/design/brand/app-icons/android/mipmap-xxxhdpi/ic_launcher_foreground.png"
+        Link="Resources/mipmap-xxxhdpi/ic_launcher_foreground.png" />
+  </ItemGroup>
+
+  <Target Name="VerifyAquavelleSqlCipherArtifact" AfterTargets="_MavenRestore"
+          Condition="'$(AquavelleBuildMobile)' == 'true'">
+    <ItemGroup>
+      <_AquavelleSqlCipherAar Include="@(_ResolvedAndroidMavenLibraries)"
+          Condition="'%(JavaArtifact)' == 'net.zetetic:sqlcipher-android:4.19.1'" />
+    </ItemGroup>
+    <Error Condition="'@(_AquavelleSqlCipherAar->Count())' != '1'"
+        Text="Expected one official SQLCipher Android 4.19.1 artifact." />
+    <GetFileHash Files="@(_AquavelleSqlCipherAar)" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_AquavelleSqlCipherHash" />
+    </GetFileHash>
+    <Error Condition="'%(_AquavelleSqlCipherHash.FileHash)' != '43fc10cae8f1f1059f0933e8942a1eb328989d13426378597cd4add1b34a34fd'"
+        Text="The SQLCipher Android 4.19.1 artifact does not match the reviewed SHA-256." />
+  </Target>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Aquavelle.UI\Aquavelle.UI.csproj" />
+    <ProjectReference Include="..\Aquavelle.Application\Aquavelle.Application.csproj" />
+    <ProjectReference Include="..\Aquavelle.Infrastructure\Aquavelle.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(AquavelleBuildMobile)' == 'true' And '$(InnvtFrameworkMode)' != 'LocalSource'">
+    <PackageReference Include="Innvt.Framework.Contracts" />
+    <PackageReference Include="Innvt.Framework.Contracts.Avalonia" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(AquavelleBuildMobile)' == 'true' And '$(InnvtFrameworkMode)' == 'OfficialPackage'">
+    <PackageReference Include="Innvt.Framework.Platform.Android" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(AquavelleBuildMobile)' == 'true' And '$(InnvtFrameworkMode)' == 'LocalSource'">
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Platform.Android/Innvt.Framework.Platform.Android.csproj" />
+  </ItemGroup>
+  <Import Project="$(InnvtFrameworkRoot)/eng/Ava.Native.Mobile.targets" Condition="'$(AquavelleBuildMobile)' == 'true' And '$(InnvtFrameworkMode)' == 'LocalSource' And Exists('$(InnvtFrameworkRoot)/eng/Ava.Native.Mobile.targets')" />
+  <Import Project="$(InnvtFrameworkRoot)/eng/Profile.Native.targets" Condition="'$(AquavelleBuildMobile)' == 'true' And '$(InnvtFrameworkMode)' == 'LocalSource' And Exists('$(InnvtFrameworkRoot)/eng/Profile.Native.targets')" />
+</Project>

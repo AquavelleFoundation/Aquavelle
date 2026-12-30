@@ -1,0 +1,179 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:innvt="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:vm="using:Aquavelle.UI.Features.Workspace" xmlns:dto="using:Aquavelle.Application.DTOs"
+             xmlns:controls="using:Aquavelle.Presentation.Controls"
+             xmlns:converters="using:Avalonia.Data.Converters"
+             x:Class="Aquavelle.UI.Features.Workspace.LocalWorkspaceView" x:DataType="vm:LocalWorkspaceViewModel">
+  <StackPanel Spacing="16">
+    <innvt:LiveTextBlock Text="{Binding Message}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+    <Border IsVisible="{Binding IsBusy}">
+      <StackPanel Spacing="6">
+        <ProgressBar Classes="innvt-loading-progress" Height="3" />
+        <TextBlock Classes="innvt-loading-static" Text="{DynamicResource Text.shared.working.on.your.selected.local.action}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+      </StackPanel>
+    </Border>
+    <Grid x:Name="ProjectWorkspaceLayout" ColumnDefinitions="*,0,0" RowDefinitions="Auto,16,Auto" IsEnabled="{Binding !IsBusy}">
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <TextBlock Text="{DynamicResource Text.ui.projects.on.this.device}" FontWeight="SemiBold" />
+          <ListBox ItemsSource="{Binding Projects}" SelectedItem="{Binding ProjectChoice}" MaxHeight="260" AutomationProperties.Name="{DynamicResource Text.ui.local.projects}">
+            <ListBox.ItemTemplate><DataTemplate x:DataType="dto:LocalProjectDto"><TextBlock Text="{Binding Title}" TextWrapping="Wrap" /></DataTemplate></ListBox.ItemTemplate>
+          </ListBox>
+          <WrapPanel>
+            <Button x:Name="OpenProjectAction" Margin="0,0,8,8" AutomationProperties.Name="{DynamicResource Text.ui.open.project}">
+              <Classes.primary>
+                <MultiBinding Converter="{x:Static converters:BoolConverters.And}" Mode="OneWay" FallbackValue="{x:False}">
+                  <Binding Path="ProjectChoice" Converter="{x:Static converters:ObjectConverters.IsNotNull}" FallbackValue="{x:False}" />
+                  <Binding Path="HasCurrentProject" Converter="{x:Static converters:BoolConverters.Not}" FallbackValue="{x:False}" />
+                  <Binding Path="HasProjectDraft" Converter="{x:Static converters:BoolConverters.Not}" FallbackValue="{x:False}" />
+                  <Binding Path="HasEntryDraft" Converter="{x:Static converters:BoolConverters.Not}" FallbackValue="{x:False}" />
+                </MultiBinding>
+              </Classes.primary>
+              <controls:ActionLabel IconId="folder" Label="{DynamicResource Text.ui.open.project}" />
+            </Button>
+            <Button x:Name="NewProjectAction" Margin="0,0,8,8" AutomationProperties.Name="{DynamicResource Text.ui.new.project}"><controls:ActionLabel IconId="project" Label="{DynamicResource Text.ui.new.project}" /></Button>
+            <Button Classes="icon-only" x:Name="RefreshAction" AutomationProperties.Name="{DynamicResource Text.ui.refresh.local.projects}" ToolTip.Tip="{DynamicResource Text.refresh}"><controls:IconView IconId="refresh" /></Button>
+          </WrapPanel>
+          <Button x:Name="RequestDeleteProjectAction"><AccessText Text="{DynamicResource Text.ui.delete.selected.saved.project}" TextWrapping="Wrap" /></Button><StackPanel IsVisible="{Binding IsProjectDeleteOpen}" Spacing="8"><TextBlock x:Name="ProjectDeleteTargetNameText" Text="{Binding ProjectDeleteTargetName}" TextWrapping="Wrap" /><TextBlock Text="{DynamicResource Text.ui.permanently.delete.this.saved.project.its.entries.and.attachments.from}" TextWrapping="Wrap" /><WrapPanel><Button x:Name="ConfirmDeleteProjectAction"><AccessText Text="{DynamicResource Text.ui.delete.project.and.contents}" TextWrapping="Wrap" /></Button><Button x:Name="CancelDeleteProjectAction"><AccessText Text="{DynamicResource Text.ui.keep.project}" /></Button></WrapPanel></StackPanel>
+          <TextBlock Text="{DynamicResource Text.ui.project.name}" />
+          <TextBox Text="{Binding ProjectTitle}" AutomationProperties.Name="{DynamicResource Text.ui.local.project.name}" />
+          <TextBlock Text="{DynamicResource Text.ui.description}" />
+          <TextBox Text="{Binding ProjectDescription}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="96" AutomationProperties.Name="{DynamicResource Text.ui.local.project.description}" />
+          <WrapPanel>
+            <Button x:Name="SaveProjectAction" Margin="0,0,8,8" AutomationProperties.Name="{DynamicResource Text.ui.save.project}">
+              <Classes.primary>
+                <MultiBinding Converter="{x:Static converters:BoolConverters.Or}" Mode="OneWay" FallbackValue="{x:True}">
+                  <Binding Path="ProjectChoice" Converter="{x:Static converters:ObjectConverters.IsNull}" FallbackValue="{x:True}" />
+                  <Binding Path="HasCurrentProject" FallbackValue="{x:True}" />
+                  <Binding Path="HasProjectDraft" FallbackValue="{x:True}" />
+                  <Binding Path="HasEntryDraft" FallbackValue="{x:True}" />
+                </MultiBinding>
+              </Classes.primary>
+              <controls:ActionLabel IconId="save" Label="{DynamicResource Text.ui.save.project}" />
+            </Button>
+            <Button x:Name="DiscardProjectAction" IsEnabled="{Binding HasProjectDraft}" AutomationProperties.Name="{DynamicResource Text.ui.discard.project.draft}"><controls:ActionLabel IconId="discard" Label="{DynamicResource Text.ui.discard.project.draft}" /></Button>
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+      <StackPanel x:Name="ProjectDetailsRegion" Grid.Row="2" Spacing="16">
+        <Border x:Name="CreateReconciliationRegion" Classes="card" IsVisible="{Binding HasCreateReconciliation}">
+          <StackPanel Spacing="10">
+            <TextBlock Text="{DynamicResource Text.ui.local.reconcile.title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <TextBlock IsVisible="{Binding ReconciliationUnknown}" Text="{DynamicResource Text.ui.local.reconcile.unknown}" TextWrapping="Wrap" />
+            <TextBlock IsVisible="{Binding ReconciliationKnownSaved}" Text="{DynamicResource Text.ui.local.reconcile.known}" TextWrapping="Wrap" />
+            <Button x:Name="CheckSavedCreateAction" AutomationProperties.Name="{DynamicResource Text.ui.local.reconcile.check}"><AccessText Text="{DynamicResource Text.ui.local.reconcile.check}" TextWrapping="Wrap" /></Button>
+            <ListBox ItemsSource="{Binding SavedCreateItems.Rows}" SelectedItem="{Binding SelectedSavedCreate}" MaxHeight="240" AutomationProperties.Name="{DynamicResource Text.ui.local.reconcile.saved.items}">
+              <ListBox.ItemTemplate><DataTemplate x:CompileBindings="False">
+                <StackPanel Spacing="2">
+                  <TextBlock Text="{Binding Title}" TextWrapping="Wrap" />
+                  <controls:ResourceTextBlock IsVisible="{Binding IsEntry}" Classes="caption" Value="{Binding Entry.Kind}" ResourcePrefix="ui.choice.kind." Template="{DynamicResource Text.shared.unsupported.choice}" OriginalTemplate="{DynamicResource OriginalText.shared.unsupported.choice}" FormattingCulture="{DynamicResource AquavelleFormattingCulture}" TextWrapping="Wrap" />
+                  <TextBlock IsVisible="{Binding !IsEntry}" Classes="caption" Text="{DynamicResource Text.ui.local.reconcile.candidate.project}" TextWrapping="Wrap" />
+                  <controls:ResourceTextBlock Classes="caption" Value="{Binding UpdatedAtUtc}" ValueFormat="g" Template="{DynamicResource Text.ui.local.reconcile.updated.utc.0}" OriginalTemplate="{DynamicResource OriginalText.ui.local.reconcile.updated.utc.0}" FormattingCulture="{DynamicResource AquavelleFormattingCulture}" TextWrapping="Wrap" />
+                </StackPanel>
+              </DataTemplate></ListBox.ItemTemplate>
+            </ListBox>
+            <ContentControl Content="{Binding SelectedSavedCreate}">
+              <ContentControl.ContentTemplate><DataTemplate x:CompileBindings="False">
+                <StackPanel Spacing="4">
+                  <TextBlock Text="{DynamicResource Text.ui.local.reconcile.saved.details}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                  <SelectableTextBlock Text="{Binding Title, Mode=OneWay}" TextWrapping="Wrap" />
+                  <TextBlock Text="{DynamicResource Text.ui.local.reconcile.selection.context}" Classes="caption" TextWrapping="Wrap" />
+                </StackPanel>
+              </DataTemplate></ContentControl.ContentTemplate>
+            </ContentControl>
+            <Expander IsExpanded="False" Theme="{StaticResource InnvtDisclosureDownTheme}"
+                      Header="{DynamicResource Text.ui.local.reconcile.details}" AutomationProperties.Name="{DynamicResource Text.ui.local.reconcile.details}">
+              <Expander.IsVisible>
+                <MultiBinding Converter="{x:Static converters:BoolConverters.Or}" Mode="OneWay" FallbackValue="{x:False}">
+                  <Binding Path="ReconciliationKnownSaved" FallbackValue="{x:False}" />
+                  <Binding Path="SelectedSavedCreate" Converter="{x:Static converters:ObjectConverters.IsNotNull}" FallbackValue="{x:False}" />
+                </MultiBinding>
+              </Expander.IsVisible>
+              <StackPanel Spacing="6">
+                <controls:ResourceTextBlock IsVisible="{Binding ReconciliationKnownSaved}" Value="{Binding KnownSavedCreateId}" Template="{DynamicResource Text.ui.local.reconcile.known.id.0}" OriginalTemplate="{DynamicResource OriginalText.ui.local.reconcile.known.id.0}" FormattingCulture="{DynamicResource AquavelleFormattingCulture}" TextWrapping="Wrap" />
+                <ContentControl Content="{Binding SelectedSavedCreate}">
+                  <ContentControl.ContentTemplate><DataTemplate x:CompileBindings="False">
+                    <StackPanel Spacing="6">
+                      <TextBlock Text="{DynamicResource Text.ui.local.reconcile.saved.details}" FontWeight="SemiBold" />
+                      <SelectableTextBlock Text="{Binding Title, Mode=OneWay}" TextWrapping="Wrap" />
+                      <SelectableTextBlock Text="{Binding Text, Mode=OneWay}" TextWrapping="Wrap" />
+                      <controls:ResourceTextBlock Value="{Binding Id}" Template="{DynamicResource Text.ui.local.reconcile.id.0}" OriginalTemplate="{DynamicResource OriginalText.ui.local.reconcile.id.0}" FormattingCulture="{DynamicResource AquavelleFormattingCulture}" TextWrapping="Wrap" />
+                      <controls:ResourceTextBlock IsVisible="{Binding IsEntry}" Value="{Binding ProjectId}" Template="{DynamicResource Text.ui.local.reconcile.project.id.0}" OriginalTemplate="{DynamicResource OriginalText.ui.local.reconcile.project.id.0}" FormattingCulture="{DynamicResource AquavelleFormattingCulture}" TextWrapping="Wrap" />
+                      <controls:ResourceTextBlock IsVisible="{Binding IsEntry}" Value="{Binding Entry.Kind}" ResourcePrefix="ui.choice.kind." Template="{DynamicResource Text.shared.unsupported.choice}" OriginalTemplate="{DynamicResource OriginalText.shared.unsupported.choice}" FormattingCulture="{DynamicResource AquavelleFormattingCulture}" TextWrapping="Wrap" />
+                      <controls:ResourceTextBlock IsVisible="{Binding IsEntry}" Value="{Binding Entry.IsCompleted}" Template="{DynamicResource Text.ui.complete.0}" OriginalTemplate="{DynamicResource OriginalText.ui.complete.0}" FormattingCulture="{DynamicResource AquavelleFormattingCulture}" TextWrapping="Wrap" />
+                      <controls:ResourceTextBlock Value="{Binding CreatedAtUtc}" ValueFormat="g" Template="{DynamicResource Text.ui.local.reconcile.created.utc.0}" OriginalTemplate="{DynamicResource OriginalText.ui.local.reconcile.created.utc.0}" FormattingCulture="{DynamicResource AquavelleFormattingCulture}" TextWrapping="Wrap" />
+                      <controls:ResourceTextBlock Value="{Binding UpdatedAtUtc}" ValueFormat="g" Template="{DynamicResource Text.ui.local.reconcile.updated.utc.0}" OriginalTemplate="{DynamicResource OriginalText.ui.local.reconcile.updated.utc.0}" FormattingCulture="{DynamicResource AquavelleFormattingCulture}" TextWrapping="Wrap" />
+                    </StackPanel>
+                  </DataTemplate></ContentControl.ContentTemplate>
+                </ContentControl>
+              </StackPanel>
+            </Expander>
+            <Button x:Name="ContinueSavedCreateAction" IsEnabled="{Binding HasFreshSavedCreateCheck}" AutomationProperties.Name="{DynamicResource Text.ui.local.reconcile.continue}"><AccessText Text="{DynamicResource Text.ui.local.reconcile.continue}" TextWrapping="Wrap" /></Button>
+            <StackPanel IsVisible="{Binding ReconciliationUnknown}" Spacing="6">
+              <TextBlock Text="{DynamicResource Text.ui.local.reconcile.new.warning}" TextWrapping="Wrap" />
+              <Button x:Name="CreateNewAfterCheckAction" IsEnabled="{Binding HasFreshSavedCreateCheck}" AutomationProperties.Name="{DynamicResource Text.ui.local.reconcile.create.new}"><AccessText Text="{DynamicResource Text.ui.local.reconcile.create.new}" TextWrapping="Wrap" /></Button>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+        <Border x:Name="ProjectEntriesRegion" Classes="card" IsVisible="{Binding HasCurrentProject}">
+          <StackPanel Spacing="10">
+            <TextBlock Text="{Binding CurrentProject.Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <StackPanel Spacing="8" IsVisible="{Binding WatchSharingSupported}">
+              <Button x:Name="PrepareWatchCopyAction"><AccessText Text="{DynamicResource Text.ui.watch.prepare}" TextWrapping="Wrap" /></Button>
+              <StackPanel IsVisible="{Binding HasWatchReview}" Spacing="8">
+                <TextBlock Text="{DynamicResource Text.ui.watch.review}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                <TextBlock IsVisible="{Binding WatchIsAppleRecipient}" Text="{DynamicResource Text.ui.watch.target.apple}" TextWrapping="Wrap" />
+                <TextBlock IsVisible="{Binding WatchIsWearRecipient}" Text="{DynamicResource Text.ui.watch.target.wear}" TextWrapping="Wrap" />
+                <TextBlock IsVisible="{Binding WatchHasNativeRecipientName}" Text="{Binding WatchNativeRecipientName}" TextWrapping="Wrap" />
+                <controls:ResourceTextBlock IsVisible="{Binding WatchHasNodeReference}" Value="{Binding WatchNodeReference}" Template="{DynamicResource Text.ui.watch.endpoint.0}" OriginalTemplate="{DynamicResource OriginalText.ui.watch.endpoint.0}" FormattingCulture="{DynamicResource AquavelleFormattingCulture}" TextWrapping="Wrap" />
+                <TextBlock IsVisible="{Binding WatchIsAppleRecipient}" Text="{DynamicResource Text.ui.watch.route.apple}" TextWrapping="Wrap" />
+                <TextBlock IsVisible="{Binding WatchIsWearRecipient}" Text="{DynamicResource Text.ui.watch.route.google}" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding WatchCopy.Title}" TextWrapping="Wrap" />
+                <controls:ResourceTextBlock Value="{Binding WatchCopy.ExpiresAt}" ValueFormat="u" Template="{DynamicResource Text.ui.watch.expires.0}" OriginalTemplate="{DynamicResource OriginalText.ui.watch.expires.0}" FormattingCulture="{DynamicResource AquavelleFormattingCulture}" TextWrapping="Wrap" />
+                <TextBlock Text="{DynamicResource Text.ui.watch.privacy}" TextWrapping="Wrap" />
+                <ItemsControl ItemsSource="{Binding WatchTaskLines}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="x:String"><TextBlock Text="{Binding}" TextWrapping="Wrap" /></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+                <CheckBox IsVisible="{Binding WatchRequiresGoogleRelayApproval}" IsEnabled="{Binding WatchApprovalCanChange}" IsChecked="{Binding WatchGoogleRelayApproved, Mode=TwoWay}">
+                  <TextBlock Text="{DynamicResource Text.ui.watch.google.relay.approval}" TextWrapping="Wrap" />
+                </CheckBox>
+                <WrapPanel><Button x:Name="SendWatchCopyAction" IsEnabled="{Binding WatchCopyCanSend}"><AccessText Text="{DynamicResource Text.ui.watch.send}" TextWrapping="Wrap" /></Button><Button x:Name="CancelWatchCopyAction"><AccessText Text="{DynamicResource Text.ui.watch.cancel}" /></Button></WrapPanel>
+              </StackPanel>
+            </StackPanel>
+            <ListBox ItemsSource="{Binding Entries}" SelectedItem="{Binding EntryChoice}" MaxHeight="260" AutomationProperties.Name="{DynamicResource Text.ui.saved.notes.tasks.and.observations}">
+              <ListBox.ItemTemplate><DataTemplate x:DataType="dto:WorkspaceEntryDto"><StackPanel><TextBlock Text="{Binding Title}" TextWrapping="Wrap" /><controls:ResourceTextBlock Classes="caption" Value="{Binding Kind}" ResourcePrefix="ui.choice.kind." Template="{DynamicResource Text.shared.unsupported.choice}" OriginalTemplate="{DynamicResource OriginalText.shared.unsupported.choice}" FormattingCulture="{DynamicResource AquavelleFormattingCulture}" TextWrapping="Wrap" /></StackPanel></DataTemplate></ListBox.ItemTemplate>
+            </ListBox>
+            <WrapPanel>
+              <Button x:Name="EditEntryAction" Margin="0,0,8,8" AutomationProperties.Name="{DynamicResource Text.ui.edit.selected.entry}"><controls:ActionLabel IconId="profile" Label="{DynamicResource Text.ui.edit.selected.entry}" /></Button>
+              <Button x:Name="NewEntryAction" Margin="0,0,8,8" AutomationProperties.Name="{DynamicResource Text.ui.new.entry}"><controls:ActionLabel IconId="project" Label="{DynamicResource Text.ui.new.entry}" /></Button>
+              <Button x:Name="RequestDeleteEntryAction"><AccessText Text="{DynamicResource Text.ui.delete.selected.entry}" TextWrapping="Wrap" /></Button>
+            </WrapPanel>
+            <StackPanel IsVisible="{Binding IsDeleteConfirmationOpen}" Spacing="8">
+              <TextBlock x:Name="EntryDeleteTargetNameText" Text="{Binding EntryDeleteTargetName}" TextWrapping="Wrap" />
+              <TextBlock Text="{DynamicResource Text.ui.delete.this.saved.entry.permanently.from.this.device}" TextWrapping="Wrap" />
+              <WrapPanel><Button x:Name="ConfirmDeleteEntryAction" Margin="0,0,8,8"><AccessText Text="{DynamicResource Text.ui.delete.entry}" /></Button><Button x:Name="CancelDeleteAction"><AccessText Text="{DynamicResource Text.ui.keep.entry}" /></Button></WrapPanel>
+            </StackPanel>
+            <TextBlock Text="{DynamicResource Text.ui.local.entry.current.draft}" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <TextBlock Text="{DynamicResource Text.ui.kind}" />
+            <controls:SelectionComboBox ItemsSource="{Binding Kinds}" SelectedItem="{Binding EntryKind}" IsEnabled="{Binding CanChooseKind}" AutomationProperties.Name="{DynamicResource Text.ui.entry.kind}" ><controls:SelectionComboBox.ItemTemplate><DataTemplate x:CompileBindings="False"><controls:ResourceTextBlock Value="{Binding}" ResourcePrefix="ui.choice.kind." Template="{DynamicResource Text.shared.unsupported.choice}" OriginalTemplate="{DynamicResource OriginalText.shared.unsupported.choice}" FormattingCulture="{DynamicResource AquavelleFormattingCulture}" TextWrapping="Wrap" /></DataTemplate></controls:SelectionComboBox.ItemTemplate></controls:SelectionComboBox>
+            <TextBlock Text="{DynamicResource Text.ui.title}" />
+            <TextBox Text="{Binding EntryTitle}" AutomationProperties.Name="{DynamicResource Text.ui.entry.title}" />
+            <TextBlock Text="{DynamicResource Text.ui.text}" />
+            <TextBox Text="{Binding EntryBody}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="140" AutomationProperties.Name="{DynamicResource Text.ui.entry.text}" />
+            <CheckBox IsVisible="{Binding IsTask}" IsChecked="{Binding IsCompleted}"><AccessText Text="{DynamicResource Text.ui.task.complete}" TextWrapping="Wrap" /></CheckBox>
+            <WrapPanel>
+              <Button Classes="primary" x:Name="SaveEntryAction" Margin="0,0,8,8" AutomationProperties.Name="{DynamicResource Text.ui.save.entry}"><controls:ActionLabel IconId="save" Label="{DynamicResource Text.ui.save.entry}" /></Button>
+              <Button x:Name="DiscardEntryAction" IsEnabled="{Binding HasEntryDraft}" AutomationProperties.Name="{DynamicResource Text.ui.discard.entry.draft}"><controls:ActionLabel IconId="discard" Label="{DynamicResource Text.ui.discard.entry.draft}" /></Button>
+            </WrapPanel>
+            <StackPanel IsVisible="{Binding HasSavedEntry}" Spacing="8">
+              <TextBlock Text="{DynamicResource Text.ui.local.attachments.up.to.10.mb.per.file}" TextWrapping="Wrap" />
+              <ListBox ItemsSource="{Binding Attachments}" SelectedItem="{Binding AttachmentChoice}" MaxHeight="180" AutomationProperties.Name="{DynamicResource Text.ui.local.attachments}">
+                <ListBox.ItemTemplate><DataTemplate x:DataType="dto:LocalAttachmentDto"><TextBlock Text="{Binding FileName}" TextWrapping="Wrap" /></DataTemplate></ListBox.ItemTemplate>
+              </ListBox>
+              <WrapPanel><Button x:Name="AttachAction" Margin="0,0,8,8"><AccessText Text="{DynamicResource Text.ui.attach.file}" TextWrapping="Wrap" /></Button><Button x:Name="ExportAttachmentAction"><AccessText Text="{DynamicResource Text.ui.save.selected.attachment}" TextWrapping="Wrap" /></Button></WrapPanel>
+              <Button x:Name="RequestDeleteAttachmentAction"><AccessText Text="{DynamicResource Text.ui.delete.selected.local.attachment}" TextWrapping="Wrap" /></Button><StackPanel IsVisible="{Binding IsAttachmentDeleteOpen}" Spacing="8"><TextBlock x:Name="AttachmentDeleteTargetNameText" Text="{Binding AttachmentDeleteTargetName}" TextWrapping="Wrap" /><TextBlock Text="{DynamicResource Text.ui.permanently.delete.this.attachment.from.this.local.entry}" TextWrapping="Wrap" /><WrapPanel><Button x:Name="ConfirmDeleteAttachmentAction"><AccessText Text="{DynamicResource Text.ui.delete.attachment}" /></Button><Button x:Name="CancelDeleteAttachmentAction"><AccessText Text="{DynamicResource Text.ui.keep.attachment}" /></Button></WrapPanel></StackPanel>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </Grid>
+  </StackPanel>
+</UserControl>

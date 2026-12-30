@@ -1,0 +1,85 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AquavelleBuildMobile Condition="'$(AquavelleBuildMobile)' == ''">false</AquavelleBuildMobile>
+    <OutputType Condition="'$(AquavelleBuildMobile)' == 'true'">Exe</OutputType>
+    <OutputType Condition="'$(AquavelleBuildMobile)' != 'true'">Library</OutputType>
+    <TargetFramework Condition="'$(AquavelleBuildMobile)' == 'true'">net10.0-ios</TargetFramework>
+    <TargetFramework Condition="'$(AquavelleBuildMobile)' != 'true'">net10.0</TargetFramework>
+    <EnableDefaultCompileItems Condition="'$(AquavelleBuildMobile)' != 'true'">false</EnableDefaultCompileItems>
+    <SupportedOSPlatformVersion Condition="'$(AquavelleBuildMobile)' == 'true'">16.0</SupportedOSPlatformVersion>
+    <ApplicationId Condition="'$(AquavelleBuildMobile)' == 'true'">com.innvt.aquavelle</ApplicationId>
+    <ApplicationDisplayVersion Condition="'$(AquavelleBuildMobile)' == 'true'">$(AppDisplayVersion)</ApplicationDisplayVersion>
+    <ApplicationVersion Condition="'$(AquavelleBuildMobile)' == 'true'">$(AppVersionCode)</ApplicationVersion>
+    <RootNamespace>Aquavelle.Platform.iOS</RootNamespace>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(AquavelleBuildMobile)' == 'true'">
+    <AppIcon>AppIcon</AppIcon>
+    <!-- EF Core and Avalonia require reflection metadata in both Debug and Release. -->
+    <TrimMode>copy</TrimMode>
+    <!-- EF/SQLite runtime code paths need Mono's supported AOT fallback on iOS. -->
+    <UseInterpreter>true</UseInterpreter>
+    <InnvtPackageAvaIosNative>true</InnvtPackageAvaIosNative>
+    <InnvtPackageProfileIosNative>true</InnvtPackageProfileIosNative>
+    <CodesignConfigureDependsOn>$(CodesignConfigureDependsOn);ConfigureSimulatorKeychain</CodesignConfigureDependsOn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(AquavelleBuildMobile)' == 'true' And ('$(RuntimeIdentifier)' == 'iossimulator-arm64' Or '$(RuntimeIdentifier)' == 'iossimulator-x64')">
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <MtouchUseLlvm>false</MtouchUseLlvm>
+    <MtouchLink>None</MtouchLink>
+  </PropertyGroup>
+
+  <!-- SDK platform detection is complete when this supported signing hook runs. -->
+  <Target Name="ConfigureSimulatorKeychain" Condition="'$(AquavelleBuildMobile)' == 'true' And '$(SdkIsSimulator)' == 'true'">
+    <PropertyGroup>
+      <CodesignEntitlements>Entitlements.simulator.plist</CodesignEntitlements>
+      <CodesignRequireProvisioningProfile>false</CodesignRequireProvisioningProfile>
+    </PropertyGroup>
+  </Target>
+
+  <ItemGroup Condition="'$(AquavelleBuildMobile)' != 'true'">
+    <Compile Include="PlatformHeadMarker.cs" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(AquavelleBuildMobile)' == 'true'">
+    <PackageReference Include="Avalonia.iOS" />
+    <ImageAsset Include="../../../Shared/design/brand/app-icons/ios/Assets.xcassets/**/*">
+      <Link>Resources/Assets.xcassets/%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </ImageAsset>
+    <!-- Canonical static launch colour and unchanged whole-mark raster. -->
+    <ImageAsset Include="../../../Shared/native/ios/LaunchPalette.xcassets/**/*">
+      <Link>Resources/LaunchPalette.xcassets/%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </ImageAsset>
+    <BundleResource Include="../../../Shared/design/brand/app-icons/app-icon.png" Link="AquavelleLaunchMark.png" />
+    <!-- Preserve every authored assembly's native entry points and reflection metadata. -->
+    <TrimmerRootAssembly Include="$(AssemblyName);Aquavelle.Domain;Aquavelle.Application;Aquavelle.Infrastructure;Aquavelle.UI;Aquavelle.Presentation;Aquavelle.Assistant.Core;Innvt.Framework.AI.Ava;Innvt.Framework.Platform.iOS" RootMode="All" />
+    <TrimmerRootAssembly Include="Aquavelle.Platform.Contracts;Aquavelle.Platform.Client;Microsoft.IdentityModel.Protocols.OpenIdConnect;Microsoft.IdentityModel.Protocols;Microsoft.IdentityModel.Tokens;System.IdentityModel.Tokens.Jwt" RootMode="All" />
+    <!-- EF Core's model/services use reflection; its trim annotations otherwise override copy. -->
+    <TrimmerRootAssembly Include="Microsoft.EntityFrameworkCore;Microsoft.EntityFrameworkCore.Abstractions;Microsoft.EntityFrameworkCore.Relational;Microsoft.EntityFrameworkCore.Sqlite" RootMode="All" />
+    <!-- Update the SDK's default item; the plist references this bundle-root name. -->
+    <InterfaceDefinition Update="Resources\LaunchScreen.xib" Link="LaunchScreen.xib" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Aquavelle.UI\Aquavelle.UI.csproj" />
+    <ProjectReference Include="..\Aquavelle.Application\Aquavelle.Application.csproj" />
+    <ProjectReference Include="..\Aquavelle.Infrastructure\Aquavelle.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(AquavelleBuildMobile)' == 'true' And '$(InnvtFrameworkMode)' != 'LocalSource'">
+    <PackageReference Include="Innvt.Framework.Contracts" />
+    <PackageReference Include="Innvt.Framework.Contracts.Avalonia" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(AquavelleBuildMobile)' == 'true' And '$(InnvtFrameworkMode)' == 'OfficialPackage'">
+    <PackageReference Include="Innvt.Framework.Platform.iOS" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(AquavelleBuildMobile)' == 'true' And '$(InnvtFrameworkMode)' == 'LocalSource'">
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Platform.iOS/Innvt.Framework.Platform.iOS.csproj" />
+  </ItemGroup>
+  <Import Project="$(InnvtFrameworkRoot)/eng/Ava.Native.Mobile.targets" Condition="'$(AquavelleBuildMobile)' == 'true' And '$(InnvtFrameworkMode)' == 'LocalSource' And Exists('$(InnvtFrameworkRoot)/eng/Ava.Native.Mobile.targets')" />
+  <Import Project="$(InnvtFrameworkRoot)/eng/Profile.Native.targets" Condition="'$(AquavelleBuildMobile)' == 'true' And '$(InnvtFrameworkMode)' == 'LocalSource' And Exists('$(InnvtFrameworkRoot)/eng/Profile.Native.targets')" />
+  <Import Project="$(InnvtFrameworkRoot)/eng/AppleToolchain.targets" Condition="'$(AquavelleBuildMobile)' == 'true' And '$(InnvtFrameworkMode)' == 'LocalSource' And Exists('$(InnvtFrameworkRoot)/eng/AppleToolchain.targets')" />
+  <Import Project="../../native/watchOS/WatchBuild.targets" Condition="'$(AquavelleBuildMobile)' == 'true'" />
+</Project>

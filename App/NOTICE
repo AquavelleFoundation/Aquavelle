@@ -1,0 +1,43 @@
+Aquavelle client application
+
+Copyright 2026 Aquavelle contributors. Individual contributors retain their
+copyright; contribution acceptance does not transfer ownership.
+
+This Source Code Form is subject to the terms of the Mozilla Public License,
+v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain
+one at https://mozilla.org/MPL/2.0/.
+
+Aquavelle-authored client source and required public Shared source use the
+standard, unmodified MPL 2.0. Third-party packages, fonts, native libraries and
+operating-system frameworks retain their own terms; see THIRD_PARTY_NOTICES.md.
+No trademark rights are granted. Commercial use and forks are permitted under
+the licence. Branding guidance is separate in ../Shared/docs/BRANDING.md.
+
+See ../Shared/docs/SOURCE_AVAILABILITY.md for the matching source version and
+distribution obligations. A private review build is not a published release.
+
+Public distributions must include the required Innvt Framework source in the
+matching source snapshot at Dependencies/InnvtFramework. Aquavelle-derived Design and local
+capability files remain MPL-2.0. Kanakkupilla-derived contracts and utilities
+retain MIT, and Tapal-derived presentation files retain Apache-2.0. New Framework
+root build/helper files retain their identified MIT terms. These licences do not
+replace one another or grant rights to another product's branding. Original
+Framework licence texts, attribution and provenance accompany the source;
+packaged legal materials are available in About and under Licences/framework.
+
+The shared Design package combines original MPL-2.0 design source with Apache-2.0
+Google Material Icons artwork. The shared Avalonia package combines covered
+MPL-2.0 presentation preferences, cleanup and reusable controls with Apache-2.0
+presentation code and MIT controls and native retirement composition. Their mixed
+licence expressions describe included source families without relicensing them. The original extraction provenance and the
+Material Icons source/modification notice accompany About and loose client
+legal materials; corresponding-source archives retain the original SVGs and
+exact derivation records. The supplied Aquavelle mark remains unchanged and
+separate from this generic icon catalog.
+
+The shared Desktop package retains MPL-2.0, Apache-2.0 and MIT source families.
+Its MIT macOS registration backend and generic Avalonia Native surface patch are
+documented in the Framework module provenance and root NOTICE. These are retained
+source contributions; native producer, ABI and product integration verification
+remain separate. Original licence texts and attribution accompany the source and
+packaged legal materials.

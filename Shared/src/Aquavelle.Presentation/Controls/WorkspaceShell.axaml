@@ -1,0 +1,122 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:shell="using:Aquavelle.Presentation.Shell" xmlns:controls="using:Aquavelle.Presentation.Controls"
+             xmlns:frame="using:Innvt.Framework.Avalonia.Controls" xmlns:mark="using:Aquavelle.Presentation.Companion"
+             x:Class="Aquavelle.Presentation.Controls.WorkspaceShell" x:DataType="shell:WorkspaceShellViewModel"
+             x:Name="RootShell"
+             Background="{DynamicResource AquaBackgroundBrush}" FontSize="{Binding BodyFontSize}"
+             FlowDirection="{Binding TextFlowDirection}" Classes.high-contrast="{Binding Appearance.IsHighContrast}"
+             Classes.reduce-motion="{Binding Appearance.EffectiveReduceMotion}">
+  <UserControl.Styles>
+    <Style Selector="controls|WorkspaceShell[SuppressOuterChrome=True]">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+  </UserControl.Styles>
+  <Grid ClipToBounds="True">
+    <Panel IsHitTestVisible="False" IsVisible="{Binding !#RootShell.SuppressOuterChrome}">
+      <Panel x:Name="AtmosphereBackdrop" IsHitTestVisible="False" IsVisible="{Binding !Appearance.EffectiveSolid}">
+        <Border Width="540" Height="420" Margin="-80,-80,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"
+                Background="{DynamicResource AquaGlowOrbOceanBrush}" />
+        <Border Width="580" Height="460" Margin="0,-100,-80,0" HorizontalAlignment="Right" VerticalAlignment="Top"
+                Background="{DynamicResource AquaGlowOrbCyanBrush}" />
+        <Border Width="500" Height="380" Margin="-60,0,0,-80" HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                Background="{DynamicResource AquaGlowOrbMintBrush}" />
+      </Panel>
+    </Panel>
+    <Grid x:Name="LayoutRoot" Margin="12">
+      <frame:AdaptiveShell x:Name="ShellFrame" Breakpoints="{Binding LayoutBreakpoints}"
+                           AppliedFontScale="{DynamicResource AquavelleAppliedFontScale}" EnableAssistantOverlay="True"
+                           AdjustForInputPane="False"
+                           ShowNavigation="{Binding !#RootShell.SuppressOuterChrome}"
+                           AssistantIsOpen="{Binding IsAssistantOpen}" IsAssistantOverlayOpen="{Binding IsAssistantOpen}"
+                           AssistantOverlayCloseLabel="{Binding CloseAssistantLabel}"
+                           IsSolid="{Binding Appearance.EffectiveSolid}"
+                           DeviceProfile="{Binding DeviceProfile}"
+                           FoldableHingeGap="{Binding FoldableHingeGap}">
+        <frame:AdaptiveShell.Navigation>
+          <frame:NavigationBar x:Name="Destinations" DataContext="{x:Null}" ShowLabels="False" IsVisible="{Binding !#RootShell.SuppressOuterChrome}">
+            <frame:NavigationBar.IconTemplate>
+              <DataTemplate DataType="controls:WorkspaceNavigationIcon" x:DataType="controls:WorkspaceNavigationIcon">
+                <Grid IsHitTestVisible="False" Focusable="False">
+                  <controls:IconView IconId="{Binding IconId}" IsVisible="{Binding !UsesCompanionMark}" />
+                  <mark:CompanionView Width="24" Height="24" IsActive="False" ReduceMotion="True" IsVisible="{Binding UsesCompanionMark}" />
+                </Grid>
+              </DataTemplate>
+            </frame:NavigationBar.IconTemplate>
+          </frame:NavigationBar>
+        </frame:AdaptiveShell.Navigation>
+        <frame:AdaptiveShell.PrimaryContent>
+          <Grid x:Name="MainColumn" RowDefinitions="Auto,*">
+            <controls:GlassSurface x:Name="HeaderChrome" Classes="glass glass-toolbar" IsVisible="{Binding !#RootShell.SuppressOuterChrome}" IsSolid="{Binding Appearance.EffectiveSolid}" Padding="16,10" Margin="0,0,0,12">
+              <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                <StackPanel Spacing="2" VerticalAlignment="Center">
+                  <TextBlock Text="{Binding ProductLabel}" Classes="caption" TextWrapping="NoWrap" />
+                  <TextBlock x:Name="TitleAnchor" Text="{Binding CurrentTitle}" FontSize="{Binding HeadingFontSize}" FontWeight="SemiBold"
+                             TextWrapping="Wrap" HorizontalAlignment="Left" Focusable="True" AutomationProperties.Name="{Binding CurrentTitle}" />
+                </StackPanel>
+                <TextBox x:Name="ShellSearchBox" Grid.Column="1" Classes="search-pill"
+                         IsVisible="{Binding ShowChromeDetails}"
+                         Text="{Binding SearchQuery}"
+                         PlaceholderText="Search species, guides, havens, or ask Aquavelle..."
+                         MaxWidth="340" MinHeight="36" Height="36" Padding="14,4"
+                         HorizontalAlignment="Stretch" VerticalAlignment="Center" />
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                  <Border Classes="segmented-group" IsVisible="{Binding ShowChromeDetails}" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="2">
+                      <Button Classes="segment" Classes.selected="{Binding IsMemberMode}" Command="{Binding SelectMemberModeCommand}"
+                              MinHeight="30" Padding="12,4" Content="Member" />
+                      <Button Classes="segment" Classes.selected="{Binding IsVendorMode}" Command="{Binding SelectVendorModeCommand}"
+                              MinHeight="30" Padding="12,4" Content="Vendor" />
+                    </StackPanel>
+                  </Border>
+                  <Button Classes="icon-only compact subtle" IsVisible="{Binding ShowChromeDetails}"
+                          Command="{Binding ToggleThemeCommand}"
+                          AutomationProperties.Name="Switch Light or Dark Glass"
+                          ToolTip.Tip="Switch Light / Dark Glass">
+                    <controls:IconView IconId="{Binding ThemeToggleIconId}" />
+                  </Button>
+                  <Button Classes="primary compact" IsVisible="{Binding ShowChromeDetails}"
+                          Command="{Binding OpenShareCommand}" Padding="14,6" Content="+ Share" />
+                  <Button x:Name="AssistantEntry" Margin="4,0,0,0" VerticalAlignment="Center" Classes="glass compact"
+                          Padding="10,4" CornerRadius="8"
+                          IsVisible="{Binding !IsCompact}" AutomationProperties.Name="{Binding OpenAssistantLabel}" ToolTip.Tip="Aquavelle">
+                    <Grid Width="48" Height="32">
+                      <mark:CompanionView x:Name="DockMark" State="{Binding Assistant.State}" ReduceMotion="{Binding IsCompanionMotionReduced}"
+                                          IsActive="False" />
+                    </Grid>
+                  </Button>
+                  <Button x:Name="CompactAssistantEntry" Margin="4,0,0,0" VerticalAlignment="Center" MinWidth="48" MinHeight="48"
+                          IsVisible="{Binding IsCompact}" AutomationProperties.Name="{Binding OpenAssistantLabel}" ToolTip.Tip="Aquavelle">
+                    <Grid Width="64" Height="42">
+                      <mark:CompanionView x:Name="CompactMark" State="{Binding Assistant.State}" ReduceMotion="{Binding IsCompanionMotionReduced}"
+                                          IsActive="False" />
+                    </Grid>
+                  </Button>
+                </StackPanel>
+              </Grid>
+            </controls:GlassSurface>
+            <ScrollViewer x:Name="ContentScroller" Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+              <StackPanel x:Name="ScrollingContent"><ContentControl x:Name="ModuleContent" MaxWidth="{DynamicResource AquaContentMaxWidth}"
+                HorizontalAlignment="Stretch" VerticalAlignment="Top" Margin="8,8,8,24" /></StackPanel>
+            </ScrollViewer>
+          </Grid>
+        </frame:AdaptiveShell.PrimaryContent>
+        <frame:AdaptiveShell.AssistantContent>
+          <controls:GlassSurface x:Name="AssistantRegion" Classes="glass glass-sidebar" IsSolid="{Binding Appearance.EffectiveSolid}" Padding="0">
+            <Grid RowDefinitions="Auto,*">
+              <Grid x:Name="AssistantHeader" RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" Margin="20,16">
+                <TextBlock Text="Aquavelle" FontSize="{DynamicResource AquaFontSection}" FontWeight="Bold" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <Button x:Name="CloseAssistant" Grid.Column="1" Classes="icon-only compact subtle"
+                        AutomationProperties.Name="{Binding CloseAssistantLabel}" ToolTip.Tip="{Binding CloseAssistantLabel}"><controls:IconView IconId="close" /></Button>
+              </Grid>
+              <controls:AssistantPanel x:Name="AssistantPanel" Grid.Row="1" DataContext="{x:Null}" />
+            </Grid>
+          </controls:GlassSurface>
+        </frame:AdaptiveShell.AssistantContent>
+      </frame:AdaptiveShell>
+      <Canvas x:Name="JourneyLayer" ZIndex="11" IsHitTestVisible="False" ClipToBounds="True">
+        <mark:CompanionView x:Name="TravelMark" Width="76" Height="50" IsVisible="False" />
+      </Canvas>
+    </Grid>
+  </Grid>
+</UserControl>

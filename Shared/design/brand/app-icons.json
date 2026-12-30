@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "sourceSha256": "c8db4ff9e15dd42f8b576161d801a9a92fec914d309c9b1869b12ed8aa50a506",
+  "background": "#EAF4FC",
+  "square": { "markWidth": 0.84, "centre": [627, 667] },
+  "desktop": { "markWidth": 0.8, "centre": [627, 667], "plateInset": 0.055, "cornerRadius": 0.2 },
+  "android": {
+    "foregroundDp": 108,
+    "safeCircleDp": 66,
+    "markWidthDp": 65,
+    "centre": [627, 487.6395],
+    "legacyMarkWidth": 0.86
+  }
+}

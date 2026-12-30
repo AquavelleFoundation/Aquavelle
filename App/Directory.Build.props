@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project InitialTargets="ValidateAquavelleSyntheticPreviewOutputs">
+  <!-- 1. Deterministic 3-Mode Build Switch (GH-205): OpenSource | OfficialPackage | LocalSource -->
+  <PropertyGroup>
+    <InnvtConsumerRepoRoot Condition="'$(InnvtConsumerRepoRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))</InnvtConsumerRepoRoot>
+    <InnvtConsumerName>Aquavelle</InnvtConsumerName>
+    <InnvtApplicationDisplayName Condition="'$(InnvtApplicationDisplayName)' == ''">Aquavelle</InnvtApplicationDisplayName>
+
+    <_InnvtCandidateFrameworkRoot Condition="'$(InnvtFrameworkRoot)' != ''">$(InnvtFrameworkRoot)</_InnvtCandidateFrameworkRoot>
+    <_InnvtCandidateFrameworkRoot Condition="'$(_InnvtCandidateFrameworkRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../../Framework'))</_InnvtCandidateFrameworkRoot>
+    <_InnvtLocalSiblingProps>$([System.IO.Path]::GetFullPath('$(_InnvtCandidateFrameworkRoot)/eng/Consumer.props'))</_InnvtLocalSiblingProps>
+    <_InnvtLocalConsumerModeProps>$([System.IO.Path]::GetFullPath('$(_InnvtCandidateFrameworkRoot)/eng/Innvt.ConsumerMode.props'))</_InnvtLocalConsumerModeProps>
+
+    <!-- Force OpenSource default inside any CI environment unless an authorized OfficialPackage workflow overrides explicitly -->
+    <InnvtFrameworkMode Condition="'$(InnvtFrameworkMode)' == '' And ('$(GITHUB_ACTIONS)' == 'true' Or '$(CI)' == 'true')">OpenSource</InnvtFrameworkMode>
+    <!-- Local non-CI dev loop uses LocalSource ONLY when sibling Framework exists -->
+    <InnvtFrameworkMode Condition="'$(InnvtFrameworkMode)' == '' And Exists('$(_InnvtLocalSiblingProps)')">LocalSource</InnvtFrameworkMode>
+    <!-- Default for public git clones and fork PRs -->
+    <InnvtFrameworkMode Condition="'$(InnvtFrameworkMode)' == ''">OpenSource</InnvtFrameworkMode>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(InnvtFrameworkMode)' == 'LocalSource'">
+    <InnvtFrameworkRoot Condition="'$(InnvtFrameworkRoot)' == ''">$(_InnvtCandidateFrameworkRoot)</InnvtFrameworkRoot>
+  </PropertyGroup>
+
+  <!-- Import shared Innvt.ConsumerMode.props (which imports Consumer.props) ONLY in verified non-CI LocalSource -->
+  <Import Project="$(_InnvtLocalConsumerModeProps)"
+          Condition="'$(InnvtFrameworkMode)' == 'LocalSource' And '$(GITHUB_ACTIONS)' != 'true' And '$(CI)' != 'true' And Exists('$(_InnvtLocalConsumerModeProps)')" />
+
+  <!-- Standalone mode constants when sibling Innvt.ConsumerMode.props is not imported -->
+  <PropertyGroup Condition="'$(InnvtFrameworkMode)' == 'OpenSource'">
+    <DefineConstants>$(DefineConstants);INNVT_FRAMEWORK_OPENSOURCE</DefineConstants>
+    <InnvtTargetFramework Condition="'$(InnvtTargetFramework)' == ''">net10.0</InnvtTargetFramework>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(InnvtFrameworkMode)' == 'OfficialPackage'">
+    <DefineConstants>$(DefineConstants);INNVT_FRAMEWORK_OFFICIAL</DefineConstants>
+    <InnvtTargetFramework Condition="'$(InnvtTargetFramework)' == ''">net10.0</InnvtTargetFramework>
+  </PropertyGroup>
+
+  <Target Name="AquavelleValidateStandaloneFrameworkModeBoundary"
+          BeforeTargets="PrepareForBuild"
+          Condition="'$(DesignTimeBuild)' != 'true' And '$(IsCrossTargetingBuild)' != 'true' And !('$(InnvtFrameworkMode)' == 'LocalSource' And '$(GITHUB_ACTIONS)' != 'true' And '$(CI)' != 'true' And Exists('$(_InnvtLocalConsumerModeProps)'))">
+    <Error Condition="'$(InnvtFrameworkMode)' != 'OpenSource' And '$(InnvtFrameworkMode)' != 'OfficialPackage' And '$(InnvtFrameworkMode)' != 'LocalSource'"
+           Code="INNVT001"
+           Text="Unsupported InnvtFrameworkMode '$(InnvtFrameworkMode)'. Allowed values: OpenSource, OfficialPackage, LocalSource." />
+    <Error Condition="('$(GITHUB_ACTIONS)' == 'true' Or '$(CI)' == 'true') And '$(InnvtFrameworkMode)' == 'LocalSource'"
+           Code="INNVT002"
+           Text="LocalSource mode is forbidden inside CI (GITHUB_ACTIONS or CI=true). Public CI must use OpenSource (or gated OfficialPackage for official releases)." />
+    <Error Condition="'$(InnvtFrameworkMode)' == 'LocalSource' And !Exists('$(_InnvtLocalSiblingProps)')"
+           Code="INNVT003"
+           Text="LocalSource mode requires sibling private Framework props at $(_InnvtLocalSiblingProps)." />
+    <ItemGroup Condition="'$(InnvtFrameworkMode)' == 'OpenSource'">
+      <_AquavelleForbiddenOpenSourceBinary Include="$(InnvtConsumerRepoRoot)/**/libava_mobile_ffi.*"
+                                           Exclude="$(InnvtConsumerRepoRoot)/**/.git/**;$(InnvtConsumerRepoRoot)/**/bin/**;$(InnvtConsumerRepoRoot)/**/obj/**;$(InnvtConsumerRepoRoot)/**/.artifacts/**;$(InnvtConsumerRepoRoot)/**/artifacts/**" />
+    </ItemGroup>
+    <Error Condition="'$(InnvtFrameworkMode)' == 'OpenSource' And (Exists('$(InnvtConsumerRepoRoot)/Dependencies/InnvtFramework') Or Exists('$(MSBuildProjectDirectory)/Dependencies/InnvtFramework') Or Exists('$(MSBuildProjectDirectory)/../Dependencies/InnvtFramework') Or Exists('$(MSBuildProjectDirectory)/../../Dependencies/InnvtFramework') Or '@(_AquavelleForbiddenOpenSourceBinary)' != '')"
+           Code="INNVT004"
+           Text="OpenSource mode detected forbidden private Dependencies/InnvtFramework directory or libava_mobile_ffi.* binary inside the repository tree." />
+  </Target>
+
+  <PropertyGroup>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors Condition="'$(Configuration)' == 'Release'">true</TreatWarningsAsErrors>
+    <AppDisplayVersion>0.4.4</AppDisplayVersion>
+    <AppVersionCode>100404000</AppVersionCode>
+    <Version>$(AppDisplayVersion)</Version>
+    <AssemblyVersion>$(AppDisplayVersion).0</AssemblyVersion>
+    <InformationalVersion>$(AppDisplayVersion)</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+  <Target Name="ValidateAquavelleSyntheticPreviewOutputs" Condition="'$(AquavelleSyntheticPreviewOutputs)' == 'true'">
+    <Error Condition="'$(InnvtBuildArtifactsBase)' == ''"
+           Text="Synthetic preview output routing requires an explicit absolute InnvtBuildArtifactsBase." />
+    <Error Condition="'$(InnvtBuildArtifactsBase)' != '' and '$([System.IO.Path]::IsPathRooted($(InnvtBuildArtifactsBase)))' == 'false'"
+           Text="Synthetic preview InnvtBuildArtifactsBase must be absolute." />
+  </Target>
+</Project>

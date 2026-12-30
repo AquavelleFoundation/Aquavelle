@@ -1,0 +1,21 @@
+{
+  "schema": "innvt.prepared-sdk-phase.v1",
+  "project": "tests/ui/Aquavelle.UI.Tests/Aquavelle.UI.Tests.csproj",
+  "properties": {
+    "Configuration": "Release"
+  },
+  "steps": [
+    {
+      "kind": "restore"
+    },
+    {
+      "kind": "build"
+    },
+    {
+      "kind": "test",
+      "noBuild": true,
+      "filter": "FullyQualifiedName~Aquavelle.UI.Tests.Features.Workspace.WorkspaceRecoveryRestoreOutcomeTests.",
+      "logger": "trx;LogFileName=workspace-restore17.trx"
+    }
+  ]
+}

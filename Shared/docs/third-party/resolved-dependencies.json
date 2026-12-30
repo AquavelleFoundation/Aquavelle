@@ -1,0 +1,879 @@
+{
+  "schemaVersion": 1,
+  "sourceVersion": "0.2.0",
+  "recordedOn": "2026-10-05",
+  "metadataLicense": "MPL-2.0",
+  "noticeTextLicenses": "Original upstream terms",
+  "desktopGraph": "54 actual restored packages for the successfully built public Desktop Release; mobile/player/final runtime payload reconciliation remains pending.",
+  "packages": [
+    {
+      "package": "Avalonia.Angle.Windows.Natives/2.1.25547.20250602",
+      "nugetPackage": "https://www.nuget.org/packages/Avalonia.Angle.Windows.Natives/2.1.25547.20250602",
+      "licenseDeclaration": "LICENSE",
+      "copyright": "Copyright 2013-2025 \u00a9 The AvaloniaUI Project",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/angle/",
+        "commit": "cb8b4e1307a9d8f5ff56b8c5973bea4158ffead8"
+      },
+      "noticeFiles": [
+        "ANGLE-2.1.25547.20250602-BSD.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Avalonia.BuildServices/11.3.2",
+      "nugetPackage": "https://www.nuget.org/packages/Avalonia.BuildServices/11.3.2",
+      "licenseDeclaration": "MIT",
+      "copyright": "Copyright 2023-2025 \u00a9 The AvaloniaUI Project",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia.BuildServices",
+        "commit": "777f975b0a0cecf0311273711d56697212c558c0"
+      },
+      "noticeFiles": [
+        "Avalonia-11.3.12-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Avalonia.Desktop/11.3.12",
+      "nugetPackage": "https://www.nuget.org/packages/Avalonia.Desktop/11.3.12",
+      "licenseDeclaration": "MIT",
+      "copyright": "Copyright 2013-2026 \u00a9 The AvaloniaUI Project",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia/",
+        "commit": "37fbd9655cc581ff5b1c6b1fb1be4e3118c889d0"
+      },
+      "noticeFiles": [
+        "Avalonia-11.3.12-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Avalonia.Fonts.Inter/11.3.12",
+      "nugetPackage": "https://www.nuget.org/packages/Avalonia.Fonts.Inter/11.3.12",
+      "licenseDeclaration": "MIT",
+      "copyright": "Copyright 2013-2026 \u00a9 The AvaloniaUI Project",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia/",
+        "commit": "37fbd9655cc581ff5b1c6b1fb1be4e3118c889d0"
+      },
+      "noticeFiles": [
+        "Avalonia-11.3.12-MIT.txt",
+        "Inter-OFL-1.1.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Avalonia.FreeDesktop/11.3.12",
+      "nugetPackage": "https://www.nuget.org/packages/Avalonia.FreeDesktop/11.3.12",
+      "licenseDeclaration": "MIT",
+      "copyright": "Copyright 2013-2026 \u00a9 The AvaloniaUI Project",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia/",
+        "commit": "37fbd9655cc581ff5b1c6b1fb1be4e3118c889d0"
+      },
+      "noticeFiles": [
+        "Avalonia-11.3.12-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Avalonia.Native/11.3.12",
+      "nugetPackage": "https://www.nuget.org/packages/Avalonia.Native/11.3.12",
+      "licenseDeclaration": "MIT",
+      "copyright": "Copyright 2013-2026 \u00a9 The AvaloniaUI Project",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia/",
+        "commit": "37fbd9655cc581ff5b1c6b1fb1be4e3118c889d0"
+      },
+      "noticeFiles": [
+        "Avalonia-11.3.12-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Avalonia.Remote.Protocol/11.3.12",
+      "nugetPackage": "https://www.nuget.org/packages/Avalonia.Remote.Protocol/11.3.12",
+      "licenseDeclaration": "MIT",
+      "copyright": "Copyright 2013-2026 \u00a9 The AvaloniaUI Project",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia/",
+        "commit": "37fbd9655cc581ff5b1c6b1fb1be4e3118c889d0"
+      },
+      "noticeFiles": [
+        "Avalonia-11.3.12-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Avalonia.Skia/11.3.12",
+      "nugetPackage": "https://www.nuget.org/packages/Avalonia.Skia/11.3.12",
+      "licenseDeclaration": "MIT",
+      "copyright": "Copyright 2013-2026 \u00a9 The AvaloniaUI Project",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia/",
+        "commit": "37fbd9655cc581ff5b1c6b1fb1be4e3118c889d0"
+      },
+      "noticeFiles": [
+        "Avalonia-11.3.12-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Avalonia.Themes.Fluent/11.3.12",
+      "nugetPackage": "https://www.nuget.org/packages/Avalonia.Themes.Fluent/11.3.12",
+      "licenseDeclaration": "MIT",
+      "copyright": "Copyright 2013-2026 \u00a9 The AvaloniaUI Project",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia/",
+        "commit": "37fbd9655cc581ff5b1c6b1fb1be4e3118c889d0"
+      },
+      "noticeFiles": [
+        "Avalonia-11.3.12-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Avalonia.Win32/11.3.12",
+      "nugetPackage": "https://www.nuget.org/packages/Avalonia.Win32/11.3.12",
+      "licenseDeclaration": "MIT",
+      "copyright": "Copyright 2013-2026 \u00a9 The AvaloniaUI Project",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia/",
+        "commit": "37fbd9655cc581ff5b1c6b1fb1be4e3118c889d0"
+      },
+      "noticeFiles": [
+        "Avalonia-11.3.12-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Avalonia.X11/11.3.12",
+      "nugetPackage": "https://www.nuget.org/packages/Avalonia.X11/11.3.12",
+      "licenseDeclaration": "MIT",
+      "copyright": "Copyright 2013-2026 \u00a9 The AvaloniaUI Project",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia/",
+        "commit": "37fbd9655cc581ff5b1c6b1fb1be4e3118c889d0"
+      },
+      "noticeFiles": [
+        "Avalonia-11.3.12-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Avalonia/11.3.12",
+      "nugetPackage": "https://www.nuget.org/packages/Avalonia/11.3.12",
+      "licenseDeclaration": "MIT",
+      "copyright": "Copyright 2013-2026 \u00a9 The AvaloniaUI Project",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia/",
+        "commit": "37fbd9655cc581ff5b1c6b1fb1be4e3118c889d0"
+      },
+      "noticeFiles": [
+        "Avalonia-11.3.12-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "CommunityToolkit.Mvvm/8.4.0",
+      "nugetPackage": "https://www.nuget.org/packages/CommunityToolkit.Mvvm/8.4.0",
+      "licenseDeclaration": "MIT",
+      "copyright": "(c) .NET Foundation and Contributors. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/CommunityToolkit/dotnet",
+        "commit": "638b41dad30dffabb123a39aa38eabc7e3721371"
+      },
+      "noticeFiles": [
+        "CommunityToolkit-8.4.0-MIT.txt",
+        "CommunityToolkit-8.4.0-THIRD-PARTY-NOTICES.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "HarfBuzzSharp.NativeAssets.Linux/8.3.1.1",
+      "nugetPackage": "https://www.nuget.org/packages/HarfBuzzSharp.NativeAssets.Linux/8.3.1.1",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+        "branch": "release/3.119.0",
+        "commit": "64f24b1cddb68d30ec0ac6b661964178fc21d5ec"
+      },
+      "noticeFiles": [
+        "Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt",
+        "SkiaSharp-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "HarfBuzzSharp.NativeAssets.WebAssembly/8.3.1.1",
+      "nugetPackage": "https://www.nuget.org/packages/HarfBuzzSharp.NativeAssets.WebAssembly/8.3.1.1",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+        "branch": "release/3.119.0",
+        "commit": "64f24b1cddb68d30ec0ac6b661964178fc21d5ec"
+      },
+      "noticeFiles": [
+        "Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt",
+        "SkiaSharp-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "HarfBuzzSharp.NativeAssets.Win32/8.3.1.1",
+      "nugetPackage": "https://www.nuget.org/packages/HarfBuzzSharp.NativeAssets.Win32/8.3.1.1",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+        "branch": "release/3.119.0",
+        "commit": "64f24b1cddb68d30ec0ac6b661964178fc21d5ec"
+      },
+      "noticeFiles": [
+        "Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt",
+        "SkiaSharp-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "HarfBuzzSharp.NativeAssets.macOS/8.3.1.1",
+      "nugetPackage": "https://www.nuget.org/packages/HarfBuzzSharp.NativeAssets.macOS/8.3.1.1",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+        "branch": "release/3.119.0",
+        "commit": "64f24b1cddb68d30ec0ac6b661964178fc21d5ec"
+      },
+      "noticeFiles": [
+        "Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt",
+        "SkiaSharp-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "HarfBuzzSharp/8.3.1.1",
+      "nugetPackage": "https://www.nuget.org/packages/HarfBuzzSharp/8.3.1.1",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+        "branch": "release/3.119.0",
+        "commit": "64f24b1cddb68d30ec0ac6b661964178fc21d5ec"
+      },
+      "noticeFiles": [
+        "SkiaSharp-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "MicroCom.Runtime/0.11.0",
+      "nugetPackage": "https://www.nuget.org/packages/MicroCom.Runtime/0.11.0",
+      "licenseDeclaration": "MIT",
+      "copyright": "Copyright 2021 \u00a9 Nikita Tsukanov",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/kekekeks/MicroCom"
+      },
+      "noticeFiles": [
+        "MicroCom-0.11-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.Bcl.Cryptography/10.0.2",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.Bcl.Cryptography/10.0.2",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/dotnet",
+        "commit": "44525024595742ebe09023abe709df51de65009b"
+      },
+      "noticeFiles": [
+        "DotNet-10.0.401-MIT.txt",
+        "DotNet-Bcl-Cryptography-10.0.2-THIRD-PARTY-NOTICES.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.Data.Sqlite.Core/9.0.3",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.Data.Sqlite.Core/9.0.3",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/efcore",
+        "commit": "68c7e19496df80819410fc6de1682a194aad33d3"
+      },
+      "noticeFiles": [
+        "EFCore-9.0.3-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.EntityFrameworkCore.Abstractions/9.0.3",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Abstractions/9.0.3",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/efcore",
+        "commit": "68c7e19496df80819410fc6de1682a194aad33d3"
+      },
+      "noticeFiles": [
+        "EFCore-9.0.3-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.EntityFrameworkCore.Analyzers/9.0.3",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Analyzers/9.0.3",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/efcore",
+        "commit": "68c7e19496df80819410fc6de1682a194aad33d3"
+      },
+      "noticeFiles": [
+        "EFCore-9.0.3-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.EntityFrameworkCore.Relational/9.0.3",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Relational/9.0.3",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/efcore",
+        "commit": "68c7e19496df80819410fc6de1682a194aad33d3"
+      },
+      "noticeFiles": [
+        "EFCore-9.0.3-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.EntityFrameworkCore.Sqlite.Core/9.0.3",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Sqlite.Core/9.0.3",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/efcore",
+        "commit": "68c7e19496df80819410fc6de1682a194aad33d3"
+      },
+      "noticeFiles": [
+        "EFCore-9.0.3-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.EntityFrameworkCore/9.0.3",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.EntityFrameworkCore/9.0.3",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/efcore",
+        "commit": "68c7e19496df80819410fc6de1682a194aad33d3"
+      },
+      "noticeFiles": [
+        "EFCore-9.0.3-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.Extensions.Caching.Abstractions/9.0.3",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.Extensions.Caching.Abstractions/9.0.3",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/runtime",
+        "commit": "831d23e56149cd59c40fc00c7feb7c5334bd19c4"
+      },
+      "noticeFiles": [
+        "DotNet-Extensions-9.0.3-MIT.txt",
+        "DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.Extensions.Caching.Memory/9.0.3",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.Extensions.Caching.Memory/9.0.3",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/runtime",
+        "commit": "831d23e56149cd59c40fc00c7feb7c5334bd19c4"
+      },
+      "noticeFiles": [
+        "DotNet-Extensions-9.0.3-MIT.txt",
+        "DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.Extensions.Configuration.Abstractions/9.0.3",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.Extensions.Configuration.Abstractions/9.0.3",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/runtime",
+        "commit": "831d23e56149cd59c40fc00c7feb7c5334bd19c4"
+      },
+      "noticeFiles": [
+        "DotNet-Extensions-9.0.3-MIT.txt",
+        "DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.Extensions.DependencyInjection.Abstractions/9.0.3",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection.Abstractions/9.0.3",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/runtime",
+        "commit": "831d23e56149cd59c40fc00c7feb7c5334bd19c4"
+      },
+      "noticeFiles": [
+        "DotNet-Extensions-9.0.3-MIT.txt",
+        "DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.Extensions.DependencyInjection/9.0.3",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection/9.0.3",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/runtime",
+        "commit": "831d23e56149cd59c40fc00c7feb7c5334bd19c4"
+      },
+      "noticeFiles": [
+        "DotNet-Extensions-9.0.3-MIT.txt",
+        "DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.Extensions.DependencyModel/9.0.3",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.Extensions.DependencyModel/9.0.3",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/runtime",
+        "commit": "831d23e56149cd59c40fc00c7feb7c5334bd19c4"
+      },
+      "noticeFiles": [
+        "DotNet-Extensions-9.0.3-MIT.txt",
+        "DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.Extensions.Logging.Abstractions/9.0.3",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.Extensions.Logging.Abstractions/9.0.3",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/runtime",
+        "commit": "831d23e56149cd59c40fc00c7feb7c5334bd19c4"
+      },
+      "noticeFiles": [
+        "DotNet-Extensions-9.0.3-MIT.txt",
+        "DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.Extensions.Logging.Debug/9.0.3",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.Extensions.Logging.Debug/9.0.3",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/runtime",
+        "commit": "831d23e56149cd59c40fc00c7feb7c5334bd19c4"
+      },
+      "noticeFiles": [
+        "DotNet-Extensions-9.0.3-MIT.txt",
+        "DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.Extensions.Logging/9.0.3",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.Extensions.Logging/9.0.3",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/runtime",
+        "commit": "831d23e56149cd59c40fc00c7feb7c5334bd19c4"
+      },
+      "noticeFiles": [
+        "DotNet-Extensions-9.0.3-MIT.txt",
+        "DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.Extensions.Options/9.0.3",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.Extensions.Options/9.0.3",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/runtime",
+        "commit": "831d23e56149cd59c40fc00c7feb7c5334bd19c4"
+      },
+      "noticeFiles": [
+        "DotNet-Extensions-9.0.3-MIT.txt",
+        "DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.Extensions.Primitives/9.0.3",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.Extensions.Primitives/9.0.3",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/runtime",
+        "commit": "831d23e56149cd59c40fc00c7feb7c5334bd19c4"
+      },
+      "noticeFiles": [
+        "DotNet-Extensions-9.0.3-MIT.txt",
+        "DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.IdentityModel.Abstractions/8.23.0",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.IdentityModel.Abstractions/8.23.0",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet",
+        "commit": "8b16f418b3d587416d293e9ba34c5d310781cdb3"
+      },
+      "noticeFiles": [
+        "IdentityModel-8.23-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.IdentityModel.JsonWebTokens/8.23.0",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.IdentityModel.JsonWebTokens/8.23.0",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet",
+        "commit": "8b16f418b3d587416d293e9ba34c5d310781cdb3"
+      },
+      "noticeFiles": [
+        "IdentityModel-8.23-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.IdentityModel.Logging/8.23.0",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.IdentityModel.Logging/8.23.0",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet",
+        "commit": "8b16f418b3d587416d293e9ba34c5d310781cdb3"
+      },
+      "noticeFiles": [
+        "IdentityModel-8.23-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.IdentityModel.Protocols.OpenIdConnect/8.23.0",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.IdentityModel.Protocols.OpenIdConnect/8.23.0",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet",
+        "commit": "8b16f418b3d587416d293e9ba34c5d310781cdb3"
+      },
+      "noticeFiles": [
+        "IdentityModel-8.23-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.IdentityModel.Protocols/8.23.0",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.IdentityModel.Protocols/8.23.0",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet",
+        "commit": "8b16f418b3d587416d293e9ba34c5d310781cdb3"
+      },
+      "noticeFiles": [
+        "IdentityModel-8.23-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Microsoft.IdentityModel.Tokens/8.23.0",
+      "nugetPackage": "https://www.nuget.org/packages/Microsoft.IdentityModel.Tokens/8.23.0",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet",
+        "commit": "8b16f418b3d587416d293e9ba34c5d310781cdb3"
+      },
+      "noticeFiles": [
+        "IdentityModel-8.23-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "SQLitePCLRaw.bundle_e_sqlcipher/2.1.11",
+      "nugetPackage": "https://www.nuget.org/packages/SQLitePCLRaw.bundle_e_sqlcipher/2.1.11",
+      "licenseDeclaration": "Apache-2.0",
+      "copyright": "Copyright 2014-2024 SourceGear, LLC",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/ericsink/SQLitePCL.raw"
+      },
+      "noticeFiles": [
+        "SQLitePCLRaw-2.1.11-Apache-2.0.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "SQLitePCLRaw.core/2.1.11",
+      "nugetPackage": "https://www.nuget.org/packages/SQLitePCLRaw.core/2.1.11",
+      "licenseDeclaration": "Apache-2.0",
+      "copyright": "Copyright 2014-2024 SourceGear, LLC",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/ericsink/SQLitePCL.raw"
+      },
+      "noticeFiles": [
+        "SQLitePCLRaw-2.1.11-Apache-2.0.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "SQLitePCLRaw.lib.e_sqlcipher/2.1.11",
+      "nugetPackage": "https://www.nuget.org/packages/SQLitePCLRaw.lib.e_sqlcipher/2.1.11",
+      "licenseDeclaration": "Apache-2.0",
+      "copyright": "Copyright 2014-2024 SourceGear, LLC",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/ericsink/SQLitePCL.raw"
+      },
+      "noticeFiles": [
+        "LibTomCrypt-license.txt",
+        "SQLCipher-4.5.2-BSD-3-Clause.txt",
+        "SQLite-public-domain.txt",
+        "SQLitePCLRaw-2.1.11-Apache-2.0.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "SQLitePCLRaw.provider.e_sqlcipher/2.1.11",
+      "nugetPackage": "https://www.nuget.org/packages/SQLitePCLRaw.provider.e_sqlcipher/2.1.11",
+      "licenseDeclaration": "Apache-2.0",
+      "copyright": "Copyright 2014-2024 SourceGear, LLC",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/ericsink/SQLitePCL.raw"
+      },
+      "noticeFiles": [
+        "SQLitePCLRaw-2.1.11-Apache-2.0.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "SkiaSharp.NativeAssets.Linux/2.88.9",
+      "nugetPackage": "https://www.nuget.org/packages/SkiaSharp.NativeAssets.Linux/2.88.9",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/mono/SkiaSharp",
+        "branch": "release/2.88.9",
+        "commit": "9699cdf046a989423a5e5eca68e7fd813486d81c"
+      },
+      "noticeFiles": [
+        "Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt",
+        "SkiaSharp-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "SkiaSharp.NativeAssets.WebAssembly/2.88.9",
+      "nugetPackage": "https://www.nuget.org/packages/SkiaSharp.NativeAssets.WebAssembly/2.88.9",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/mono/SkiaSharp",
+        "branch": "release/2.88.9",
+        "commit": "9699cdf046a989423a5e5eca68e7fd813486d81c"
+      },
+      "noticeFiles": [
+        "Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt",
+        "SkiaSharp-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "SkiaSharp.NativeAssets.Win32/2.88.9",
+      "nugetPackage": "https://www.nuget.org/packages/SkiaSharp.NativeAssets.Win32/2.88.9",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/mono/SkiaSharp",
+        "branch": "release/2.88.9",
+        "commit": "9699cdf046a989423a5e5eca68e7fd813486d81c"
+      },
+      "noticeFiles": [
+        "Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt",
+        "SkiaSharp-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "SkiaSharp.NativeAssets.macOS/2.88.9",
+      "nugetPackage": "https://www.nuget.org/packages/SkiaSharp.NativeAssets.macOS/2.88.9",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/mono/SkiaSharp",
+        "branch": "release/2.88.9",
+        "commit": "9699cdf046a989423a5e5eca68e7fd813486d81c"
+      },
+      "noticeFiles": [
+        "Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt",
+        "SkiaSharp-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "SkiaSharp/2.88.9",
+      "nugetPackage": "https://www.nuget.org/packages/SkiaSharp/2.88.9",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/mono/SkiaSharp",
+        "branch": "release/2.88.9",
+        "commit": "9699cdf046a989423a5e5eca68e7fd813486d81c"
+      },
+      "noticeFiles": [
+        "Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt",
+        "SkiaSharp-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "System.IdentityModel.Tokens.Jwt/8.23.0",
+      "nugetPackage": "https://www.nuget.org/packages/System.IdentityModel.Tokens.Jwt/8.23.0",
+      "licenseDeclaration": "MIT",
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet",
+        "commit": "8b16f418b3d587416d293e9ba34c5d310781cdb3"
+      },
+      "noticeFiles": [
+        "IdentityModel-8.23-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    },
+    {
+      "package": "Tmds.DBus.Protocol/0.21.3",
+      "nugetPackage": "https://www.nuget.org/packages/Tmds.DBus.Protocol/0.21.3",
+      "licenseDeclaration": "MIT",
+      "copyright": "Tom Deseyn",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/tmds/Tmds.DBus.git",
+        "branch": "refs/heads/release/0.21",
+        "commit": "8cb04f66c330b64244e996ff68f685f27f7381a0"
+      },
+      "noticeFiles": [
+        "Tmds-0.21.3-MIT.txt"
+      ],
+      "inventoryScope": "Actual restored Desktop Release graph; package presence does not imply every runtime/architecture asset is shipped."
+    }
+  ],
+  "nativeQualification": "SQLCipher4.5.2/SQLite3.39.2 literals found in cached macOS arm64 native library, with upstream libtomcrypt build guidance. Actual native runtime versions and each mobile/player package remain separate final verification; no OpenSSL version is inferred.",
+  "distributionStatus": "Local review source only. Matching public source hosting and complete final artifact acceptance are required before external distribution.",
+  "declaredPlatformNoticeCandidates": [
+    {
+      "package": "microsoft.web.webview2/1.0.4258.31",
+      "status": "Exact official archive/licence for declared or minimum dependency; actual resolution/payload pending",
+      "noticeFiles": [
+        "WebView2-1.0.4258.31-LICENSE.txt",
+        "WebView2-1.0.4258.31-NOTICE.txt"
+      ]
+    },
+    {
+      "package": "xamarin.androidx.media3.exoplayer/1.11.1",
+      "status": "Exact official archive/licence for declared or minimum dependency; actual resolution/payload pending",
+      "noticeFiles": [
+        "Android-bindings-MIT.txt",
+        "Media3-1.11.1-THIRD-PARTY-NOTICES.txt"
+      ]
+    },
+    {
+      "package": "xamarin.kotlin.stdlib/2.4.0.1",
+      "status": "Exact official archive/licence for declared or minimum dependency; actual resolution/payload pending",
+      "noticeFiles": [
+        "Kotlin-2.4.0.1-THIRD-PARTY-NOTICES.txt"
+      ]
+    }
+  ]
+}

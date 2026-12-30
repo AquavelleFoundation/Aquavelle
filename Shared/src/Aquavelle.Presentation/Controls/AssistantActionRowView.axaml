@@ -1,0 +1,19 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Aquavelle.Presentation.Assistant" xmlns:controls="using:Aquavelle.Presentation.Controls"
+             xmlns:mark="using:Aquavelle.Presentation.Companion"
+             x:Class="Aquavelle.Presentation.Controls.AssistantActionRowView" x:DataType="vm:AssistantActionViewModel">
+  <StackPanel Spacing="6" Margin="0,0,0,16">
+    <Button x:Name="ExecuteAction" IsEnabled="{Binding IsAvailable}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" AutomationProperties.Name="{Binding Label}" ToolTip.Tip="{Binding Label}">
+      <Grid IsHitTestVisible="False" Focusable="False">
+        <controls:ActionLabel IconId="{Binding IconId}" Label="{Binding Label}" IsVisible="{Binding !UsesCompanionMark}" />
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource InnvtGapSmall}" IsVisible="{Binding UsesCompanionMark}" IsHitTestVisible="False" Focusable="False">
+          <mark:CompanionView Width="24" Height="24" IsActive="False" ReduceMotion="True" VerticalAlignment="Center" />
+          <AccessText Grid.Column="1" Text="{Binding Label}" TextWrapping="Wrap" VerticalAlignment="Center" />
+        </Grid>
+      </Grid>
+    </Button>
+    <TextBlock Classes="secondary" Text="{Binding Description}" />
+    <TextBlock Classes="caption" Text="{Binding Availability}" IsVisible="{Binding !IsAvailable}" />
+  </StackPanel>
+</UserControl>

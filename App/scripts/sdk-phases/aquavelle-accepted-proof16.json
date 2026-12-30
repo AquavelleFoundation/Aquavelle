@@ -1,0 +1,23 @@
+{
+  "schema": "innvt.prepared-sdk-phase.v1",
+  "project": "tests/ui/Aquavelle.UI.Tests/Aquavelle.UI.Tests.csproj",
+  "properties": {
+    "Configuration": "Release",
+    "TargetFramework": "net10.0",
+    "AquavelleSyntheticPreviewOutputs": "true"
+  },
+  "steps": [
+    {
+      "kind": "restore"
+    },
+    {
+      "kind": "build"
+    },
+    {
+      "kind": "test",
+      "noBuild": true,
+      "filter": "FullyQualifiedName=Aquavelle.UI.Tests.Features.Connected.CloudSessionTests.NativeProofToggleAndSelectionKeepTheOriginalChoicesAndLegacyTwoWayPath|FullyQualifiedName=Aquavelle.UI.Tests.Features.Connected.CloudSessionTests.APreSubscribedRawObserverCannotInvokeEitherCurrentOwnersOldSlotsOrCaptureAnIncompleteReview|FullyQualifiedName=Aquavelle.UI.Tests.Features.Connected.CloudSessionTests.AChoiceAddedToANewOwnerDuringItsRawSetterCannotPublishOrCaptureThatPendingBacking|FullyQualifiedName=Aquavelle.UI.Tests.Features.Connected.CloudSessionTests.RawAcceptedKeepsNewerABAAndRawFirstWhileItsEnteredMarkerAlwaysUnwinds|FullyQualifiedName=Aquavelle.UI.Tests.Features.Connected.CloudSessionTests.EveryActualCurrentRosterMutationRetiresTheOldRowBeforeNativeCollectionPropertyCallbacks|FullyQualifiedName=Aquavelle.UI.Tests.Features.Connected.CloudSessionTests.NotificationFailurePartialMoveAndDetachedAliasesKeepTheOriginalBclAndRawInputOutcomes|FullyQualifiedName=Aquavelle.UI.Tests.Features.Connected.CloudSessionTests.OriginalActorChangeOrStopDuringRawAcceptedRefusesOnlyTheOlderPendingWrite|FullyQualifiedName=Aquavelle.UI.Tests.Features.Connected.CloudSessionTests.TheFirstInsertedMembersRawInputCannotBeAbsorbedByTheOriginalEligibilityReadNotice|FullyQualifiedName=Aquavelle.UI.Tests.Features.Connected.CloudSessionTests.OriginalEligibilityLoadAndNativeReviewRetainTheirExactTasksAndAcceptedEvidenceRequest",
+      "logger": "trx;LogFileName=accepted-proof16.trx"
+    }
+  ]
+}

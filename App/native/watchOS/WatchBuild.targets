@@ -1,0 +1,90 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<!-- Copyright Aquavelle contributors. -->
+<Project>
+  <!-- Default iOS builds and App startup remain independent of a Watch. Only the
+       explicit paired Simulator phase enables the opt-in source bridge below. -->
+  <Target Name="AquavelleBuildNativeWatch"
+          DependsOnTargets="_DetectSdkLocations;InnvtValidateAppleToolchain"
+          Condition="'$(AquavelleBuildMobile)' == 'true' And '$(TargetPlatformIdentifier)' == 'ios'">
+    <Error Condition="'$(InnvtBuildArtifactsRoot)' == ''" Text="The original owned SDK operation must supply its scoped consumer artifact root." />
+    <Error Condition="'$(AquavelleWatchPlatform)' != 'watchos' And '$(AquavelleWatchPlatform)' != 'watchsimulator'" Text="Select watchos or watchsimulator explicitly." />
+    <Error Condition="'$(Configuration)' != 'Debug' And '$(Configuration)' != 'Release'" Text="Select a declared native Watch configuration." />
+    <Error Condition="'$(AquavelleWatchPlatform)' == 'watchsimulator' And '$(SdkIsSimulator)' != 'true'" Text="The selected iOS and Watch build platforms must both be Simulator." />
+    <Error Condition="'$(AquavelleWatchPlatform)' == 'watchos' And '$(SdkIsSimulator)' == 'true'" Text="A device Watch product cannot use an iOS Simulator tuple." />
+    <PropertyGroup>
+      <_AquavelleWatchArtifactRoot>$([MSBuild]::NormalizePath('$(InnvtBuildArtifactsRoot)'))</_AquavelleWatchArtifactRoot>
+      <_AquavelleWatchOutput>$([MSBuild]::NormalizePath('$(_AquavelleWatchArtifactRoot)', 'native-watch', '$(Configuration)', '$(AquavelleWatchPlatform)'))</_AquavelleWatchOutput>
+    </PropertyGroup>
+    <!-- No source-data interpolation in shell text. Environment values are data
+         from the existing prepared phase's ordinary-property admission. -->
+    <Exec Command="python3 build-watch.py --from-msbuild-environment"
+          WorkingDirectory="$(MSBuildThisFileDirectory)"
+          EnvironmentVariables="AQUAVELLE_WATCH_DEVELOPER=$(_SdkDevPath);AQUAVELLE_WATCH_FRAMEWORK=$(InnvtFrameworkRoot);AQUAVELLE_WATCH_CONFIGURATION=$(Configuration);AQUAVELLE_WATCH_PLATFORM=$(AquavelleWatchPlatform);AQUAVELLE_WATCH_OUTPUT=$(_AquavelleWatchOutput);AQUAVELLE_WATCH_ARTIFACT_ROOT=$(_AquavelleWatchArtifactRoot);AQUAVELLE_WATCH_TEAM=$(AquavelleWatchSigningTeam);AQUAVELLE_WATCH_SIGNING_IDENTITY=$(AquavelleWatchSigningIdentity);AQUAVELLE_WATCH_PROFILE=$(AquavelleWatchProvisioningProfile)" />
+    <!-- The same original target awaits actual Xcode exit before pure product
+         inspection. This is metadata inspection, not signature/runtime proof. -->
+    <Exec Command="python3 build-watch.py --inspect-msbuild-environment"
+          WorkingDirectory="$(MSBuildThisFileDirectory)"
+          EnvironmentVariables="AQUAVELLE_WATCH_OUTPUT=$(_AquavelleWatchOutput);AQUAVELLE_WATCH_ARTIFACT_ROOT=$(_AquavelleWatchArtifactRoot)" />
+  </Target>
+
+  <!-- This exact-release internal hook is deliberately source guarded. It is not
+       a generic .NET Watch API, device/archive implementation or runtime claim. -->
+  <Target Name="AquavelleValidatePairedWatchSimulator"
+          BeforeTargets="MaciOSPrepareForBuild"
+          DependsOnTargets="_DetectSdkLocations;InnvtValidateAppleToolchain"
+          Condition="'$(AquavelleEmbedWatchSimulator)' == 'true'">
+    <Error Condition="'$(AquavelleBuildMobile)' != 'true' Or '$(TargetPlatformIdentifier)' != 'ios' Or '$(OutputType)' != 'Exe' Or '$(IsAppExtension)' == 'true' Or '$(IsWatchApp)' == 'true'"
+           Text="Paired Watch preparation requires the original iOS application build." />
+    <Error Condition="'$(SdkIsSimulator)' != 'true' Or '$(AquavelleWatchPlatform)' != 'watchsimulator' Or ('$(RuntimeIdentifier)' != 'iossimulator-arm64' And '$(RuntimeIdentifier)' != 'iossimulator-x64') Or '$(RuntimeIdentifiers)' != '' Or '$(_IsMultiRidBuild)' == 'true'"
+           Text="Only the explicit single-RID paired Simulator source slice is implemented; device and universal packages remain pending." />
+    <Error Condition="'$(BuildIpa)' == 'true' Or '$(ArchiveOnBuild)' == 'true' Or '$(IsAppDistribution)' == 'true' Or '$(IsRemoteBuild)' == 'true'"
+           Text="This paired Simulator source slice does not implement IPA, archive, remote or distribution packaging." />
+    <Error Condition="'$(EnableCodeSigning)' == 'false' Or '$(CodesignExtraArgs)' != '' Or '$(CodesignResourceRules)' != '' Or '$(AquavelleWatchSigningTeam)' != '' Or '$(AquavelleWatchSigningIdentity)' != '' Or '$(AquavelleWatchProvisioningProfile)' != ''"
+           Text="Keep real Simulator signing enabled without extra signing arguments, device identity, resource rules or profiles." />
+    <Error Condition="'$(InnvtBuildArtifactsRoot)' == '' Or '$(_XamarinSdkRootDirectory)' == ''"
+           Text="The original selected SDK and scoped artifact root must be available." />
+    <Exec Command="python3 build-watch.py --validate-paired-sdk-environment"
+          WorkingDirectory="$(MSBuildThisFileDirectory)"
+          EnvironmentVariables="AQUAVELLE_WATCH_IOS_SDK_ROOT=$(_XamarinSdkRootDirectory)" />
+  </Target>
+
+  <Target Name="AquavellePreparePairedWatchSimulator"
+          BeforeTargets="_CollectCodesigningData"
+          DependsOnTargets="AquavelleValidatePairedWatchSimulator;_CreateAppBundle;AquavelleBuildNativeWatch"
+          Condition="'$(AquavelleEmbedWatchSimulator)' == 'true'">
+    <Error Condition="'@(_ResolvedWatchAppReferences)' != '' Or '@(_WatchAppReference)' != ''"
+           Text="Another Watch reference already owns paired embedding; preserve it rather than merge competing products." />
+    <PropertyGroup>
+      <_AquavelleWatchIosBundle>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(AppBundleDir)'))</_AquavelleWatchIosBundle>
+    </PropertyGroup>
+    <Exec Command="python3 build-watch.py --prepare-paired-simulator-environment"
+          WorkingDirectory="$(MSBuildThisFileDirectory)"
+          EnvironmentVariables="AQUAVELLE_WATCH_IOS_SDK_ROOT=$(_XamarinSdkRootDirectory);AQUAVELLE_WATCH_PLATFORM=$(AquavelleWatchPlatform);AQUAVELLE_WATCH_IOS_RUNTIME=$(RuntimeIdentifier);AQUAVELLE_WATCH_CONFIGURATION=$(Configuration);AQUAVELLE_WATCH_OUTPUT=$(_AquavelleWatchOutput);AQUAVELLE_WATCH_ARTIFACT_ROOT=$(_AquavelleWatchArtifactRoot);AQUAVELLE_WATCH_IOS_BUNDLE=$(_AquavelleWatchIosBundle)" />
+    <!-- Public nested-signing item. Never inherit the phone's keychain/access
+         entitlements or a device identity for this read-only Simulator app. -->
+    <ItemGroup>
+      <CodesignBundle Include="$(_AppBundleName)$(AppBundleExtension)/Watch/AquavelleWatch.app">
+        <CodesignSigningKey>-</CodesignSigningKey>
+        <CodesignEntitlements>$(MSBuildThisFileDirectory)AquavelleWatch/Simulator.entitlements</CodesignEntitlements>
+        <CodesignDisableTimestamp>true</CodesignDisableTimestamp>
+        <CodesignUseHardenedRuntime>false</CodesignUseHardenedRuntime>
+        <CodesignUseSecureTimestamp>false</CodesignUseSecureTimestamp>
+        <EnableCodeSigning>true</EnableCodeSigning>
+        <BundleRelativePath>Watch/</BundleRelativePath>
+      </CodesignBundle>
+    </ItemGroup>
+    <PropertyGroup><_AquavellePairedWatchPrepared>true</_AquavellePairedWatchPrepared></PropertyGroup>
+  </Target>
+
+  <Target Name="AquavelleVerifyPairedWatchSimulator"
+          AfterTargets="Codesign"
+          Condition="'$(AquavelleEmbedWatchSimulator)' == 'true'">
+    <Error Condition="'$(_AquavellePairedWatchPrepared)' != 'true'" Text="The original paired copy/signing owner did not run." />
+    <!-- The helper first checks the original copy and non-code assets, then
+         execve runs verification of the actual nested/outer signatures. No
+         success receipt is emitted before that native command really exits. -->
+    <Exec Command="python3 build-watch.py --verify-paired-simulator-environment"
+          WorkingDirectory="$(MSBuildThisFileDirectory)"
+          EnvironmentVariables="AQUAVELLE_WATCH_IOS_SDK_ROOT=$(_XamarinSdkRootDirectory);AQUAVELLE_WATCH_PLATFORM=$(AquavelleWatchPlatform);AQUAVELLE_WATCH_IOS_RUNTIME=$(RuntimeIdentifier);AQUAVELLE_WATCH_CONFIGURATION=$(Configuration);AQUAVELLE_WATCH_OUTPUT=$(_AquavelleWatchOutput);AQUAVELLE_WATCH_ARTIFACT_ROOT=$(_AquavelleWatchArtifactRoot);AQUAVELLE_WATCH_IOS_BUNDLE=$(_AquavelleWatchIosBundle)" />
+  </Target>
+</Project>

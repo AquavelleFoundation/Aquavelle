@@ -1,0 +1,22 @@
+Android resources are included by the native SDK when AquavelleBuildMobile=true.
+
+- Launcher and round icons use mipmap/ic_launcher. On API 26 and newer,
+  mipmap-anydpi-v26/ic_launcher.xml combines the transparent original-logo
+  foreground with the generated shared background adapter linked as
+  values/app_icon.xml. The background colour comes from the canonical icon policy.
+- The project links five density variants of ic_launcher.png and
+  ic_launcher_foreground.png from Shared/design/brand/app-icons/android.
+  Canonical generation preserves the original SVG and its aspect ratio; opaque
+  legacy exports are 48dp per density and adaptive foregrounds are 108dp per
+  density. Do not add a second layer of icon padding or duplicate PNGs here.
+- drawable/icon.xml is the separate splash artwork. It preserves the original
+  polygon geometry and gradients in a padded square viewport. Gradient vectors
+  require API 24, matching the platform minimum.
+- drawable/splash_screen.xml supplies the centered icon for Android versions below
+  API 31. values-v31/styles.xml uses the same static icon with the native splash API.
+- values and values-night provide light/dark splash backgrounds.
+- xml backup rules prevent copying the encrypted database without its device key.
+
+Shared/design/brand/aquavelle-mark.svg is the self-contained, exact-byte copy of
+the original Logo/Aquavelle.svg. Generate launcher exports from that canonical
+source; do not independently recolour, crop or stretch the original artwork.

@@ -1,0 +1,64 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Aquavelle.UI</RootNamespace>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <IsPackable>false</IsPackable>
+    <!-- Retain Apple publish metadata when a native head collects this portable project's content. -->
+    <MSBuildDisableGetCopyToOutputDirectoryItemsOptimization Condition="'$(AquavelleBuildMobile)' == 'true'">true</MSBuildDisableGetCopyToOutputDirectoryItemsOptimization>
+    <MSBuildDisableGetCopyToPublishDirectoryItemsOptimization Condition="'$(AquavelleBuildMobile)' == 'true'">true</MSBuildDisableGetCopyToPublishDirectoryItemsOptimization>
+    <!-- Keep the original mobile metadata policy; the shared inventory needs no broader default. -->
+    <InnvtApplicationNoticePreservePublishMetadata Condition="'$(InnvtApplicationNoticePreservePublishMetadata)' == ''">false</InnvtApplicationNoticePreservePublishMetadata>
+    <InnvtApplicationNoticeResourcePrefix>Aquavelle.UI.Notices.Framework</InnvtApplicationNoticeResourcePrefix>
+    <InnvtApplicationNoticePackagePrefix>Licences/framework</InnvtApplicationNoticePackagePrefix>
+  </PropertyGroup>
+  
+
+  <ItemGroup>
+    <ProjectReference Include="../../../Shared/src/Aquavelle.Presentation/Aquavelle.Presentation.csproj" />
+    <ProjectReference Include="../../../Shared/src/Aquavelle.Platform.Client/Aquavelle.Platform.Client.csproj" />
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(InnvtFrameworkMode)' != 'LocalSource'">
+    <PackageReference Include="Innvt.Framework.Contracts" />
+    <PackageReference Include="Innvt.Framework.Contracts.Avalonia" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(InnvtFrameworkMode)' == 'OfficialPackage'">
+    <PackageReference Include="Innvt.Framework.Modules.Chat" />
+    <PackageReference Include="Innvt.Framework.Modules.Calendar" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(InnvtFrameworkMode)' == 'LocalSource'">
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Modules.Chat/Innvt.Framework.Modules.Chat.csproj" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Modules.Calendar/Innvt.Framework.Modules.Calendar.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Aquavelle.Domain\Aquavelle.Domain.csproj" />
+    <ProjectReference Include="..\Aquavelle.Application\Aquavelle.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="../../../Shared/design/brand/app-icons/app-icon.png" Link="Assets/aquavelle.png" />
+    <AvaloniaResource Include="../../../Shared/design/welcome/*.png" Link="Assets/welcome/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../LICENSE" LogicalName="Aquavelle.UI.Notices.LICENSE" />
+    <EmbeddedResource Include="../../NOTICE" LogicalName="Aquavelle.UI.Notices.NOTICE" />
+    <EmbeddedResource Include="../../THIRD_PARTY_NOTICES.md" LogicalName="Aquavelle.UI.Notices.THIRD_PARTY_NOTICES.md" />
+    <EmbeddedResource Include="../../../Shared/docs/third-party/*.txt" LogicalName="Aquavelle.UI.Notices.ThirdParty.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../../Shared/LICENSE" LogicalName="Aquavelle.UI.Notices.Shared-LICENSE" />
+    <EmbeddedResource Include="../../../Shared/release/readiness.json" LogicalName="Aquavelle.UI.Notices.readiness.json" />
+    <Content Include="../../LICENSE;../../NOTICE;../../THIRD_PARTY_NOTICES.md" Link="Licences/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" PublishFolderType="Resource" />
+    <Content Include="../../../Shared/docs/third-party/**/*" Link="Licences/third-party/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" PublishFolderType="Resource" />
+    <EmbeddedResource Include="Localization/en.json" LogicalName="Aquavelle.UI.Localization.en.json" />
+  </ItemGroup>
+  <Import Project="$(InnvtFrameworkRoot)/eng/ApplicationNotices.props"
+          Condition="'$(InnvtFrameworkMode)' == 'LocalSource' And Exists('$(InnvtFrameworkRoot)/eng/ApplicationNotices.props')" />
+</Project>

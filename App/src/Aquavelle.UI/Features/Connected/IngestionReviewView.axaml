@@ -1,0 +1,28 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:innvt="using:Innvt.Framework.Avalonia.Controls"
+ xmlns:vm="using:Aquavelle.UI.Features.Connected" xmlns:wire="using:Aquavelle.Platform.Contracts" xmlns:controls="using:Aquavelle.Presentation.Controls"
+ x:Class="Aquavelle.UI.Features.Connected.IngestionReviewView" x:DataType="vm:IngestionReviewViewModel" DataContext="{x:Null}">
+ <StackPanel Spacing="10" IsVisible="{Binding CanReview}"><innvt:LiveTextBlock Text="{Binding Status}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+  <StackPanel Spacing="10" IsEnabled="{Binding !IsBusy}">
+   <Button x:Name="LoadSourcesAction" Command="{Binding LoadSourcesCommand}"><AccessText Text="{DynamicResource Text.ui.load.source.capabilities}" /></Button>
+   <controls:SelectionComboBox ItemsSource="{Binding Sources}" SelectedItem="{Binding Source}" AutomationProperties.Name="{DynamicResource Text.ui.knowledge.metadata.source}"><controls:SelectionComboBox.ItemTemplate><DataTemplate x:DataType="wire:KnowledgeSourceDto"><TextBlock Text="{Binding Name}" /></DataTemplate></controls:SelectionComboBox.ItemTemplate></controls:SelectionComboBox>
+   <TextBlock Text="{Binding Source.Availability}" /><TextBlock Text="{Binding Source.Capability}" TextWrapping="Wrap" /><TextBlock Text="{Binding Source.Rights}" TextWrapping="Wrap" />
+   <TextBox Text="{Binding Query}" AutomationProperties.Name="{DynamicResource Text.ui.source.query.or.identifier}" PlaceholderText="{DynamicResource Text.ui.source.query.or.identifier}" />
+   <TextBlock Text="{DynamicResource Text.ui.ingestion.recipient.boundary}" TextWrapping="Wrap" />
+   <ContentControl Content="{Binding QueryReview}"><ContentControl.ContentTemplate><DataTemplate x:DataType="vm:EditorialQueryChoice"><StackPanel Spacing="6">
+    <TextBlock Text="{DynamicResource Text.ui.ingestion.recipient.origin}" TextWrapping="Wrap" /><TextBlock Text="{Binding Recipient.Origin, Converter={StaticResource DisplayIsolate}}" TextWrapping="Wrap" />
+    <TextBlock Text="{Binding Recipient.Transport}" TextWrapping="Wrap" /><TextBlock Text="{Binding ContactDisclosure}" TextWrapping="Wrap" />
+    <CheckBox IsChecked="{Binding IsAccepted}"><TextBlock Text="{DynamicResource Text.ui.ingestion.recipient.consent}" TextWrapping="Wrap" /></CheckBox>
+   </StackPanel></DataTemplate></ContentControl.ContentTemplate></ContentControl>
+   <Button x:Name="FetchAction" Command="{Binding FetchCommand}" IsEnabled="{Binding QueryReview.IsAccepted}"><AccessText Text="{DynamicResource Text.ui.fetch.editorial.metadata.proposals}" TextWrapping="Wrap" /></Button>
+   <Button x:Name="RefreshAction" Command="{Binding RefreshCommand}"><AccessText Text="{DynamicResource Text.ui.load.editorial.proposals}" /></Button>
+   <ListBox ItemsSource="{Binding Proposals}" SelectedItem="{Binding Selected}" MaxHeight="280" AutomationProperties.Name="{DynamicResource Text.ui.editorial.metadata.proposals}"><ListBox.ItemTemplate><DataTemplate x:DataType="wire:IngestionProposalDto"><StackPanel><TextBlock Text="{Binding Candidate.Title}" TextWrapping="Wrap" /><TextBlock Text="{Binding Status}" /></StackPanel></DataTemplate></ListBox.ItemTemplate></ListBox>
+   <Button x:Name="MoreAction" Command="{Binding MoreCommand}" IsVisible="{Binding HasMore}"><AccessText Text="{DynamicResource Text.ui.load.more}" /></Button><Button x:Name="InspectAction" Command="{Binding InspectCommand}"><AccessText Text="{DynamicResource Text.ui.inspect.current.proposal}" /></Button>
+   <TextBlock Text="{Binding Selected.Source}" /><TextBlock Text="{Binding Selected.Identifier, Mode=OneWay, Converter={StaticResource DisplayIsolate}}" TextWrapping="Wrap" /><TextBlock Text="{Binding Selected.SourceVersion}" /><TextBlock Text="{Binding Selected.RetrievedAtUtc}" />
+   <TextBlock Text="{Binding Selected.Candidate.Title}" FontWeight="Bold" TextWrapping="Wrap" /><TextBlock Text="{Binding Selected.Candidate.Summary}" TextWrapping="Wrap" /><TextBlock Text="{Binding Selected.Candidate.Body}" TextWrapping="Wrap" />
+   <ItemsControl ItemsSource="{Binding Selected.Candidate.Sources}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="wire:SourceDto"><StackPanel><TextBlock Text="{Binding Title}" TextWrapping="Wrap" /><TextBlock Text="{Binding Url}" TextWrapping="Wrap" /><TextBlock Text="{Binding License}" TextWrapping="Wrap" /><TextBlock Text="{Binding RightsUrl}" TextWrapping="Wrap" /><TextBlock Text="{Binding CorrectionStatus}" /></StackPanel></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+   <Button x:Name="AcceptAction" Command="{Binding AcceptCommand}"><AccessText Text="{DynamicResource Text.ui.adopt.as.private.referenced.draft}" TextWrapping="Wrap" /></Button><Button x:Name="OpenAdoptedAction" Command="{Binding OpenAdoptedCommand}"><AccessText Text="{DynamicResource Text.ui.open.adopted.draft}" /></Button>
+   <TextBox Text="{Binding Reason}" TextWrapping="Wrap" AcceptsReturn="True" AutomationProperties.Name="{DynamicResource Text.ui.proposal.rejection.reason}" /><Button x:Name="RejectAction" Command="{Binding RejectCommand}"><AccessText Text="{DynamicResource Text.ui.reject.proposal.with.reason}" TextWrapping="Wrap" /></Button>
+  </StackPanel>
+ </StackPanel>
+</UserControl>

@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "sourceSha256": "c8db4ff9e15dd42f8b576161d801a9a92fec914d309c9b1869b12ed8aa50a506",
+  "policySha256": "970bfde5a6c0d5e3036280fcfce42d1d2b841d2be6909f03fd4e6fcbad287980",
+  "renderer": {
+    "sharp": "0.35.4",
+    "vips": "8.18.6"
+  },
+  "files": [
+    {
+      "file": "app-icon.png",
+      "bytes": 79975,
+      "sha256": "a1cc5ad82c29697253204c7222bde4832d7e49a17a4b17ea88530648633a0592"
+    },
+    {
+      "file": "ios/Assets.xcassets/Contents.json",
+      "bytes": 60,
+      "sha256": "f5fb0e1f3a8142892ed092efb5955c1c2cc537003a89ad7bbdb9dade7fe8985f"
+    },
+    {
+      "file": "ios/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "bytes": 66053,
+      "sha256": "a81d7f907d76636150034197dd49dde97ea2e2d251b853af129f62519b1be8c7"
+    },
+    {
+      "file": "watchos/Assets.xcassets/Contents.json",
+      "bytes": 60,
+      "sha256": "f5fb0e1f3a8142892ed092efb5955c1c2cc537003a89ad7bbdb9dade7fe8985f"
+    },
+    {
+      "file": "watchos/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "bytes": 66053,
+      "sha256": "a81d7f907d76636150034197dd49dde97ea2e2d251b853af129f62519b1be8c7"
+    },
+    {
+      "file": "watchos/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "bytes": 212,
+      "sha256": "ad44067df7ad75d9c5df51c2609b3b931ffca30a74e6d33d8b780a1e97b20ec0"
+    },
+    {
+      "file": "ios/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "bytes": 208,
+      "sha256": "3c6addf3f20972a12a0c33e6f6fe9e0857a0bdb512dce5d59f4bd007b236c157"
+    },
+    {
+      "file": "app-icon.ico",
+      "bytes": 31597,
+      "sha256": "2485690518a739e3dc2942abc34fa859325aa1b47eb55b816ec55f16f8e86504"
+    },
+    {
+      "file": "app-icon.icns",
+      "bytes": 203784,
+      "sha256": "44762696a227eddb8dff46578a4e1a38fad2133526a0ad0eb165c051f78fa8f4"
+    },
+    {
+      "file": "android/values/app_icon.xml",
+      "bytes": 119,
+      "sha256": "25145934fb63f135520b9ccac60616ade9db14fe8b27f449bc5b0afe33382bbd"
+    },
+    {
+      "file": "android/mipmap-mdpi/ic_launcher.png",
+      "bytes": 1860,
+      "sha256": "e4cdb28eebdc9f7f1bc2f532dc67a6cfd0f3affb0464edca4af631b211c0c236"
+    },
+    {
+      "file": "android/mipmap-mdpi/ic_launcher_foreground.png",
+      "bytes": 3906,
+      "sha256": "4bab2852679d058848315c408dd0100d231269ad100fd70ac7d5b60d70f01af5"
+    },
+    {
+      "file": "android/mipmap-hdpi/ic_launcher.png",
+      "bytes": 3401,
+      "sha256": "d6c45a0841400796746000aaaf2fa2545545a7a70450c5952f3c20993933c883"
+    },
+    {
+      "file": "android/mipmap-hdpi/ic_launcher_foreground.png",
+      "bytes": 6831,
+      "sha256": "b45dc3588d53dd40c6949d52f7ce045add2a6362aea758ea2bd11c35c1bb9a27"
+    },
+    {
+      "file": "android/mipmap-xhdpi/ic_launcher.png",
+      "bytes": 5134,
+      "sha256": "8118ff918e9ff95f4e4130221ad40a57162306521681c0254a2b310330059dcc"
+    },
+    {
+      "file": "android/mipmap-xhdpi/ic_launcher_foreground.png",
+      "bytes": 9509,
+      "sha256": "58f9b441280ab2ba4d9caf8765b1493bd0a4eb78317ecc212ae4f1e0722eaa69"
+    },
+    {
+      "file": "android/mipmap-xxhdpi/ic_launcher.png",
+      "bytes": 8566,
+      "sha256": "8f57cd394c4af1f5b2b4d821a9f7282f73f792547dd8cfcbee58d3f877fc4ad2"
+    },
+    {
+      "file": "android/mipmap-xxhdpi/ic_launcher_foreground.png",
+      "bytes": 15624,
+      "sha256": "dc6b0471f02c0fce22e5467668584e6d413dfbf4509f3403a9922e9b289bd368"
+    },
+    {
+      "file": "android/mipmap-xxxhdpi/ic_launcher.png",
+      "bytes": 11944,
+      "sha256": "b0f95e4cc375232417e2acf82781d4f6e81805101e3c498fefaee38fafc93951"
+    },
+    {
+      "file": "android/mipmap-xxxhdpi/ic_launcher_foreground.png",
+      "bytes": 22037,
+      "sha256": "c1a4402e0cd4954d4ca7f96771187f268018fd4c00ee5987700ed1b1925d832a"
+    }
+  ]
+}

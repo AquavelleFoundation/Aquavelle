@@ -1,0 +1,13 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Aquavelle.Synthetic.Desktop.SyntheticPreviewWindow"
+        Title="Aquavelle Synthetic Preview — Memory only" Width="1280" Height="900" MinWidth="360" MinHeight="480"
+        FontFamily="{DynamicResource AquaUiFontFamily}" FontSize="16" Background="{DynamicResource AquaBackgroundBrush}">
+  <Grid RowDefinitions="Auto,*">
+    <Border Padding="16" Background="{DynamicResource AquaSurfaceBrush}">
+      <TextBlock x:Name="SyntheticBanner" TextWrapping="Wrap"
+                 Text="SYNTHETIC PREVIEW — Memory only. Changes disappear on close. No real profile, database, cloud, keys, file import or export." />
+    </Border>
+    <Grid x:Name="PreviewContent" Grid.Row="1" />
+  </Grid>
+</Window>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Derived from Logo/Aquavelle.svg. Original polygon coordinates and gradients are preserved. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:aapt="http://schemas.android.com/aapt"
+        android:width="108dp"
+        android:height="108dp"
+        android:viewportWidth="1800"
+        android:viewportHeight="1800">
+  <!-- Center the original 1140 x 790 bounds, with room for Android splash/icon masks. -->
+  <group android:translateX="273" android:translateY="233">
+    <path android:name="wingDarkL" android:pathData="M57,417 L469,272 L304,510 Z">
+      <aapt:attr name="android:fillColor">
+        <gradient android:type="linear"
+                  android:startX="360" android:startY="350"
+                  android:endX="95" android:endY="430">
+          <item android:offset="0" android:color="#0A6AC4" />
+          <item android:offset="1" android:color="#013D88" />
+        </gradient>
+      </aapt:attr>
+    </path>
+    <path android:name="wingDarkR" android:pathData="M1197,417 L785,272 L950,510 Z">
+      <aapt:attr name="android:fillColor">
+        <gradient android:type="linear"
+                  android:startX="894" android:startY="350"
+                  android:endX="1159" android:endY="430">
+          <item android:offset="0" android:color="#0A6AC4" />
+          <item android:offset="1" android:color="#013D88" />
+        </gradient>
+      </aapt:attr>
+    </path>
+    <path android:name="cyanWL" android:pathData="M469,272 L524,407 L304,510 Z">
+      <aapt:attr name="android:fillColor">
+        <gradient android:type="linear"
+                  android:startX="455" android:startY="295"
+                  android:endX="345" android:endY="495">
+          <item android:offset="0" android:color="#67E2F1" />
+          <item android:offset="0.5" android:color="#3DD0DF" />
+          <item android:offset="1" android:color="#28C6DC" />
+        </gradient>
+      </aapt:attr>
+    </path>
+    <path android:name="cyanWR" android:pathData="M785,272 L730,407 L950,510 Z">
+      <aapt:attr name="android:fillColor">
+        <gradient android:type="linear"
+                  android:startX="799" android:startY="295"
+                  android:endX="909" android:endY="495">
+          <item android:offset="0" android:color="#67E2F1" />
+          <item android:offset="0.5" android:color="#3DD0DF" />
+          <item android:offset="1" android:color="#28C6DC" />
+        </gradient>
+      </aapt:attr>
+    </path>
+    <path android:name="bodyL" android:pathData="M524,407 L304,510 L578,800 L627,835 Z">
+      <aapt:attr name="android:fillColor">
+        <gradient android:type="linear"
+                  android:startX="430" android:startY="460"
+                  android:endX="545" android:endY="795">
+          <item android:offset="0" android:color="#0458A8" />
+          <item android:offset="1" android:color="#023E82" />
+        </gradient>
+      </aapt:attr>
+    </path>
+    <path android:name="bodyR" android:pathData="M730,407 L950,510 L676,800 L627,835 Z">
+      <aapt:attr name="android:fillColor">
+        <gradient android:type="linear"
+                  android:startX="824" android:startY="460"
+                  android:endX="709" android:endY="795">
+          <item android:offset="0" android:color="#0863BA" />
+          <item android:offset="1" android:color="#02448C" />
+        </gradient>
+      </aapt:attr>
+    </path>
+    <path android:name="tail" android:pathData="M578,800 L627,835 L676,800 L627,1062 Z">
+      <aapt:attr name="android:fillColor">
+        <gradient android:type="linear"
+                  android:startX="627" android:startY="800"
+                  android:endX="627" android:endY="1062">
+          <item android:offset="0" android:color="#034C9B" />
+          <item android:offset="1" android:color="#013B7C" />
+        </gradient>
+      </aapt:attr>
+    </path>
+    <path android:name="peak" android:pathData="M627,333 L524,407 L730,407 Z">
+      <aapt:attr name="android:fillColor">
+        <gradient android:type="linear"
+                  android:startX="627" android:startY="333"
+                  android:endX="627" android:endY="409">
+          <item android:offset="0" android:color="#0CADF6" />
+          <item android:offset="1" android:color="#0596DC" />
+        </gradient>
+      </aapt:attr>
+    </path>
+    <path android:name="cyanC" android:pathData="M524,407 L730,407 L627,835 Z">
+      <aapt:attr name="android:fillColor">
+        <gradient android:type="linear"
+                  android:startX="627" android:startY="407"
+                  android:endX="627" android:endY="835">
+          <item android:offset="0" android:color="#28C7E5" />
+          <item android:offset="0.55" android:color="#52D3DF" />
+          <item android:offset="1" android:color="#48DCEC" />
+        </gradient>
+      </aapt:attr>
+    </path>
+  </group>
+</vector>

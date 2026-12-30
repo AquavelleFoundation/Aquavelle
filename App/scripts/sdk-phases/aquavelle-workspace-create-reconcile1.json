@@ -1,0 +1,23 @@
+{
+  "schema": "innvt.prepared-sdk-phase.v1",
+  "project": "tests/ui/Aquavelle.UI.Tests/Aquavelle.UI.Tests.csproj",
+  "properties": {
+    "Configuration": "Release",
+    "TargetFramework": "net10.0",
+    "AquavelleSyntheticPreviewOutputs": "true"
+  },
+  "steps": [
+    {
+      "kind": "restore"
+    },
+    {
+      "kind": "build"
+    },
+    {
+      "kind": "test",
+      "noBuild": true,
+      "filter": "FullyQualifiedName=Aquavelle.UI.Tests.Features.Workspace.LocalWorkspaceCreateReconciliationTests.KnownSavedButUnadoptedRequiresTheExactReturnedIdAndNeverBecomesUnknown",
+      "logger": "trx;LogFileName=workspace-create-reconcile1.trx"
+    }
+  ]
+}

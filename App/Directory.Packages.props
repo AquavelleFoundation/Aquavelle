@@ -1,0 +1,98 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- Enforces transitive CVE pinning across all projects (CVE-2026-63569 & CVE-2026-128145) -->
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+    <_AquavelleFrameworkRoot Condition="'$(InnvtFrameworkRoot)' != ''">$(InnvtFrameworkRoot)</_AquavelleFrameworkRoot>
+    <_AquavelleFrameworkRoot Condition="'$(_AquavelleFrameworkRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../../Framework'))</_AquavelleFrameworkRoot>
+    <_AquavelleUseLocalFrameworkPackages Condition="'$(InnvtFrameworkMode)' == 'LocalSource' And Exists('$(_AquavelleFrameworkRoot)/eng/Packages.props')">true</_AquavelleUseLocalFrameworkPackages>
+  </PropertyGroup>
+
+  <Import Project="$(_AquavelleFrameworkRoot)/eng/Packages.props"
+          Condition="'$(_AquavelleUseLocalFrameworkPackages)' == 'true'" />
+
+  <!-- Standalone version catalog for OpenSource and OfficialPackage modes (zero sibling Framework dependency) -->
+  <ItemGroup Condition="'$(_AquavelleUseLocalFrameworkPackages)' != 'true'">
+    <PackageVersion Include="Innvt.Framework.Contracts" Version="0.1.0-alpha.1" />
+    <PackageVersion Include="Innvt.Framework.Contracts.Crypto" Version="0.1.0-alpha.1" />
+    <PackageVersion Include="Innvt.Framework.Contracts.Avalonia" Version="0.1.0-alpha.1" />
+    <PackageVersion Include="Innvt.Framework.Abstractions" Version="0.1.0-alpha.1" />
+    <PackageVersion Include="Innvt.Framework.Core" Version="0.1.0-alpha.1" />
+    <PackageVersion Include="Innvt.Framework.AI.Abstractions" Version="0.1.0-alpha.1" />
+    <PackageVersion Include="Innvt.Framework.AI.Ava" Version="0.1.0-alpha.1" />
+    <PackageVersion Include="Innvt.Framework.Design" Version="0.1.0-alpha.1" />
+    <PackageVersion Include="Innvt.Framework.Avalonia" Version="0.1.0-alpha.1" />
+    <PackageVersion Include="Innvt.Framework.Avalonia.Desktop" Version="0.1.0-alpha.1" />
+    <PackageVersion Include="Innvt.Framework.Modules.Chat" Version="0.1.0-alpha.1" />
+    <PackageVersion Include="Innvt.Framework.Modules.Calendar" Version="0.1.0-alpha.1" />
+    <PackageVersion Include="Innvt.Framework.Profile.Desktop" Version="0.1.0-alpha.1" />
+    <PackageVersion Include="Innvt.Framework.Platform.Android" Version="0.1.0-alpha.1" />
+    <PackageVersion Include="Innvt.Framework.Platform.iOS" Version="0.1.0-alpha.1" />
+    <PackageVersion Include="BouncyCastle.Cryptography" Version="2.7.0" />
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageVersion Include="Avalonia" Version="12.1.4" />
+    <PackageVersion Include="Avalonia.Skia" Version="12.1.4" />
+    <PackageVersion Include="Avalonia.HarfBuzz" Version="12.1.4" />
+    <PackageVersion Include="Avalonia.Desktop" Version="12.1.4" />
+    <PackageVersion Include="Avalonia.Android" Version="12.1.4" />
+    <PackageVersion Include="Avalonia.iOS" Version="12.1.4" />
+    <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.1.4" />
+    <PackageVersion Include="Avalonia.Fonts.Inter" Version="12.1.4" />
+    <PackageVersion Include="Avalonia.Headless" Version="12.1.4" />
+    <PackageVersion Include="Avalonia.Headless.XUnit" Version="12.1.4" />
+    <PackageVersion Include="SkiaSharp" Version="[4.153.1]" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.Android" Version="[4.153.1]" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.iOS" Version="[4.153.1]" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.Linux" Version="[4.153.1]" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.Win32" Version="[4.153.1]" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.macOS" Version="[4.153.1]" />
+    <PackageVersion Include="HarfBuzzSharp" Version="[14.2.1.301]" />
+    <PackageVersion Include="HarfBuzzSharp.NativeAssets.Android" Version="[14.2.1.301]" />
+    <PackageVersion Include="HarfBuzzSharp.NativeAssets.iOS" Version="[14.2.1.301]" />
+    <PackageVersion Include="HarfBuzzSharp.NativeAssets.Linux" Version="[14.2.1.301]" />
+    <PackageVersion Include="HarfBuzzSharp.NativeAssets.Win32" Version="[14.2.1.301]" />
+    <PackageVersion Include="HarfBuzzSharp.NativeAssets.macOS" Version="[14.2.1.301]" />
+    <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Logging" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite.Core" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Data.Sqlite.Core" Version="10.0.16" />
+    <PackageVersion Include="SQLitePCLRaw.core" Version="[3.0.6-innvt.owned2]" />
+    <PackageVersion Include="SQLitePCLRaw.provider.dynamic_cdecl" Version="3.0.5" />
+    <PackageVersion Include="SQLitePCLRaw.provider.internal" Version="3.0.5" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
+    <PackageVersion Include="coverlet.collector" Version="10.1.0" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.v3" Version="3.2.2" />
+    <PackageVersion Include="xunit.v3.mtp-off" Version="3.2.2" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+    <PackageVersion Include="FluentAvaloniaUI" Version="3.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Patched desktop dependency, preserving the readiness security decision. -->
+    <PackageVersion Include="Tmds.DBus.Protocol" Version="0.94.1" />
+    <PackageVersion Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.23.0" />
+    <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
+    <PackageVersion Include="Xamarin.AndroidX.Media3.ExoPlayer" Version="1.11.1" />
+    <PackageVersion Include="Xamarin.AndroidX.Media3.Ui" Version="1.11.1" />
+    <PackageVersion Include="Xamarin.AndroidX.Media3.ExoPlayer.Hls" Version="1.11.1" />
+    <PackageVersion Include="Xamarin.AndroidX.Lifecycle.Process" Version="2.11.0.1" />
+    <PackageVersion Include="Xamarin.AndroidX.Lifecycle.ViewModelSavedState" Version="2.11.0.1" />
+    <PackageVersion Include="Microsoft.Web.WebView2" Version="1.0.4258.31" />
+    <!-- Product SQLCipher declarations stay here; shared rendering versions come from Framework. -->
+    <PackageVersion Include="SQLitePCLRaw.bundle_e_sqlcipher" Version="2.1.11" />
+    <PackageVersion Include="SQLitePCLRaw.provider.sqlcipher" Version="2.1.11" />
+    <PackageVersion Include="SQLitePCLRaw.lib.e_sqlcipher.android" Version="2.1.11" />
+    <PackageVersion Include="Xamarin.AndroidX.Core.SplashScreen" Version="1.0.1.15" />
+  </ItemGroup>
+
+  <!-- Explicit CVE Remediation Floor when LocalSource imports Framework Packages.props -->
+  <ItemGroup Condition="'$(_AquavelleUseLocalFrameworkPackages)' == 'true'">
+    <PackageVersion Update="BouncyCastle.Cryptography" Version="2.7.0" />
+    <PackageVersion Update="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+  </ItemGroup>
+</Project>

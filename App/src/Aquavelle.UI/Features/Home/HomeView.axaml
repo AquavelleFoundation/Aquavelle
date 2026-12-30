@@ -1,0 +1,82 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:innvt="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:content="using:Aquavelle.UI.Features.Content" xmlns:connected="using:Aquavelle.UI.Features.Connected" xmlns:vm="using:Aquavelle.UI.Features.Home" xmlns:mark="using:Aquavelle.Presentation.Companion" xmlns:controls="using:Aquavelle.Presentation.Controls"
+             x:Class="Aquavelle.UI.Features.Home.HomeView" x:DataType="vm:HomeViewModel">
+  <StackPanel Spacing="14">
+    <!-- Unified Constitution v3 Page Header -->
+    <Grid x:Name="HeaderGrid" ColumnDefinitions="*,Auto" RowDefinitions="Auto" ColumnSpacing="12" RowSpacing="4">
+      <StackPanel x:Name="HeaderTitleGroup" Grid.Row="0" Grid.Column="0" Spacing="2">
+        <TextBlock Classes="micro" Foreground="{DynamicResource AquaAccentBrush}" Text="CLEAR WATER · NATURE &amp; AQUACULTURE" TextWrapping="Wrap" />
+        <TextBlock Classes="page-title" Text="Morning Stream" TextWrapping="Wrap" />
+      </StackPanel>
+      <TextBlock x:Name="HeaderScopeMeta" Grid.Row="0" Grid.Column="1" Classes="caption" VerticalAlignment="Bottom" Text="All World Languages · Local Ready" TextWrapping="Wrap" />
+    </Grid>
+
+    <!-- Featured Field Research Spatial Glass Card -->
+    <Border Classes="aqua-spatial-card" Padding="20">
+      <StackPanel Spacing="10">
+        <TextBlock Classes="micro" Foreground="{DynamicResource AquaAccentBrush}" Text="FEATURED FIELD RESEARCH" />
+        <TextBlock Text="Closed-Loop Recirculating Aquaponics for Native Freshwater Ecosystems" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <TextBlock Classes="secondary" FontSize="13" MaxWidth="720" HorizontalAlignment="Left"
+                   Text="New biological filtration methods cut water exchange by 92% while thriving alongside native aquatic flora — curated from peer-reviewed aquaculture journals." TextWrapping="Wrap" />
+        <WrapPanel ItemSpacing="8" LineSpacing="8" Margin="0,4,0,0" VerticalAlignment="Center">
+          <Button x:Name="ReadGuideAction" Classes="primary aqua-compact-btn" CornerRadius="8" AutomationProperties.Name="Read Guide" ToolTip.Tip="Open Field Research Guide in Atlas">
+            <TextBlock Text="Read Guide" Foreground="{DynamicResource InnvtOnAccentBrush}" VerticalAlignment="Center" />
+          </Button>
+          <Button x:Name="SaveToAtlasAction" Classes="subtle aqua-compact-btn" CornerRadius="8" AutomationProperties.Name="Save to Atlas" ToolTip.Tip="Open Atlas Encyclopedia">
+            <TextBlock Text="Save to Atlas" VerticalAlignment="Center" />
+          </Button>
+          <Button x:Name="OpenAssistantAction" Classes="subtle aqua-compact-btn" CornerRadius="8" AutomationProperties.Name="{DynamicResource Text.ui.open.aquavelle}" ToolTip.Tip="{DynamicResource Text.ui.aquavelle}">
+            <TextBlock Text="Ask Ava" VerticalAlignment="Center" />
+          </Button>
+          <Button x:Name="OpenProfileAction" Classes="subtle icon-only" AutomationProperties.Name="{DynamicResource Text.ui.edit.your.profile}" ToolTip.Tip="{DynamicResource Text.ui.edit.your.profile}">
+            <controls:IconView IconId="profile" />
+          </Button>
+          <Button x:Name="OpenAppearanceAction" Classes="subtle icon-only" AutomationProperties.Name="{DynamicResource Text.ui.adjust.appearance}" ToolTip.Tip="{DynamicResource Text.ui.adjust.appearance}">
+            <controls:IconView IconId="appearance" />
+          </Button>
+          <Button x:Name="RetryInitializationAction" Classes="subtle icon-only" IsVisible="{Binding Profile.HasError}" AutomationProperties.Name="{DynamicResource Text.ui.try.opening.again}" ToolTip.Tip="{DynamicResource Text.ui.try.opening.again}">
+            <controls:IconView IconId="refresh" />
+          </Button>
+        </WrapPanel>
+      </StackPanel>
+    </Border>
+
+    <!-- Focused 3-Column Bento Row (Bloom, Haven, Grove) -->
+    <Grid x:Name="BentoGrid" ColumnDefinitions="*,*,*" RowDefinitions="Auto" ColumnSpacing="12" RowSpacing="12">
+      <Button x:Name="BloomCard" Grid.Row="0" Grid.Column="0" Classes="aqua-spatial-card-btn" AutomationProperties.Name="Open Bloom Showcase — Planted River Biotope">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="micro" Foreground="{DynamicResource AquaAccentBrush}" Text="BLOOM" />
+          <TextBlock FontSize="14" FontWeight="SemiBold" Text="Planted River Biotope" TextWrapping="Wrap" />
+          <TextBlock Classes="caption" Text="Step-by-step natural substrate build &amp; lighting spectrum notes." TextWrapping="Wrap" />
+        </StackPanel>
+      </Button>
+
+      <Button x:Name="HavenCard" Grid.Row="0" Grid.Column="1" Classes="aqua-spatial-card-btn" AutomationProperties.Name="Open Nature Havens — Silent Valley Sanctuary">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="micro" Foreground="{DynamicResource AquaAccentBrush}" Text="HAVEN" />
+          <TextBlock FontSize="14" FontWeight="SemiBold" Text="Silent Valley Sanctuary" TextWrapping="Wrap" />
+          <TextBlock Classes="caption" Text="Ethical open-habitat wetland retreat · Verified zero-captivity." TextWrapping="Wrap" />
+        </StackPanel>
+      </Button>
+
+      <Button x:Name="GroveCard" Grid.Row="0" Grid.Column="2" Classes="aqua-spatial-card-btn" AutomationProperties.Name="Open Grove — Monsoon Pond Prep">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="micro" Foreground="{DynamicResource AquaAccentBrush}" Text="GROVE" />
+          <TextBlock FontSize="14" FontWeight="SemiBold" Text="Monsoon Pond Prep" TextWrapping="Wrap" />
+          <TextBlock Classes="caption" Text="38 growers sharing pH stabilization &amp; oxygen tips today." TextWrapping="Wrap" />
+        </StackPanel>
+      </Button>
+    </Grid>
+
+    <Panel IsVisible="{Binding HasStream}">
+      <connected:ConnectedContextHost x:Name="OriginalStreamHost" Feature="{Binding Stream}"><connected:ConnectedContextHost.View><content:DocumentsView x:Name="OriginalStreamView" DataContext="{Binding Stream}" /></connected:ConnectedContextHost.View></connected:ConnectedContextHost>
+    </Panel>
+
+    <StackPanel Spacing="4">
+      <Border IsVisible="{Binding Profile.IsInitializing}"><ProgressBar Classes="innvt-loading-progress" Height="3" /></Border>
+      <innvt:LiveTextBlock Classes="caption" Text="{Binding Profile.StatusMessage}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+      <controls:ResourceTextBlock Classes="caption" Value="{Binding Profile.Version}" Template="{DynamicResource Text.ui.version.0}" OriginalTemplate="{DynamicResource OriginalText.ui.version.0}" FormattingCulture="{DynamicResource AquavelleFormattingCulture}" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

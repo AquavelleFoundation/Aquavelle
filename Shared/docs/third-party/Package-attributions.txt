@@ -1,0 +1,331 @@
+Aquavelle client package attributions
+
+This inventory records the54 packages in the actual restored Desktop graph.
+Package presence is distinct from shipped runtime assets; mobile/player/runtime
+reconciliation remains pending. Upstream terms and copyrights remain unchanged.
+The separate full licence/notice files supply the applicable terms.
+
+Avalonia.Angle.Windows.Natives/2.1.25547.20250602
+Copyright 2013-2025 © The AvaloniaUI Project
+Declared licence: LICENSE
+Package source: https://www.nuget.org/packages/Avalonia.Angle.Windows.Natives/2.1.25547.20250602
+Retained terms: ANGLE-2.1.25547.20250602-BSD.txt
+
+Avalonia.BuildServices/11.3.2
+Copyright 2023-2025 © The AvaloniaUI Project
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Avalonia.BuildServices/11.3.2
+Retained terms: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Desktop/11.3.12
+Copyright 2013-2026 © The AvaloniaUI Project
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Avalonia.Desktop/11.3.12
+Retained terms: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Fonts.Inter/11.3.12
+Copyright 2013-2026 © The AvaloniaUI Project
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Avalonia.Fonts.Inter/11.3.12
+Retained terms: Avalonia-11.3.12-MIT.txt, Inter-OFL-1.1.txt
+
+Avalonia.FreeDesktop/11.3.12
+Copyright 2013-2026 © The AvaloniaUI Project
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Avalonia.FreeDesktop/11.3.12
+Retained terms: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Native/11.3.12
+Copyright 2013-2026 © The AvaloniaUI Project
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Avalonia.Native/11.3.12
+Retained terms: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Remote.Protocol/11.3.12
+Copyright 2013-2026 © The AvaloniaUI Project
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Avalonia.Remote.Protocol/11.3.12
+Retained terms: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Skia/11.3.12
+Copyright 2013-2026 © The AvaloniaUI Project
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Avalonia.Skia/11.3.12
+Retained terms: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Themes.Fluent/11.3.12
+Copyright 2013-2026 © The AvaloniaUI Project
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Avalonia.Themes.Fluent/11.3.12
+Retained terms: Avalonia-11.3.12-MIT.txt
+
+Avalonia.Win32/11.3.12
+Copyright 2013-2026 © The AvaloniaUI Project
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Avalonia.Win32/11.3.12
+Retained terms: Avalonia-11.3.12-MIT.txt
+
+Avalonia.X11/11.3.12
+Copyright 2013-2026 © The AvaloniaUI Project
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Avalonia.X11/11.3.12
+Retained terms: Avalonia-11.3.12-MIT.txt
+
+Avalonia/11.3.12
+Copyright 2013-2026 © The AvaloniaUI Project
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Avalonia/11.3.12
+Retained terms: Avalonia-11.3.12-MIT.txt
+
+CommunityToolkit.Mvvm/8.4.0
+(c) .NET Foundation and Contributors. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/CommunityToolkit.Mvvm/8.4.0
+Retained terms: CommunityToolkit-8.4.0-MIT.txt, CommunityToolkit-8.4.0-THIRD-PARTY-NOTICES.txt
+
+HarfBuzzSharp.NativeAssets.Linux/8.3.1.1
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/HarfBuzzSharp.NativeAssets.Linux/8.3.1.1
+Retained terms: Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+HarfBuzzSharp.NativeAssets.WebAssembly/8.3.1.1
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/HarfBuzzSharp.NativeAssets.WebAssembly/8.3.1.1
+Retained terms: Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+HarfBuzzSharp.NativeAssets.Win32/8.3.1.1
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/HarfBuzzSharp.NativeAssets.Win32/8.3.1.1
+Retained terms: Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+HarfBuzzSharp.NativeAssets.macOS/8.3.1.1
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/HarfBuzzSharp.NativeAssets.macOS/8.3.1.1
+Retained terms: Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+HarfBuzzSharp/8.3.1.1
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/HarfBuzzSharp/8.3.1.1
+Retained terms: SkiaSharp-MIT.txt
+
+MicroCom.Runtime/0.11.0
+Copyright 2021 © Nikita Tsukanov
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/MicroCom.Runtime/0.11.0
+Retained terms: MicroCom-0.11-MIT.txt
+
+Microsoft.Bcl.Cryptography/10.0.2
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.Bcl.Cryptography/10.0.2
+Retained terms: DotNet-10.0.401-MIT.txt, DotNet-Bcl-Cryptography-10.0.2-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Data.Sqlite.Core/9.0.3
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.Data.Sqlite.Core/9.0.3
+Retained terms: EFCore-9.0.3-MIT.txt
+
+Microsoft.EntityFrameworkCore.Abstractions/9.0.3
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Abstractions/9.0.3
+Retained terms: EFCore-9.0.3-MIT.txt
+
+Microsoft.EntityFrameworkCore.Analyzers/9.0.3
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Analyzers/9.0.3
+Retained terms: EFCore-9.0.3-MIT.txt
+
+Microsoft.EntityFrameworkCore.Relational/9.0.3
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Relational/9.0.3
+Retained terms: EFCore-9.0.3-MIT.txt
+
+Microsoft.EntityFrameworkCore.Sqlite.Core/9.0.3
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.Sqlite.Core/9.0.3
+Retained terms: EFCore-9.0.3-MIT.txt
+
+Microsoft.EntityFrameworkCore/9.0.3
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.EntityFrameworkCore/9.0.3
+Retained terms: EFCore-9.0.3-MIT.txt
+
+Microsoft.Extensions.Caching.Abstractions/9.0.3
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.Extensions.Caching.Abstractions/9.0.3
+Retained terms: DotNet-Extensions-9.0.3-MIT.txt, DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.Caching.Memory/9.0.3
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.Extensions.Caching.Memory/9.0.3
+Retained terms: DotNet-Extensions-9.0.3-MIT.txt, DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.Configuration.Abstractions/9.0.3
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.Extensions.Configuration.Abstractions/9.0.3
+Retained terms: DotNet-Extensions-9.0.3-MIT.txt, DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.DependencyInjection.Abstractions/9.0.3
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection.Abstractions/9.0.3
+Retained terms: DotNet-Extensions-9.0.3-MIT.txt, DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.DependencyInjection/9.0.3
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection/9.0.3
+Retained terms: DotNet-Extensions-9.0.3-MIT.txt, DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.DependencyModel/9.0.3
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.Extensions.DependencyModel/9.0.3
+Retained terms: DotNet-Extensions-9.0.3-MIT.txt, DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.Logging.Abstractions/9.0.3
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.Extensions.Logging.Abstractions/9.0.3
+Retained terms: DotNet-Extensions-9.0.3-MIT.txt, DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.Logging.Debug/9.0.3
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.Extensions.Logging.Debug/9.0.3
+Retained terms: DotNet-Extensions-9.0.3-MIT.txt, DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.Logging/9.0.3
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.Extensions.Logging/9.0.3
+Retained terms: DotNet-Extensions-9.0.3-MIT.txt, DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.Options/9.0.3
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.Extensions.Options/9.0.3
+Retained terms: DotNet-Extensions-9.0.3-MIT.txt, DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt
+
+Microsoft.Extensions.Primitives/9.0.3
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.Extensions.Primitives/9.0.3
+Retained terms: DotNet-Extensions-9.0.3-MIT.txt, DotNet-Extensions-9.0.3-THIRD-PARTY-NOTICES.txt
+
+Microsoft.IdentityModel.Abstractions/8.23.0
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.IdentityModel.Abstractions/8.23.0
+Retained terms: IdentityModel-8.23-MIT.txt
+
+Microsoft.IdentityModel.JsonWebTokens/8.23.0
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.IdentityModel.JsonWebTokens/8.23.0
+Retained terms: IdentityModel-8.23-MIT.txt
+
+Microsoft.IdentityModel.Logging/8.23.0
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.IdentityModel.Logging/8.23.0
+Retained terms: IdentityModel-8.23-MIT.txt
+
+Microsoft.IdentityModel.Protocols.OpenIdConnect/8.23.0
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.IdentityModel.Protocols.OpenIdConnect/8.23.0
+Retained terms: IdentityModel-8.23-MIT.txt
+
+Microsoft.IdentityModel.Protocols/8.23.0
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.IdentityModel.Protocols/8.23.0
+Retained terms: IdentityModel-8.23-MIT.txt
+
+Microsoft.IdentityModel.Tokens/8.23.0
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Microsoft.IdentityModel.Tokens/8.23.0
+Retained terms: IdentityModel-8.23-MIT.txt
+
+SQLitePCLRaw.bundle_e_sqlcipher/2.1.11
+Copyright 2014-2024 SourceGear, LLC
+Declared licence: Apache-2.0
+Package source: https://www.nuget.org/packages/SQLitePCLRaw.bundle_e_sqlcipher/2.1.11
+Retained terms: SQLitePCLRaw-2.1.11-Apache-2.0.txt
+
+SQLitePCLRaw.core/2.1.11
+Copyright 2014-2024 SourceGear, LLC
+Declared licence: Apache-2.0
+Package source: https://www.nuget.org/packages/SQLitePCLRaw.core/2.1.11
+Retained terms: SQLitePCLRaw-2.1.11-Apache-2.0.txt
+
+SQLitePCLRaw.lib.e_sqlcipher/2.1.11
+Copyright 2014-2024 SourceGear, LLC
+Declared licence: Apache-2.0
+Package source: https://www.nuget.org/packages/SQLitePCLRaw.lib.e_sqlcipher/2.1.11
+Retained terms: LibTomCrypt-license.txt, SQLCipher-4.5.2-BSD-3-Clause.txt, SQLite-public-domain.txt, SQLitePCLRaw-2.1.11-Apache-2.0.txt
+
+SQLitePCLRaw.provider.e_sqlcipher/2.1.11
+Copyright 2014-2024 SourceGear, LLC
+Declared licence: Apache-2.0
+Package source: https://www.nuget.org/packages/SQLitePCLRaw.provider.e_sqlcipher/2.1.11
+Retained terms: SQLitePCLRaw-2.1.11-Apache-2.0.txt
+
+SkiaSharp.NativeAssets.Linux/2.88.9
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/SkiaSharp.NativeAssets.Linux/2.88.9
+Retained terms: Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+SkiaSharp.NativeAssets.WebAssembly/2.88.9
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/SkiaSharp.NativeAssets.WebAssembly/2.88.9
+Retained terms: Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+SkiaSharp.NativeAssets.Win32/2.88.9
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/SkiaSharp.NativeAssets.Win32/2.88.9
+Retained terms: Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+SkiaSharp.NativeAssets.macOS/2.88.9
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/SkiaSharp.NativeAssets.macOS/2.88.9
+Retained terms: Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+SkiaSharp/2.88.9
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/SkiaSharp/2.88.9
+Retained terms: Skia-native-2.88.9-THIRD-PARTY-NOTICES.txt, SkiaSharp-MIT.txt
+
+System.IdentityModel.Tokens.Jwt/8.23.0
+© Microsoft Corporation. All rights reserved.
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/System.IdentityModel.Tokens.Jwt/8.23.0
+Retained terms: IdentityModel-8.23-MIT.txt
+
+Tmds.DBus.Protocol/0.21.3
+Tom Deseyn
+Declared licence: MIT
+Package source: https://www.nuget.org/packages/Tmds.DBus.Protocol/0.21.3
+Retained terms: Tmds-0.21.3-MIT.txt
+

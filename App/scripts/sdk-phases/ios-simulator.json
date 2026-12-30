@@ -1,0 +1,23 @@
+{
+  "schema": "innvt.prepared-sdk-phase.v1",
+  "project": "src/Aquavelle.Platform.iOS/Aquavelle.Platform.iOS.csproj",
+  "properties": {
+    "Configuration": "Release",
+    "TargetFramework": "net10.0-ios",
+    "RuntimeIdentifier": "iossimulator-arm64",
+    "AquavelleBuildMobile": "true",
+    "TreatWarningsAsErrors": "true"
+  },
+  "steps": [
+    {
+      "kind": "workload-restore",
+      "skipManifestUpdate": true
+    },
+    {
+      "kind": "restore"
+    },
+    {
+      "kind": "build"
+    }
+  ]
+}

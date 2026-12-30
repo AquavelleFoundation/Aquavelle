@@ -1,0 +1,61 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AquavelleWindowsMedia Condition="$([MSBuild]::IsOSPlatform('Windows')) Or $([System.String]::Copy('$(RuntimeIdentifier)').StartsWith('win-'))">true</AquavelleWindowsMedia>
+    <TargetFramework Condition="'$(AquavelleWindowsMedia)' == 'true'">net10.0-windows</TargetFramework>
+    <UseWindowsForms Condition="'$(AquavelleWindowsMedia)' == 'true'">true</UseWindowsForms>
+    <EnableWindowsTargeting Condition="'$(AquavelleWindowsMedia)' == 'true'">true</EnableWindowsTargeting>
+    <RootNamespace>Aquavelle.Platform.Desktop</RootNamespace>
+    <InnvtApplicationDisplayName>Aquavelle</InnvtApplicationDisplayName>
+    <InnvtEnforceAppIdentity>true</InnvtEnforceAppIdentity>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationIcon>../../../Shared/design/brand/app-icons/app-icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Tmds.DBus.Protocol" />
+    <PackageReference Include="Microsoft.Web.WebView2" Condition="'$(AquavelleWindowsMedia)' == 'true'" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(AquavelleWindowsMedia)' == 'true'">
+    <Using Remove="System.Drawing" />
+    <Using Remove="System.Windows.Forms" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Aquavelle.Infrastructure.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Aquavelle.UI\Aquavelle.UI.csproj" />
+    <ProjectReference Include="..\Aquavelle.Infrastructure\Aquavelle.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(InnvtFrameworkMode)' != 'LocalSource'">
+    <PackageReference Include="Innvt.Framework.Contracts" />
+    <PackageReference Include="Innvt.Framework.Contracts.Avalonia" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(InnvtFrameworkMode)' == 'OfficialPackage'">
+    <PackageReference Include="Innvt.Framework.Avalonia.Desktop" />
+    <PackageReference Include="Innvt.Framework.Profile.Desktop" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(InnvtFrameworkMode)' == 'LocalSource'">
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Avalonia.Desktop/Innvt.Framework.Avalonia.Desktop.csproj" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Profile.Desktop/Innvt.Framework.Profile.Desktop.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../Shared/design/brand/app-icons/app-icon.icns"
+          Link="aquavelle.icns" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="AquavelleUseWinFormsWebView2"
+          BeforeTargets="ResolveAssemblyReferences"
+          Condition="'$(AquavelleWindowsMedia)' == 'true'">
+    <!-- The pinned WebView2 package adds both UI adapters; this head uses only WinForms. -->
+    <ItemGroup>
+      <Reference Remove="@(Reference->WithMetadataValue('Filename', 'Microsoft.Web.WebView2.Wpf'))" />
+    </ItemGroup>
+  </Target>
+  <PropertyGroup Condition="'$(AquavelleWindowsMedia)' != 'true' And $([MSBuild]::IsOSPlatform('OSX'))">
+    <InnvtStageProfileDarwinNative>true</InnvtStageProfileDarwinNative>
+  </PropertyGroup>
+  <Import Project="$(InnvtFrameworkRoot)/eng/Profile.Native.targets"
+          Condition="'$(InnvtFrameworkMode)' == 'LocalSource' And Exists('$(InnvtFrameworkRoot)/eng/Profile.Native.targets')" />
+</Project>

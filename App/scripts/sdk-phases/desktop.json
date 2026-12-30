@@ -1,0 +1,16 @@
+{
+  "schema": "innvt.prepared-sdk-phase.v1",
+  "project": "src/Aquavelle.Platform.Desktop/Aquavelle.Platform.Desktop.csproj",
+  "properties": {
+    "Configuration": "Release",
+    "TreatWarningsAsErrors": "true"
+  },
+  "steps": [
+    {
+      "kind": "restore"
+    },
+    {
+      "kind": "build"
+    }
+  ]
+}
