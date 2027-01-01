@@ -1,64 +1,66 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:shared="using:Aquavelle.Presentation.Controls" xmlns:innvt="using:Innvt.Framework.Avalonia.Controls" xmlns:vm="using:Aquavelle.UI.Shell" FontFamily="{DynamicResource AquaUiFontFamily}" Background="Transparent" x:Class="Aquavelle.UI.Views.MainView" x:DataType="vm:MainViewModel">
  <Grid Classes.compact-touch="{Binding IsSpatialCompact}">
-  <innvt:InnvtSpatialShell x:Name="SpatialShell"
-                           IsVisible="{Binding IsWorkspaceShellVisible}"
-                           AppName="Aquavelle"
-                           AppIconId="droplet"
-                           ActiveNavId="{Binding ActiveSpatialNavId, Mode=OneWay}"
-                           ActiveSectionTitle="{Binding ActiveSpatialSectionTitle, Mode=OneWay}"
-                           SearchPlaceholder="Search species, aquaculture research, or havens…"
-                           SearchCommand="{Binding OpenSearchCommand}"
-                           PrimaryNavHeader="WORKSPACE"
-                           PrimaryNavItems="{Binding SpatialPrimaryNavItems}"
-                           CollectionsTitle="DISCOVER"
-                           CollectionItems="{Binding SpatialCollectionItems}"
-                           AskAvaLabel="Ask Ava"
-                           AskAvaBadge="50/50"
-                           AskAvaCommand="{Binding OpenAskAvaCommand}"
-                           IsAskAvaActive="{Binding IsSpatialAskAvaActive, Mode=OneWay}"
-                           SettingsLabel="Settings"
-                           SettingsCommand="{Binding OpenSettingsCommand}"
-                           IsSettingsActive="{Binding IsSpatialSettingsActive, Mode=OneWay}"
-                           WorkspaceName="{Binding WorkspaceDisplayName}"
-                           WorkspaceStatus="{Binding WorkspaceStatusSummary}"
-                           WorkspaceInitials="{Binding WorkspaceInitials}"
-                           WorkspaceCommand="{Binding OpenWorkspaceCommand}"
-                           IsSolid="{Binding Appearance.EffectiveSolid}">
-   <innvt:InnvtSpatialShell.TopActions>
-    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-     <Button x:Name="TopAccountModeButton"
-             Classes="subtle aqua-compact-btn"
-             IsVisible="{Binding !IsSpatialCompact}"
-             Command="{Binding ToggleAccountModeCommand}"
-             ToolTip.Tip="Switch Member or Vendor View"
-             AutomationProperties.Name="Switch account mode">
-      <TextBlock Text="{Binding AccountModeSummary}" VerticalAlignment="Center" />
-     </Button>
-     <Button x:Name="TopThemeToggleButton"
-             Classes="subtle icon-only"
-             Padding="0"
-             Command="{Binding ToggleThemeCommand}"
-             ToolTip.Tip="Toggle Light and Dark Glass"
-             AutomationProperties.Name="Toggle light and dark theme">
-      <innvt:IconView IconId="{Binding ThemeToggleIconId}" IconSize="15" Foreground="{DynamicResource InnvtTextBrush}" IsDecorative="True" HorizontalAlignment="Center" VerticalAlignment="Center" />
-     </Button>
-     <Button x:Name="TopShareButton"
-             Classes="primary aqua-compact-btn"
-             Command="{Binding OpenShareCommand}"
-             AutomationProperties.Name="Share field note">
+  <ContentControl x:Name="StartupGateHostSlot" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+   <Grid x:Name="WorkspaceLayerRoot">
+    <innvt:InnvtSpatialShell x:Name="SpatialShell"
+                             IsVisible="{Binding IsWorkspaceShellVisible}"
+                             AppName="Aquavelle"
+                             AppIconId="droplet"
+                             ActiveNavId="{Binding ActiveSpatialNavId, Mode=OneWay}"
+                             ActiveSectionTitle="{Binding ActiveSpatialSectionTitle, Mode=OneWay}"
+                             SearchPlaceholder="Search species, aquaculture research, or havens…"
+                             SearchCommand="{Binding OpenSearchCommand}"
+                             PrimaryNavHeader="WORKSPACE"
+                             PrimaryNavItems="{Binding SpatialPrimaryNavItems}"
+                             CollectionsTitle="DISCOVER"
+                             CollectionItems="{Binding SpatialCollectionItems}"
+                             AskAvaLabel="Ask Ava"
+                             AskAvaBadge="50/50"
+                             AskAvaCommand="{Binding OpenAskAvaCommand}"
+                             IsAskAvaActive="{Binding IsSpatialAskAvaActive, Mode=OneWay}"
+                             SettingsLabel="Settings"
+                             SettingsCommand="{Binding OpenSettingsCommand}"
+                             IsSettingsActive="{Binding IsSpatialSettingsActive, Mode=OneWay}"
+                             WorkspaceName="{Binding WorkspaceDisplayName}"
+                             WorkspaceStatus="{Binding WorkspaceStatusSummary}"
+                             WorkspaceInitials="{Binding WorkspaceInitials}"
+                             WorkspaceCommand="{Binding OpenWorkspaceCommand}"
+                             IsSolid="{Binding Appearance.EffectiveSolid}">
+     <innvt:InnvtSpatialShell.TopActions>
       <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-       <innvt:IconView IconId="plus" IconSize="14" IsDecorative="True" Foreground="{DynamicResource InnvtOnAccentBrush}" VerticalAlignment="Center" />
-       <TextBlock Text="Share" Foreground="{DynamicResource InnvtOnAccentBrush}" VerticalAlignment="Center" />
+       <Button x:Name="TopAccountModeButton"
+               Classes="subtle aqua-compact-btn"
+               IsVisible="{Binding !IsSpatialCompact}"
+               Command="{Binding ToggleAccountModeCommand}"
+               ToolTip.Tip="Switch Member or Vendor View"
+               AutomationProperties.Name="Switch account mode">
+        <TextBlock Text="{Binding AccountModeSummary}" VerticalAlignment="Center" />
+       </Button>
+       <Button x:Name="TopThemeToggleButton"
+               Classes="subtle icon-only"
+               Padding="0"
+               Command="{Binding ToggleThemeCommand}"
+               ToolTip.Tip="Toggle Light and Dark Glass"
+               AutomationProperties.Name="Toggle light and dark theme">
+        <innvt:IconView IconId="{Binding ThemeToggleIconId}" IconSize="15" Foreground="{DynamicResource InnvtTextBrush}" IsDecorative="True" HorizontalAlignment="Center" VerticalAlignment="Center" />
+       </Button>
+       <Button x:Name="TopShareButton"
+               Classes="primary aqua-compact-btn"
+               Command="{Binding OpenShareCommand}"
+               AutomationProperties.Name="Share field note">
+        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+         <innvt:IconView IconId="plus" IconSize="14" IsDecorative="True" Foreground="{DynamicResource InnvtOnAccentBrush}" VerticalAlignment="Center" />
+         <TextBlock Text="Share" Foreground="{DynamicResource InnvtOnAccentBrush}" VerticalAlignment="Center" />
+        </StackPanel>
+       </Button>
       </StackPanel>
-     </Button>
-    </StackPanel>
-   </innvt:InnvtSpatialShell.TopActions>
-   <shared:WorkspaceShell x:Name="Workspace" DataContext="{x:Null}" SuppressOuterChrome="True" />
-  </innvt:InnvtSpatialShell>
-  <innvt:ExplicitTemplatePresenter x:Name="WelcomePresenter" IsVisible="{Binding ShowWelcome}" />
-  <ContentControl x:Name="OnboardingHostPresenter" IsVisible="{Binding ShowOnboarding}" />
+     </innvt:InnvtSpatialShell.TopActions>
+     <shared:WorkspaceShell x:Name="Workspace" DataContext="{x:Null}" SuppressOuterChrome="True" />
+    </innvt:InnvtSpatialShell>
+    <innvt:ExplicitTemplatePresenter x:Name="WelcomePresenter" IsVisible="{Binding ShowWelcome}" />
+   </Grid>
+  </ContentControl>
   <ContentControl x:Name="SettingsSheetPresenter" IsVisible="{Binding HasSettingsSheet}" />
-  <ContentControl x:Name="WhatsNewOverlayPresenter" IsVisible="{Binding ShowWhatsNew}" />
  </Grid>
 </UserControl>

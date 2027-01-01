@@ -69,6 +69,7 @@ public partial class LocalProfileViewModel : ObservableObject, IDisposable
         internal Exception? OpeningCleanupFailure { get; set; }
         internal Exception? BookkeepingFailure { get; set; }
     }
+    internal Exception? LastInitializationException { get; private set; }
     internal Exception? OperationFailure { get; private set; }
     internal Action<Exception>? OperationDiagnostic { get; set; }
     private void RecordOperationFailure(Exception error)
@@ -329,6 +330,7 @@ public partial class LocalProfileViewModel : ObservableObject, IDisposable
             if (!PublishInitializationReady(operation, false)) return;
             if (!EnterInitializing(operation)) return;
             if (!PublishInitializationError(operation, false)) return;
+            LastInitializationException = null;
             if (!PublishInitializationFeedback(operation, InitializationFeedback.RecoveryDetails, string.Empty)) return;
             if (!PublishInitializationFeedback(operation, InitializationFeedback.Status, Aquavelle.UI.Localization.AppText.Get("ui.opening.your.local.workspace"))) return;
             if (!PublishInitializationFeedback(operation, InitializationFeedback.Save, string.Empty)) return;
@@ -347,10 +349,12 @@ public partial class LocalProfileViewModel : ObservableObject, IDisposable
                 if (!PublishInitializationName(operation, profile.DisplayName)) return;
                 if (!PublishInitializationCurrency(operation, profile.PreferredCurrency)) return;
                 if (!PublishInitializationReady(operation, true)) return;
+                LastInitializationException = null;
                 PublishInitializationFeedback(operation, InitializationFeedback.Status, Aquavelle.UI.Localization.AppText.Get("ui.your.local.workspace.is.ready"));
             }
             catch (OperationCanceledException) when (ct.IsCancellationRequested)
             {
+                LastInitializationException = null;
                 if (!PublishInitializationFeedback(operation, InitializationFeedback.Status, Aquavelle.UI.Localization.AppText.Get("ui.opening.was.cancelled.you.can.try.again"))) return;
                 if (!PublishInitializationFeedback(operation, InitializationFeedback.RecoveryDetails, string.Empty)) return;
                 PublishInitializationError(operation, true);
@@ -358,6 +362,7 @@ public partial class LocalProfileViewModel : ObservableObject, IDisposable
             catch (Exception ex)
             {
                 if (_disposed || _stopping) return;
+                LastInitializationException = ex;
                 _logger.LogError(ex, Aquavelle.UI.Localization.AppText.Get("ui.local.workspace.initialization.failed"));
                 if (!PublishInitializationFeedback(operation, InitializationFeedback.Status, Aquavelle.UI.Localization.AppText.Get("ui.could.not.open.your.local.workspace"))) return;
                 if (!PublishInitializationFeedback(operation, InitializationFeedback.RecoveryDetails, ex is LocalStorageException ? ex.Message : string.Empty)) return;

@@ -166,6 +166,8 @@ public partial class App : Avalonia.Application
             var mainVm = provider.GetRequiredService<MainViewModel>();
             _main = mainVm;
             mainVm.AttachWindowRegionSource(provider.GetService<IWindowRegionSnapshotSource>());
+            if (desktop is not null)
+                mainVm.AttachQuitHandler(() => RequestShutdown(desktop));
             mainVm.SetOperationDiagnostic(ReportOperationFailure);
             if (ApplicationLifetime is IActivityApplicationLifetime activityLifetime)
                 activityLifetime.MainViewFactory = () => new MainView(mainVm);

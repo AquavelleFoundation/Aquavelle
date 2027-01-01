@@ -78,6 +78,7 @@ public sealed class AquavelleOnboardingCoordinator
             keychainService: storageIdentity.CredentialService);
     }
 
+    public LocalStorageIdentity StorageIdentity => _storageIdentity;
     public InnvtOnboardingState CurrentState => _gate.CurrentState;
     public string CurrentAppVersion => _currentAppVersion;
     public string RequiredTermsVersion => _requiredTermsVersion;
@@ -131,6 +132,13 @@ public sealed class AquavelleOnboardingCoordinator
         return updated;
     }
 
+    public InnvtOnboardingState ResetForFreshStart()
+    {
+        var reset = _gate.ResetForFreshStart();
+        StateChanged?.Invoke(this, EventArgs.Empty);
+        return reset;
+    }
+
     public string ResolveActiveBackupDirectory()
     {
         var state = _gate.CurrentState;
@@ -165,7 +173,7 @@ public sealed class AquavelleOnboardingCoordinator
         get
         {
             var state = _gate.CurrentState;
-            if (string.IsNullOrWhiteSpace(state.TermsAcceptedVersion))
+            if (InnvtOnboardingState.RequiresInitialTermsAcceptance(state.TermsAcceptedVersion))
             {
                 return $"Terms v{_requiredTermsVersion} · Pending review";
             }
@@ -303,6 +311,7 @@ public sealed class AquavelleOnboardingCoordinator
             UpdatedAtUtc: DateTimeOffset.UtcNow);
     }
 
+    public LocalStorageIdentity StorageIdentity => _storageIdentity;
     public InnvtContractOnboardingState CurrentState => _currentState;
     public string CurrentAppVersion => _currentAppVersion;
     public string RequiredTermsVersion => _requiredTermsVersion;
@@ -361,10 +370,25 @@ public sealed class AquavelleOnboardingCoordinator
         {
             SelectedBackupProvider = backupProvider,
             BackupCadence = backupCadence,
-            CustomBackupDirectory: backupProvider == InnvtContractBackupProvider.CustomFolder ? backupCustomPath?.Trim() : null,
-            UpdatedAtUtc: DateTimeOffset.UtcNow,
+            CustomBackupDirectory = backupProvider == InnvtContractBackupProvider.CustomFolder ? backupCustomPath?.Trim() : null,
+            UpdatedAtUtc = DateTimeOffset.UtcNow,
         };
         _store.Save(_currentState);
+        StateChanged?.Invoke(this, EventArgs.Empty);
+        return _currentState;
+    }
+
+    public InnvtContractOnboardingState ResetForFreshStart()
+    {
+        _gate.ResetForFreshStart();
+        _currentState = new InnvtContractOnboardingState(
+            HasCompletedOnboarding: false,
+            AcceptedTermsVersion: null,
+            LastSeenAppVersion: null,
+            SelectedBackupProvider: InnvtContractBackupProvider.LocalOnly,
+            BackupCadence: InnvtContractBackupCadence.Daily,
+            CustomBackupDirectory: null,
+            UpdatedAtUtc: DateTimeOffset.UtcNow);
         StateChanged?.Invoke(this, EventArgs.Empty);
         return _currentState;
     }
@@ -413,7 +437,7 @@ public sealed class AquavelleOnboardingCoordinator
     }
 
     public string TermsAcceptanceSummary =>
-        string.IsNullOrWhiteSpace(_currentState.AcceptedTermsVersion)
+        InnvtContractOnboardingGate.RequiresInitialTermsAcceptance(_currentState.AcceptedTermsVersion)
             ? $"Terms v{_requiredTermsVersion} · Pending review"
             : $"Terms v{_currentState.AcceptedTermsVersion} accepted ({_currentState.UpdatedAtUtc:yyyy-MM-dd HH:mm 'UTC'})";
 

@@ -8,6 +8,10 @@ using Aquavelle.UI.Platform;
 using Aquavelle.UI.Shell;
 using System.ComponentModel;
 using Innvt.Framework.Avalonia.Presentation;
+#if !INNVT_FRAMEWORK_OPENSOURCE
+using Innvt.Framework.Abstractions.Onboarding;
+using Innvt.Framework.Avalonia.Controls.Onboarding;
+#endif
 
 namespace Aquavelle.UI.Views;
 public partial class MainView : UserControl
@@ -21,6 +25,19 @@ public partial class MainView : UserControl
     private bool _welcomeRetiring, _completingWelcome, _welcomeComplete;
     private int _publishingSource;
     private MainViewModel? _wave33SubscribedVm;
+#if !INNVT_FRAMEWORK_OPENSOURCE
+    private readonly InnvtStartupGateOverlayHost _startupGateHost;
+#else
+    private readonly Grid _openSourceGateRoot;
+    private readonly ContentControl _openSourceWorkspaceLayer;
+    private readonly ContentControl _openSourceRecoveryLayer;
+    private readonly ContentControl _openSourceOnboardingLayer;
+    private readonly ContentControl _openSourceWhatsNewLayer;
+#endif
+    private Control? _startupRecoveryControl;
+    private Control? _onboardingControl;
+    private Control? _whatsNewControl;
+    private EventHandler? _appearanceEffectsChanged;
     public MainView(MainViewModel source) : this() => PublishSource(source);
 
     public void PublishSource(MainViewModel source)
@@ -149,6 +166,37 @@ public partial class MainView : UserControl
     public MainView()
     {
         InitializeComponent();
+        var workspaceLayer = WorkspaceLayerRoot;
+        StartupGateHostSlot.Content = null;
+#if !INNVT_FRAMEWORK_OPENSOURCE
+        _startupGateHost = new InnvtStartupGateOverlayHost
+        {
+            Name = "StartupGateHost",
+            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch,
+            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Stretch,
+            WorkspaceContent = workspaceLayer,
+        };
+        StartupGateHostSlot.Content = _startupGateHost;
+#else
+        _openSourceWorkspaceLayer = CreateOpenSourceStageLayer("PART_WorkspaceLayer", workspaceLayer);
+        _openSourceRecoveryLayer = CreateOpenSourceStageLayer("PART_StartupRecoveryLayer");
+        _openSourceOnboardingLayer = CreateOpenSourceStageLayer("PART_OnboardingLayer");
+        _openSourceWhatsNewLayer = CreateOpenSourceStageLayer("PART_WhatsNewLayer");
+        _openSourceGateRoot = new Grid
+        {
+            Name = "PART_StartupGateRoot",
+            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch,
+            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Stretch,
+            Children =
+            {
+                _openSourceWorkspaceLayer,
+                _openSourceRecoveryLayer,
+                _openSourceOnboardingLayer,
+                _openSourceWhatsNewLayer,
+            },
+        };
+        StartupGateHostSlot.Content = _openSourceGateRoot;
+#endif
         _welcomeCommands = PresentationCommandScope.ForHost(this);
         LayoutUpdated += (_, _) => { SyncSpatialCompact(); CompleteWelcome(); };
         DataContextChanged += (_, _) =>
@@ -186,9 +234,19 @@ public partial class MainView : UserControl
         DetachedFromVisualTree += (_, _) =>
         {
             SyncWave33Subscription(null);
-            OnboardingHostPresenter.Content = null;
+            _startupRecoveryControl = null;
+            _onboardingControl = null;
+            _whatsNewControl = null;
+#if !INNVT_FRAMEWORK_OPENSOURCE
+            _startupGateHost.StartupRecoveryContent = null;
+            _startupGateHost.OnboardingContent = null;
+            _startupGateHost.WhatsNewContent = null;
+#else
+            _openSourceRecoveryLayer.Content = null;
+            _openSourceOnboardingLayer.Content = null;
+            _openSourceWhatsNewLayer.Content = null;
+#endif
             SettingsSheetPresenter.Content = null;
-            WhatsNewOverlayPresenter.Content = null;
             var attachedTopLevel = _attachedTopLevel;
             _attachedTopLevel = null;
             Workspace.SetOuterMotionTopLevel(null);
@@ -208,16 +266,42 @@ public partial class MainView : UserControl
     {
         if (ReferenceEquals(_wave33SubscribedVm, next)) return;
         if (_wave33SubscribedVm is { } prev)
+        {
             prev.PropertyChanged -= OnWave33VmPropertyChanged;
+            if (_appearanceEffectsChanged is not null)
+            {
+                prev.Appearance.EffectsChanged -= _appearanceEffectsChanged;
+                _appearanceEffectsChanged = null;
+            }
+        }
         _wave33SubscribedVm = next;
         if (next is not null)
+        {
             next.PropertyChanged += OnWave33VmPropertyChanged;
+            _appearanceEffectsChanged = (_, _) =>
+            {
+                if (_wave33SubscribedVm is { } active)
+                {
+                    AquavelleOnboardingOverlayFactory.UpdateStartupRecoveryHost(_startupRecoveryControl, active);
+                }
+            };
+            next.Appearance.EffectsChanged += _appearanceEffectsChanged;
+        }
     }
 
     private void OnWave33VmPropertyChanged(object? sender, PropertyChangedEventArgs args)
     {
         if (sender is not MainViewModel vm) return;
-        if (args.PropertyName is nameof(MainViewModel.ShowOnboarding)
+        if (args.PropertyName is nameof(MainViewModel.ShowStartupRecovery)
+            or nameof(MainViewModel.ActiveStartupStage)
+            or nameof(MainViewModel.StartupRecoveryReason)
+            or nameof(MainViewModel.StartupRecoveryDiagnostics)
+            or nameof(MainViewModel.CanMigrateLegacyStartupWorkspace)
+            or nameof(MainViewModel.CanArchiveAndStartFresh)
+            or nameof(MainViewModel.IsStartupRecoveryBusy)
+            or nameof(MainViewModel.StartupRecoveryBusyMessage)
+            or nameof(MainViewModel.StartupRecoveryStatusMessage)
+            or nameof(MainViewModel.ShowOnboarding)
             or nameof(MainViewModel.ShowWhatsNew)
             or nameof(MainViewModel.ShowBackupPreferencesSheet)
             or nameof(MainViewModel.ShowTermsSheet)
@@ -231,15 +315,43 @@ public partial class MainView : UserControl
     {
         if (vm is null || vm.Onboarding is null)
         {
-            OnboardingHostPresenter.Content = null;
+            _startupRecoveryControl = null;
+            _onboardingControl = null;
+            _whatsNewControl = null;
+#if !INNVT_FRAMEWORK_OPENSOURCE
+            _startupGateHost.StartupRecoveryContent = null;
+            _startupGateHost.OnboardingContent = null;
+            _startupGateHost.WhatsNewContent = null;
+            _startupGateHost.ActiveStage = InnvtStartupStage.Workspace;
+#else
+            _openSourceRecoveryLayer.Content = null;
+            _openSourceOnboardingLayer.Content = null;
+            _openSourceWhatsNewLayer.Content = null;
+            ApplyOpenSourceStage(AquavelleStartupStage.Workspace);
+#endif
             SettingsSheetPresenter.Content = null;
-            WhatsNewOverlayPresenter.Content = null;
             return;
+        }
+
+        if (vm.ShowStartupRecovery)
+        {
+            if (_startupRecoveryControl is null)
+            {
+                _startupRecoveryControl = AquavelleOnboardingOverlayFactory.BuildStartupRecoveryHost(vm);
+            }
+            else
+            {
+                AquavelleOnboardingOverlayFactory.UpdateStartupRecoveryHost(_startupRecoveryControl, vm);
+            }
+        }
+        else
+        {
+            _startupRecoveryControl = null;
         }
 
         if (vm.ShowOnboarding)
         {
-            OnboardingHostPresenter.Content ??= AquavelleOnboardingOverlayFactory.BuildOnboardingFlowHost(
+            _onboardingControl ??= AquavelleOnboardingOverlayFactory.BuildOnboardingFlowHost(
                 vm.Onboarding,
                 vm.Appearance,
                 vm.IsVendorMode,
@@ -252,19 +364,31 @@ public partial class MainView : UserControl
         }
         else
         {
-            OnboardingHostPresenter.Content = null;
+            _onboardingControl = null;
         }
 
         if (vm.ShowWhatsNew)
         {
-            WhatsNewOverlayPresenter.Content ??= AquavelleOnboardingOverlayFactory.BuildWhatsNewDialog(
+            _whatsNewControl ??= AquavelleOnboardingOverlayFactory.BuildWhatsNewDialog(
                 vm.Appearance,
                 () => vm.DismissWhatsNewCommand.Execute(null));
         }
         else
         {
-            WhatsNewOverlayPresenter.Content = null;
+            _whatsNewControl = null;
         }
+
+#if !INNVT_FRAMEWORK_OPENSOURCE
+        _startupGateHost.StartupRecoveryContent = _startupRecoveryControl;
+        _startupGateHost.OnboardingContent = _onboardingControl;
+        _startupGateHost.WhatsNewContent = _whatsNewControl;
+        _startupGateHost.ActiveStage = vm.ActiveStartupStage;
+#else
+        _openSourceRecoveryLayer.Content = _startupRecoveryControl;
+        _openSourceOnboardingLayer.Content = _onboardingControl;
+        _openSourceWhatsNewLayer.Content = _whatsNewControl;
+        ApplyOpenSourceStage(vm.ActiveStartupStage);
+#endif
 
         if (vm.ShowBackupPreferencesSheet)
         {
@@ -285,4 +409,35 @@ public partial class MainView : UserControl
             SettingsSheetPresenter.Content = null;
         }
     }
+
+#if INNVT_FRAMEWORK_OPENSOURCE
+    private static ContentControl CreateOpenSourceStageLayer(string name, object? content = null) => new()
+    {
+        Name = name,
+        Content = content,
+        HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch,
+        VerticalAlignment = Avalonia.Layout.VerticalAlignment.Stretch,
+        HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Stretch,
+        VerticalContentAlignment = Avalonia.Layout.VerticalAlignment.Stretch,
+        IsVisible = content is not null,
+        IsEnabled = content is not null,
+    };
+
+    private void ApplyOpenSourceStage(AquavelleStartupStage stage)
+    {
+        var showWorkspace = stage == AquavelleStartupStage.Workspace;
+        var showRecovery = stage == AquavelleStartupStage.StartupRecovery;
+        var showOnboarding = stage == AquavelleStartupStage.FirstTimeOnboarding;
+        var showWhatsNew = stage == AquavelleStartupStage.WhatsNew;
+
+        _openSourceWorkspaceLayer.IsVisible = showWorkspace;
+        _openSourceWorkspaceLayer.IsEnabled = showWorkspace;
+        _openSourceRecoveryLayer.IsVisible = showRecovery;
+        _openSourceRecoveryLayer.IsEnabled = showRecovery;
+        _openSourceOnboardingLayer.IsVisible = showOnboarding;
+        _openSourceOnboardingLayer.IsEnabled = showOnboarding;
+        _openSourceWhatsNewLayer.IsVisible = showWhatsNew;
+        _openSourceWhatsNewLayer.IsEnabled = showWhatsNew;
+    }
+#endif
 }

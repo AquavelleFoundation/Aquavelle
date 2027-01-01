@@ -13,8 +13,10 @@ using Aquavelle.UI.Features.Onboarding;
 using Aquavelle.UI.Features.Profile;
 using Aquavelle.UI.Features.Welcome;
 #if !INNVT_FRAMEWORK_OPENSOURCE
+using Innvt.Framework.Abstractions.Lifecycle;
 using Innvt.Framework.Abstractions.Onboarding;
 using Innvt.Framework.Avalonia.Controls;
+using Innvt.Framework.Avalonia.Controls.Onboarding;
 #else
 using Innvt.Framework.Contracts.Onboarding;
 #endif
@@ -37,10 +39,17 @@ public sealed class MainViewModel : WorkspaceShellViewModel
     public WelcomeViewModel? Welcome { get; }
     public AquavelleOnboardingCoordinator? Onboarding { get; }
     private bool _showWelcome;
+    private bool _showStartupRecovery;
     private bool _showOnboarding;
     private bool _showWhatsNew;
     private bool _showBackupPreferencesSheet;
     private bool _showTermsSheet;
+    private bool _isStartupRecoveryBusy;
+    private string? _startupRecoveryBusyMessage;
+    private string? _startupRecoveryStatusMessage;
+    private Action? _quitHandler;
+    private Func<CancellationToken, Task<string>>? _archiveAndResetOverride;
+    private Func<CancellationToken, Task>? _legacyMigrationOverride;
     private bool _disposed;
     private bool _stopping;
     private bool _refreshPending;
@@ -63,6 +72,7 @@ public sealed class MainViewModel : WorkspaceShellViewModel
     }
     internal bool TryResolveDeparture()
     {
+        if (ShowStartupRecovery) return true;
         if (Profile.IsInitializing || Profile.IsSaving)
         { Navigate("profile"); Profile.SaveMessage = AppText.Get("ui.departure.wait.profile"); return false; }
         if (Profile.IsDirty)
@@ -142,9 +152,30 @@ public sealed class MainViewModel : WorkspaceShellViewModel
                 if (_showWelcome == value) return;
                 OnPropertyChanging(nameof(ShowWelcome));
                 OnPropertyChanging(nameof(IsWorkspaceShellVisible));
+                OnPropertyChanging(nameof(ActiveStartupStage));
                 _showWelcome = value;
                 OnPropertyChanged(nameof(ShowWelcome));
                 OnPropertyChanged(nameof(IsWorkspaceShellVisible));
+                OnPropertyChanged(nameof(ActiveStartupStage));
+            });
+        }
+    }
+
+    public bool ShowStartupRecovery
+    {
+        get => _showStartupRecovery;
+        private set
+        {
+            PublishShellChange(() =>
+            {
+                if (_showStartupRecovery == value) return;
+                OnPropertyChanging(nameof(ShowStartupRecovery));
+                OnPropertyChanging(nameof(IsWorkspaceShellVisible));
+                OnPropertyChanging(nameof(ActiveStartupStage));
+                _showStartupRecovery = value;
+                OnPropertyChanged(nameof(ShowStartupRecovery));
+                OnPropertyChanged(nameof(IsWorkspaceShellVisible));
+                OnPropertyChanged(nameof(ActiveStartupStage));
             });
         }
     }
@@ -159,14 +190,16 @@ public sealed class MainViewModel : WorkspaceShellViewModel
                 if (_showOnboarding == value) return;
                 OnPropertyChanging(nameof(ShowOnboarding));
                 OnPropertyChanging(nameof(IsWorkspaceShellVisible));
+                OnPropertyChanging(nameof(ActiveStartupStage));
                 _showOnboarding = value;
                 OnPropertyChanged(nameof(ShowOnboarding));
                 OnPropertyChanged(nameof(IsWorkspaceShellVisible));
+                OnPropertyChanged(nameof(ActiveStartupStage));
             });
         }
     }
 
-    public bool IsWorkspaceShellVisible => !ShowWelcome && !ShowOnboarding;
+    public bool IsWorkspaceShellVisible => !ShowWelcome && !ShowStartupRecovery && !ShowOnboarding && !ShowWhatsNew;
 
     public bool ShowWhatsNew
     {
@@ -175,10 +208,105 @@ public sealed class MainViewModel : WorkspaceShellViewModel
         {
             if (_showWhatsNew == value) return;
             OnPropertyChanging(nameof(ShowWhatsNew));
+            OnPropertyChanging(nameof(IsWorkspaceShellVisible));
+            OnPropertyChanging(nameof(ActiveStartupStage));
             _showWhatsNew = value;
             OnPropertyChanged(nameof(ShowWhatsNew));
+            OnPropertyChanged(nameof(IsWorkspaceShellVisible));
+            OnPropertyChanged(nameof(ActiveStartupStage));
         }
     }
+
+#if !INNVT_FRAMEWORK_OPENSOURCE
+    public InnvtStartupStage ActiveStartupStage =>
+        ShowStartupRecovery
+            ? InnvtStartupStage.StartupRecovery
+            : ShowOnboarding
+                ? InnvtStartupStage.FirstTimeOnboarding
+                : ShowWhatsNew
+                    ? InnvtStartupStage.WhatsNew
+                    : InnvtStartupStage.Workspace;
+
+    public InnvtStartupRecoveryReason StartupRecoveryReason =>
+        AquavelleStartupRecovery.ClassifyReason(Profile.LastInitializationException, Profile.StartupRecoveryDetails);
+
+    public bool CanMigrateLegacyStartupWorkspace =>
+        StartupRecoveryReason == InnvtStartupRecoveryReason.LegacyMigrationAvailable;
+#else
+    public AquavelleStartupStage ActiveStartupStage =>
+        ShowStartupRecovery
+            ? AquavelleStartupStage.StartupRecovery
+            : ShowOnboarding
+                ? AquavelleStartupStage.FirstTimeOnboarding
+                : ShowWhatsNew
+                    ? AquavelleStartupStage.WhatsNew
+                    : AquavelleStartupStage.Workspace;
+
+    public AquavelleStartupRecoveryReason StartupRecoveryReason =>
+        AquavelleStartupRecovery.ClassifyReason(Profile.LastInitializationException, Profile.StartupRecoveryDetails);
+
+    public bool CanMigrateLegacyStartupWorkspace =>
+        StartupRecoveryReason == AquavelleStartupRecoveryReason.LegacyMigrationAvailable;
+#endif
+
+    public string? StartupRecoveryDiagnostics =>
+        AquavelleStartupRecovery.BuildSafeDiagnostics(Profile.StartupRecoveryDetails, Profile.LastInitializationException);
+
+    public string? StartupRecoveryArchivePreview =>
+        Onboarding is null ? null : AquavelleStartupRecovery.GetArchiveDestinationPreview(Onboarding.StorageIdentity);
+
+    public bool CanArchiveAndStartFresh => Onboarding is not null || _archiveAndResetOverride is not null;
+
+    public bool IsStartupRecoveryBusy
+    {
+        get => _isStartupRecoveryBusy;
+        private set
+        {
+            if (_isStartupRecoveryBusy == value) return;
+            OnPropertyChanging(nameof(IsStartupRecoveryBusy));
+            _isStartupRecoveryBusy = value;
+            OnPropertyChanged(nameof(IsStartupRecoveryBusy));
+        }
+    }
+
+    public string? StartupRecoveryBusyMessage
+    {
+        get => _startupRecoveryBusyMessage;
+        private set
+        {
+            if (_startupRecoveryBusyMessage == value) return;
+            OnPropertyChanging(nameof(StartupRecoveryBusyMessage));
+            _startupRecoveryBusyMessage = value;
+            OnPropertyChanged(nameof(StartupRecoveryBusyMessage));
+        }
+    }
+
+    public string? StartupRecoveryStatusMessage
+    {
+        get => _startupRecoveryStatusMessage;
+        private set
+        {
+            if (_startupRecoveryStatusMessage == value) return;
+            OnPropertyChanging(nameof(StartupRecoveryStatusMessage));
+            _startupRecoveryStatusMessage = value;
+            OnPropertyChanged(nameof(StartupRecoveryStatusMessage));
+        }
+    }
+
+    public IAsyncRelayCommand RetryStartupRecoveryCommand { get; }
+    public IAsyncRelayCommand MigrateLegacyStartupWorkspaceCommand { get; }
+    public IAsyncRelayCommand ArchiveAndStartFreshCommand { get; }
+    public IRelayCommand QuitStartupRecoveryCommand { get; }
+
+    internal void AttachQuitHandler(Action? quitHandler) => _quitHandler = quitHandler;
+
+    internal void AttachArchiveAndResetHandler(Func<CancellationToken, Task<string>>? handler)
+    {
+        _archiveAndResetOverride = handler;
+        OnPropertyChanged(nameof(CanArchiveAndStartFresh));
+    }
+
+    internal void AttachLegacyMigrationHandler(Func<CancellationToken, Task>? handler) => _legacyMigrationOverride = handler;
 
     public bool ShowBackupPreferencesSheet
     {
@@ -283,20 +411,18 @@ public sealed class MainViewModel : WorkspaceShellViewModel
             ShowBackupPreferencesSheet = false;
             ShowTermsSheet = false;
         });
+        RetryStartupRecoveryCommand = new AsyncRelayCommand(RetryStartupRecoveryAsync);
+        MigrateLegacyStartupWorkspaceCommand = new AsyncRelayCommand(MigrateLegacyStartupWorkspaceAsync);
+        ArchiveAndStartFreshCommand = new AsyncRelayCommand(ArchiveAndStartFreshAsync);
+        QuitStartupRecoveryCommand = new RelayCommand(QuitStartupRecovery);
 
         if (workspace is not null)
         {
             Welcome = new(profile, appearance, workspace.Locale, () => { if (Profile.IsReady) ShowWelcome = false; }, isVendor => IsVendorMode = isVendor);
             if (onboarding is not null)
             {
-                var route = onboarding.EvaluateStartupRoute(hasReleaseHighlights: true);
-#if !INNVT_FRAMEWORK_OPENSOURCE
-                _showOnboarding = route == InnvtStartupRouteDecision.FirstTimeOnboarding;
-                _showWhatsNew = route == InnvtStartupRouteDecision.WhatsNewUpdate;
-#else
-                _showOnboarding = route == InnvtContractStartupRoute.FirstTimeOnboarding;
-                _showWhatsNew = route == InnvtContractStartupRoute.WhatsNewUpdate;
-#endif
+                _showStartupRecovery = Profile.HasError;
+                ApplyOnboardingRouteCore(onboarding.EvaluateStartupRoute(hasReleaseHighlights: true), notify: false);
                 _showWelcome = false;
             }
             else
@@ -616,8 +742,198 @@ public sealed class MainViewModel : WorkspaceShellViewModel
             OnPropertyChanged(nameof(WorkspaceInitials));
         }
         if (_disposed || _stopping) return;
+        if (args.PropertyName is nameof(Profile.HasError) or nameof(Profile.IsReady) or nameof(Profile.StartupRecoveryDetails))
+        {
+            if (Onboarding is not null)
+            {
+                if (Profile.HasError)
+                {
+                    ShowStartupRecovery = true;
+                }
+                else if (ShowStartupRecovery && !Profile.IsInitializing)
+                {
+                    EvaluateAndApplyOnboardingRoute();
+                    ShowStartupRecovery = false;
+                }
+
+                if (_disposed || _stopping) return;
+                OnPropertyChanged(nameof(StartupRecoveryReason));
+                if (_disposed || _stopping) return;
+                OnPropertyChanged(nameof(StartupRecoveryDiagnostics));
+                if (_disposed || _stopping) return;
+                OnPropertyChanged(nameof(CanMigrateLegacyStartupWorkspace));
+            }
+        }
+        if (_disposed || _stopping) return;
         if (args.PropertyName is nameof(Profile.IsReady) or nameof(Profile.IsInitializing))
         { Assistant.RefreshAvailability(); if (_disposed || _stopping) return; if (Onboarding is null && Workspace is not null && Profile.IsReady) ShowWelcome = false; }
+    }
+
+    private void EvaluateAndApplyOnboardingRoute()
+    {
+        if (Onboarding is null) return;
+        ApplyOnboardingRouteCore(Onboarding.EvaluateStartupRoute(hasReleaseHighlights: true), notify: true);
+    }
+
+#if !INNVT_FRAMEWORK_OPENSOURCE
+    private void ApplyOnboardingRouteCore(InnvtStartupRouteDecision route, bool notify)
+    {
+        var showOnboarding = route == InnvtStartupRouteDecision.FirstTimeOnboarding;
+        var showWhatsNew = route == InnvtStartupRouteDecision.WhatsNewUpdate;
+#else
+    private void ApplyOnboardingRouteCore(InnvtContractStartupRoute route, bool notify)
+    {
+        var showOnboarding = route == InnvtContractStartupRoute.FirstTimeOnboarding;
+        var showWhatsNew = route == InnvtContractStartupRoute.WhatsNewUpdate;
+#endif
+        if (notify)
+        {
+            ShowOnboarding = showOnboarding;
+            ShowWhatsNew = showWhatsNew;
+        }
+        else
+        {
+            _showOnboarding = showOnboarding;
+            _showWhatsNew = showWhatsNew;
+        }
+    }
+
+    private async Task RetryStartupRecoveryAsync()
+    {
+        if (_disposed || _stopping) return;
+        IsStartupRecoveryBusy = true;
+        StartupRecoveryBusyMessage = "Checking your local workspace…";
+        StartupRecoveryStatusMessage = null;
+        try
+        {
+            await Profile.InitializeCommand.ExecuteAsync(null);
+            if (_disposed || _stopping) return;
+            OnPropertyChanged(nameof(StartupRecoveryReason));
+            OnPropertyChanged(nameof(StartupRecoveryDiagnostics));
+            OnPropertyChanged(nameof(CanMigrateLegacyStartupWorkspace));
+            if (!Profile.HasError)
+            {
+                StartupRecoveryStatusMessage = null;
+                EvaluateAndApplyOnboardingRoute();
+                ShowStartupRecovery = false;
+            }
+        }
+        finally
+        {
+            if (!_disposed && !_stopping)
+            {
+                IsStartupRecoveryBusy = false;
+                StartupRecoveryBusyMessage = null;
+            }
+        }
+    }
+
+    private async Task MigrateLegacyStartupWorkspaceAsync()
+    {
+        if (_disposed || _stopping) return;
+        IsStartupRecoveryBusy = true;
+        StartupRecoveryBusyMessage = "Updating your existing workspace…";
+        StartupRecoveryStatusMessage = null;
+        try
+        {
+            if (_legacyMigrationOverride is not null)
+            {
+                await _legacyMigrationOverride(CancellationToken.None);
+            }
+
+            if (_disposed || _stopping) return;
+            await Profile.InitializeCommand.ExecuteAsync(null);
+            if (_disposed || _stopping) return;
+            OnPropertyChanged(nameof(StartupRecoveryReason));
+            OnPropertyChanged(nameof(StartupRecoveryDiagnostics));
+            OnPropertyChanged(nameof(CanMigrateLegacyStartupWorkspace));
+            if (!Profile.HasError)
+            {
+                StartupRecoveryStatusMessage = null;
+                EvaluateAndApplyOnboardingRoute();
+                ShowStartupRecovery = false;
+            }
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            if (!_disposed && !_stopping)
+            {
+                StartupRecoveryStatusMessage = "Your existing files are untouched. Try again or safely archive them to start fresh.";
+                OnPropertyChanged(nameof(StartupRecoveryReason));
+                OnPropertyChanged(nameof(StartupRecoveryDiagnostics));
+            }
+        }
+        finally
+        {
+            if (!_disposed && !_stopping)
+            {
+                IsStartupRecoveryBusy = false;
+                StartupRecoveryBusyMessage = null;
+            }
+        }
+    }
+
+    private async Task ArchiveAndStartFreshAsync()
+    {
+        if (_disposed || _stopping || !CanArchiveAndStartFresh) return;
+        IsStartupRecoveryBusy = true;
+        StartupRecoveryBusyMessage = "Archiving your existing workspace safely…";
+        StartupRecoveryStatusMessage = null;
+        string? archivedFolder = null;
+        try
+        {
+            if (_archiveAndResetOverride is not null)
+            {
+                archivedFolder = await _archiveAndResetOverride(CancellationToken.None);
+                Onboarding?.ResetForFreshStart();
+            }
+            else if (Onboarding is not null)
+            {
+                archivedFolder = await Task.Run(() =>
+                    AquavelleStartupRecovery.ArchiveWorkspaceAndReset(Onboarding.StorageIdentity, Onboarding));
+            }
+
+            if (_disposed || _stopping) return;
+            EvaluateAndApplyOnboardingRoute();
+            await Profile.InitializeCommand.ExecuteAsync(null);
+            if (_disposed || _stopping) return;
+            OnPropertyChanged(nameof(StartupRecoveryReason));
+            OnPropertyChanged(nameof(StartupRecoveryDiagnostics));
+            OnPropertyChanged(nameof(CanMigrateLegacyStartupWorkspace));
+            if (!Profile.HasError)
+            {
+                StartupRecoveryStatusMessage = null;
+                ShowStartupRecovery = false;
+            }
+            else
+            {
+                var folderLabel = string.IsNullOrWhiteSpace(archivedFolder) ? "recovery-archives" : Path.GetFileName(archivedFolder);
+                StartupRecoveryStatusMessage = $"Previous data was safely archived under {folderLabel}, though opening the new workspace needs another look.";
+            }
+        }
+        catch (Exception)
+        {
+            if (!_disposed && !_stopping)
+            {
+                StartupRecoveryStatusMessage = "Your existing files remain untouched. We couldn't finish archiving right now.";
+            }
+        }
+        finally
+        {
+            if (!_disposed && !_stopping)
+            {
+                IsStartupRecoveryBusy = false;
+                StartupRecoveryBusyMessage = null;
+            }
+        }
+    }
+
+    private void QuitStartupRecovery()
+    {
+        if (_quitHandler is { } handler)
+        {
+            handler();
+        }
     }
 
 #if !INNVT_FRAMEWORK_OPENSOURCE

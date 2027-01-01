@@ -193,16 +193,17 @@ public sealed class Wave33_OnboardingBackupWhatsNewTests : IDisposable
         upgradeHost.Window.Show();
         Settle(upgradeHost.Window);
 
-        // Returning user after app upgrade sees What's New dialog once over the ready workspace.
+        // Returning user after app upgrade sees What's New dialog exclusively over hidden workspace shell.
         Assert.False(upgradeHost.Main.ShowOnboarding);
         Assert.True(upgradeHost.Main.ShowWhatsNew);
-        Assert.True(upgradeHost.Main.IsWorkspaceShellVisible);
+        Assert.False(upgradeHost.Main.IsWorkspaceShellVisible);
 
         var whatsNewDialog = Assert.Single(upgradeHost.Window.GetVisualDescendants().OfType<InnvtWhatsNewDialog>());
         FindByName<Button>(whatsNewDialog, "PART_ContinueButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         Settle(upgradeHost.Window);
 
         Assert.False(upgradeHost.Main.ShowWhatsNew);
+        Assert.True(upgradeHost.Main.IsWorkspaceShellVisible);
         Assert.Equal("0.4.5", upgradedCoordinator.CurrentState.LastSeenAppVersion);
 
         // Second launch at 0.4.5 must NOT repeat What's New.
@@ -353,10 +354,12 @@ public sealed class Wave33_OnboardingBackupWhatsNewTests : IDisposable
         coordinator.CompleteOnboarding(InnvtContractBackupProvider.CustomFolder, customDir, InnvtContractBackupCadence.Daily);
         Assert.Equal(InnvtContractStartupRoute.WorkspaceReady, coordinator.EvaluateStartupRoute(hasReleaseHighlights: true));
 
-        var result = await coordinator.ExportPqcBackupToConfiguredDestinationAsync();
+        var result = await coordinator.ExportPqcBackupToConfiguredDestinationAsync(
+            ct: TestContext.Current.CancellationToken);
         Assert.True(File.Exists(result.BackupFilePath));
         Assert.True(File.Exists(result.ManifestFilePath));
-        using var doc = JsonDocument.Parse(await File.ReadAllTextAsync(result.ManifestFilePath));
+        using var doc = JsonDocument.Parse(
+            await File.ReadAllTextAsync(result.ManifestFilePath, TestContext.Current.CancellationToken));
         Assert.Equal("com.innvt.aquavelle", doc.RootElement.GetProperty("applicationId").GetString());
     }
 #endif
