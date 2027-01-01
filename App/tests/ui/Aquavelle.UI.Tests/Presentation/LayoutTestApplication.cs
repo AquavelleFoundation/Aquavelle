@@ -18,6 +18,12 @@ public sealed class LayoutTestApplication : Avalonia.Application
         {
             Source = new Uri("avares://Aquavelle.Presentation/Themes/AquavelleTheme.axaml")
         });
+#if !INNVT_FRAMEWORK_OPENSOURCE
+        Styles.Add(new StyleInclude(new Uri("avares://Aquavelle.UI.Tests/"))
+        {
+            Source = new Uri("avares://Innvt.Framework.Avalonia/Themes/DisclosureAndNotice.axaml")
+        });
+#endif
         DataTemplates.Add(new ViewLocator());
         // Populate the same packaged text resources used by compiled production views.
         _ = new Aquavelle.UI.Localization.AppLocaleService("unused-layout-test-language.json");

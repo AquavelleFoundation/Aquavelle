@@ -23,34 +23,54 @@ public static class AquavelleOnboardingContent
     public const string WelcomeHeadline = "Clear water, sanctuaries & field science";
 
     public const string WelcomeSubtitle =
-        "A calm local-first workspace for aquaculture, living habitats, and private on-device guidance.";
+        "Local-first and encrypted on your device by default — calm tools for aquaculture, living sanctuaries, and optional connected sharing when you choose.";
 
     public const string TermsSummary =
-        "Your workspace and field history stay private on this device. Expand to read Terms & Privacy.";
+        "Local-first and encrypted on your device by default; optional Innvt One encrypted cloud sync and server features activate only when you choose them.";
 
     public const string FullAgreementText =
-        "By continuing, you acknowledge the Aquavelle Terms of Use, User Agreement, and Privacy Promise.\n\n" +
-        "1. Local-First Data Custody: Field journals, habitat logs, and encryption keys stay on devices you control.\n" +
-        "2. Zero Tracking Telemetry: Aquavelle runs locally without selling data or tracking your research.\n" +
-        "3. Post-Quantum Encrypted Backups: Workspace exports use CNSA 2.0 INNVTKE1 (ML-KEM-1024 + HKDF-SHA-512 + AES-256-GCM) " +
-        "and FIPS 204 ML-DSA-87 verification before restoring.\n" +
-        "4. Shared Services Boundary: Optional connected features and future Innvt One Cloud Sync operate solely through private Framework boundaries.";
+        "Aquavelle Terms of Use, User Agreement & Privacy Promise (Effective 2026-12-30)\n\n" +
+        "1. Local-First & Encrypted by Default: Your field journals, habitat logs, aquaculture records, and encryption keys stay local-first and encrypted on devices you control.\n" +
+        "2. Optional Cloud Sync & Server Features — Your Choice: Optional Innvt One encrypted cloud sync, connected community spaces, and server features activate only when you explicitly sign in or enable them through private Framework boundaries.\n" +
+        "3. Zero Ads & Zero Hidden Tracking: We never scan your workspace for advertising, sell personal research records, or run hidden background telemetry. Ask Ava runs locally first, and optional cloud AI requires explicit consent.\n" +
+        "4. Portable CNSA 2.0 Encrypted Backups: Workspace exports use CNSA 2.0 INNVTKE1 (ML-KEM-1024 + HKDF-SHA-512 + AES-256-GCM) and FIPS 204 ML-DSA-87 verification across This Device, iCloud Drive, Google Drive, OneDrive, or any folder you trust.\n" +
+        "5. Ownership & Settings Access: You retain complete ownership of your records and observations, and can review these Terms or change backup settings anytime from Settings.";
 
 #if !INNVT_FRAMEWORK_OPENSOURCE
+    public static IReadOnlyList<InnvtTermsHighlight> TermsHighlights { get; } = Array.AsReadOnly(
+    [
+        new InnvtTermsHighlight(
+            "lock-filled",
+            "Encrypted on your device",
+            "Local-first and encrypted on your device by default so your research stays yours."),
+        new InnvtTermsHighlight(
+            "devices",
+            "Optional cloud & server features",
+            "Optional Innvt One encrypted cloud sync and server features activate only when you choose them."),
+        new InnvtTermsHighlight(
+            "verified-user-filled",
+            "Zero ads or hidden tracking",
+            "No ad profiling, hidden telemetry, or data brokers; optional cloud AI stays opt-in."),
+        new InnvtTermsHighlight(
+            "save",
+            "Portable CNSA 2.0 backups",
+            "Export encrypted backups to This Device, iCloud Drive, Google Drive, OneDrive, or any folder."),
+    ]);
+
     public static IReadOnlyList<InnvtOnboardingStoryItem> StoryItems { get; } = Array.AsReadOnly(
     [
         new InnvtOnboardingStoryItem(
             "droplet",
             "Aquaculture & Field Science",
-            "Track water chemistry, biofilter tuning, and pond journals offline."),
+            "Track water chemistry, biofilter tuning, and pond journals on your device by default."),
         new InnvtOnboardingStoryItem(
             "compass",
             "Living Sanctuaries",
-            "Document mangrove reserves, wetlands, and ethical ecological havens."),
+            "Document mangrove reserves, wetlands, and ecological havens — with optional connected sharing when you choose."),
         new InnvtOnboardingStoryItem(
             "shield",
             "Private Local Companion",
-            "Ask Ava works locally first with zero silent cloud telemetry."),
+            "Ask Ava runs locally by default; optional connected guidance activates only with your consent."),
     ]);
 
     public static InnvtWhatsNewRelease CurrentRelease { get; } = new(
@@ -70,22 +90,42 @@ public static class AquavelleOnboardingContent
                 "Settings Access Anytime",
                 "Revisit What's New, review Terms & Privacy, or switch your backup destination whenever you choose."),
         ],
-        "Release 0.4.4 integrates Framework Wave 33 three-state startup routing (FirstRun -> UpdateWhatsNew -> Ready), " +
+        "Release 0.4.4 integrates Framework Wave 37 draggable overlay chrome, Google-style structured Terms highlights, " +
         "InnvtBackupLocationResolver, and INNVTKE1 + ML-DSA-87 verified backup manifests.");
 #else
+    public static IReadOnlyList<InnvtContractTermsHighlight> TermsHighlights { get; } = Array.AsReadOnly(
+    [
+        new InnvtContractTermsHighlight(
+            "lock-filled",
+            "Encrypted on your device",
+            "Local-first and encrypted on your device by default so your research stays yours."),
+        new InnvtContractTermsHighlight(
+            "devices",
+            "Optional cloud & server features",
+            "Optional Innvt One encrypted cloud sync and server features activate only when you choose them."),
+        new InnvtContractTermsHighlight(
+            "verified-user-filled",
+            "Zero ads or hidden tracking",
+            "No ad profiling, hidden telemetry, or data brokers; optional cloud AI stays opt-in."),
+        new InnvtContractTermsHighlight(
+            "save",
+            "Portable CNSA 2.0 backups",
+            "Export encrypted backups to This Device, iCloud Drive, Google Drive, OneDrive, or any folder."),
+    ]);
+
     public static IReadOnlyList<InnvtContractStoryItem> StoryItems { get; } = Array.AsReadOnly(
     [
         new InnvtContractStoryItem(
             "Aquaculture & Field Science",
-            "Track water chemistry, biofilter tuning, and pond journals offline.",
+            "Track water chemistry, biofilter tuning, and pond journals on your device by default.",
             "droplet"),
         new InnvtContractStoryItem(
             "Living Sanctuaries",
-            "Document mangrove reserves, wetlands, and ethical ecological havens.",
+            "Document mangrove reserves, wetlands, and ethical havens with optional connected sharing.",
             "compass"),
         new InnvtContractStoryItem(
             "Private Local Companion",
-            "Keep your local research history private with CNSA 2.0 encrypted backups.",
+            "Local-first and encrypted on your device by default, with optional portable CNSA 2.0 backups.",
             "shield"),
     ]);
 

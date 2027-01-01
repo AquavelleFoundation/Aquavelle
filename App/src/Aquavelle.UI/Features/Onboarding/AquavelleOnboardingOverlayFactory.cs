@@ -108,8 +108,10 @@ public static class AquavelleOnboardingOverlayFactory
             Headline = AquavelleOnboardingContent.WelcomeHeadline,
             Subtitle = AquavelleOnboardingContent.WelcomeSubtitle,
             StoryItems = AquavelleOnboardingContent.StoryItems,
+            TermsHighlights = AquavelleOnboardingContent.TermsHighlights,
             TermsSummary = AquavelleOnboardingContent.TermsSummary,
             FullAgreementText = AquavelleOnboardingContent.FullAgreementText,
+            FullTermsBody = AquavelleOnboardingContent.FullAgreementText,
             DetectedLocations = coordinator.DetectBackupLocations(),
             SelectedBackupProvider = state.BackupProvider == InnvtBackupProvider.InnvtOneFuture
                 ? InnvtBackupProvider.LocalOnly
@@ -135,10 +137,7 @@ public static class AquavelleOnboardingOverlayFactory
         });
 
         host.OnboardingCompleted += (_, args) => onCompleted(args);
-
-        var backdrop = new Grid();
-        backdrop.Children.Add(host);
-        return backdrop;
+        return host;
     }
 
     public static Control BuildWhatsNewDialog(
@@ -245,10 +244,35 @@ public static class AquavelleOnboardingOverlayFactory
         var agreementCard = new InnvtExpandableAgreementCard
         {
             SummaryText = $"{AquavelleOnboardingContent.TermsSummary} ({coordinator.TermsAcceptanceSummary})",
+            TermsHighlights = AquavelleOnboardingContent.TermsHighlights,
             FullAgreementText = AquavelleOnboardingContent.FullAgreementText,
+            FullTermsBody = AquavelleOnboardingContent.FullAgreementText,
             IsExpanded = true,
             IsReducedMotion = appearance.EffectiveReduceMotion,
         };
+
+        var fullTermsSheet = new Border
+        {
+            Name = "PART_FullTermsSheet",
+            IsVisible = false,
+            CornerRadius = new CornerRadius(14),
+            BorderThickness = new Thickness(1),
+            BorderBrush = new SolidColorBrush(Color.FromArgb(90, 20, 148, 176)),
+            Padding = new Thickness(14),
+            Child = new ScrollViewer
+            {
+                MaxHeight = 240,
+                Content = new TextBlock
+                {
+                    Name = "PART_FullTermsDocumentText",
+                    Text = AquavelleOnboardingContent.FullAgreementText,
+                    TextWrapping = TextWrapping.Wrap,
+                    LineHeight = 20,
+                    FontSize = 13,
+                },
+            },
+        };
+        agreementCard.ReadFullTermsRequested += (_, _) => fullTermsSheet.IsVisible = !fullTermsSheet.IsVisible;
 
         var closeBtn = new Button
         {
@@ -268,6 +292,7 @@ public static class AquavelleOnboardingOverlayFactory
             {
                 new TextBlock { Text = "Terms & Privacy Promise", FontSize = 20, FontWeight = FontWeight.SemiBold },
                 agreementCard,
+                fullTermsSheet,
                 closeBtn,
             },
         });
@@ -714,21 +739,28 @@ public static class AquavelleOnboardingOverlayFactory
     {
         var close = new Button { Content = "Close" };
         close.Click += (_, _) => onClose();
-        return new ScrollViewer
+        var stack = new StackPanel
         {
-            Content = new StackPanel
+            Spacing = 12,
+            Margin = new Thickness(24),
+            MaxWidth = 560,
+        };
+        stack.Children.Add(new TextBlock { Text = "Terms & Privacy Promise", FontSize = 20, FontWeight = FontWeight.SemiBold });
+        foreach (var highlight in AquavelleOnboardingContent.TermsHighlights)
+        {
+            stack.Children.Add(new StackPanel
             {
-                Spacing = 12,
-                Margin = new Thickness(24),
-                MaxWidth = 560,
+                Spacing = 2,
                 Children =
                 {
-                    new TextBlock { Text = "Terms & Privacy Promise", FontSize = 20, FontWeight = FontWeight.SemiBold },
-                    new TextBlock { Text = AquavelleOnboardingContent.FullAgreementText, TextWrapping = TextWrapping.Wrap },
-                    close,
+                    new TextBlock { Text = highlight.Title, FontSize = 13, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap },
+                    new TextBlock { Text = highlight.Summary, FontSize = 12, Opacity = 0.85, TextWrapping = TextWrapping.Wrap },
                 },
-            },
-        };
+            });
+        }
+        stack.Children.Add(new TextBlock { Name = "PART_FullTermsDocumentText", Text = AquavelleOnboardingContent.FullAgreementText, TextWrapping = TextWrapping.Wrap });
+        stack.Children.Add(close);
+        return new ScrollViewer { Content = stack };
     }
 #endif
 }

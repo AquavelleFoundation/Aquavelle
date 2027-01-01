@@ -28,6 +28,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Headless.XUnit;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -337,6 +338,117 @@ public sealed class Wave33_OnboardingBackupWhatsNewTests : IDisposable
             window.Close();
         }
     }
+
+    [AvaloniaFact]
+    public async Task Wave37_DraggableOverlayChrome_SmoothTermsHighlights_ZeroFluentBlue_And_FullTermsSheet_WorkInLightAndDark()
+    {
+        foreach (var theme in new[] { ThemeVariant.Light, ThemeVariant.Dark })
+        {
+            var profileName = theme == ThemeVariant.Light ? "w37-light" : "w37-dark";
+            var identity = LocalStorageIdentity.ForDevelopmentAtRoot(_rootDir, profileName);
+            var coordinator = new AquavelleOnboardingCoordinator(
+                identity,
+                new StubPqcWorkspaceArchiveService(),
+                localFallbackRoot: Path.Combine(_rootDir, $"fallback-{profileName}"));
+
+            using var host = await CreateHostAsync(
+                Path.Combine(_rootDir, $"host-{profileName}"),
+                coordinator,
+                completeInitializationImmediately: true,
+                reduceMotion: true);
+            host.Window.RequestedThemeVariant = theme;
+            host.Window.Show();
+            Settle(host.Window);
+
+            Assert.True(host.Main.ShowOnboarding);
+            var gateHost = Assert.Single(host.Window.GetVisualDescendants().OfType<Innvt.Framework.Avalonia.Controls.Onboarding.InnvtStartupGateOverlayHost>());
+            var gateDragStrip = FindByName<Border>(gateHost, "PART_WindowDragStrip");
+            Assert.True(gateDragStrip.IsVisible);
+            Assert.True(gateDragStrip.IsHitTestVisible);
+            Assert.True(gateDragStrip.Height >= 44d);
+            Assert.Equal(Brushes.Transparent, gateDragStrip.Background);
+            if (OperatingSystem.IsMacOS())
+            {
+                Assert.True(gateDragStrip.Margin.Left >= 78d);
+            }
+
+            var flowHost = Assert.Single(host.Window.GetVisualDescendants().OfType<InnvtOnboardingFlowHost>());
+
+            var flowDragStrip = FindByName<Border>(flowHost, "PART_WindowDragStrip");
+            Assert.True(flowDragStrip.IsHitTestVisible);
+            Assert.True(flowDragStrip.Height >= 44d);
+            Assert.Equal(Brushes.Transparent, flowDragStrip.Background);
+
+            var agreementCard = Assert.Single(flowHost.GetVisualDescendants().OfType<InnvtExpandableAgreementCard>());
+            Assert.NotNull(agreementCard.TermsHighlights);
+            Assert.Equal(4, agreementCard.TermsHighlights!.Count);
+
+            var toggle = FindByName<ToggleButton>(agreementCard, "PART_AgreementToggle");
+            var body = FindByName<Border>(agreementCard, "PART_AgreementBody");
+            var overlay = FindByName<Grid>(flowHost, "PART_FullTermsOverlay");
+            Assert.False(body.IsVisible);
+            Assert.False(overlay.IsVisible);
+
+            toggle.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Settle(host.Window);
+
+            Assert.True(agreementCard.IsExpanded);
+            Assert.True(toggle.IsChecked);
+            Assert.True(body.IsVisible);
+
+            var toggleBorder = FindByName<Border>(toggle, "PART_DisclosureToggleBorder");
+            AssertNotFluentBlue(toggle.Background);
+            AssertNotFluentBlue(toggleBorder.Background);
+
+            var chevron = FindByName<Innvt.Framework.Avalonia.Controls.IconView>(agreementCard, "PART_AgreementChevron");
+            var rot = Assert.IsType<RotateTransform>(chevron.RenderTransform);
+            Assert.Equal(180d, rot.Angle);
+
+            for (var idx = 0; idx < 4; idx++)
+            {
+                Assert.NotNull(FindByName<Grid>(agreementCard, $"PART_TermsHighlight_{idx}"));
+            }
+
+            FindByName<Button>(agreementCard, "PART_ReadFullTermsButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Settle(host.Window);
+
+            Assert.True(flowHost.IsFullTermsOpen);
+            Assert.True(overlay.IsVisible);
+            var fullText = FindByName<TextBlock>(flowHost, "PART_FullTermsDocumentText").Text ?? string.Empty;
+            Assert.Contains("Local-First & Encrypted by Default", fullText, StringComparison.Ordinal);
+            Assert.Contains("Innvt One", fullText, StringComparison.Ordinal);
+            Assert.DoesNotContain("Pre-Release Template", fullText, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("never uses servers", fullText, StringComparison.OrdinalIgnoreCase);
+
+            FindByName<Button>(flowHost, "PART_DoneFullTermsButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Settle(host.Window);
+            Assert.False(flowHost.IsFullTermsOpen);
+            Assert.False(overlay.IsVisible);
+
+            // Completing onboarding hides the overlay drag strip once Workspace becomes active.
+            FindByName<Button>(flowHost, "PART_AgreeAndContinueButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Settle(host.Window);
+            var backupStep = Assert.Single(flowHost.GetVisualDescendants().OfType<InnvtBackupPreferenceStep>());
+            FindByName<Button>(backupStep, "PART_BackupContinueButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Settle(host.Window);
+            FindByName<Button>(flowHost, "PART_FinishButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Settle(host.Window);
+
+            Assert.True(host.Main.IsWorkspaceShellVisible);
+            Assert.False(gateDragStrip.IsVisible);
+            Assert.False(gateDragStrip.IsHitTestVisible);
+        }
+    }
+
+    private static void AssertNotFluentBlue(IBrush? brush)
+    {
+        if (brush is ISolidColorBrush solid)
+        {
+            var c = solid.Color;
+            var isFluentBlue = c.A > 180 && c.R < 50 && c.B > 170;
+            Assert.False(isFluentBlue, $"Unexpected Fluent checked blue color #{c.A:X2}{c.R:X2}{c.G:X2}{c.B:X2}");
+        }
+    }
 #else
     [Fact]
     public async Task OpenSourceContracts_GateAndConfiguredManifestRoundTrip_SucceedCleanly()
@@ -344,6 +456,12 @@ public sealed class Wave33_OnboardingBackupWhatsNewTests : IDisposable
         var identity = LocalStorageIdentity.ForDevelopmentAtRoot(_rootDir, "w33-oss");
         var customDir = Path.Combine(_rootDir, "oss-backups");
         Directory.CreateDirectory(customDir);
+
+        Assert.Equal(4, AquavelleOnboardingContent.TermsHighlights.Count);
+        Assert.DoesNotContain("Pre-Release Template", AquavelleOnboardingContent.FullAgreementText, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("never uses servers", AquavelleOnboardingContent.FullAgreementText, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Innvt One", AquavelleOnboardingContent.TermsSummary, StringComparison.Ordinal);
+        Assert.Contains("Innvt One", AquavelleOnboardingContent.FullAgreementText, StringComparison.Ordinal);
 
         var coordinator = new AquavelleOnboardingCoordinator(
             identity,
@@ -361,6 +479,39 @@ public sealed class Wave33_OnboardingBackupWhatsNewTests : IDisposable
         using var doc = JsonDocument.Parse(
             await File.ReadAllTextAsync(result.ManifestFilePath, TestContext.Current.CancellationToken));
         Assert.Equal("com.innvt.aquavelle", doc.RootElement.GetProperty("applicationId").GetString());
+    }
+
+    [AvaloniaFact]
+    public async Task OpenSource_Wave37_DragStrip_ActiveDuringOnboarding_And_HiddenOnWorkspace()
+    {
+        var identity = LocalStorageIdentity.ForDevelopmentAtRoot(_rootDir, "w37-oss-drag");
+        var coordinator = new AquavelleOnboardingCoordinator(
+            identity,
+            new StubPqcWorkspaceArchiveService(),
+            localFallbackRoot: Path.Combine(_rootDir, "oss-drag-fallback"));
+
+        using var host = await CreateHostAsync(
+            Path.Combine(_rootDir, "host-oss-drag"),
+            coordinator,
+            completeInitializationImmediately: true);
+        host.Window.Show();
+        Settle(host.Window);
+
+        Assert.True(host.Main.ShowOnboarding);
+        var dragStrip = FindByName<Border>(host.Window, "PART_WindowDragStrip");
+        Assert.True(dragStrip.IsVisible);
+        Assert.True(dragStrip.IsHitTestVisible);
+        Assert.True(dragStrip.Height >= 44d);
+        if (OperatingSystem.IsMacOS())
+        {
+            Assert.True(dragStrip.Margin.Left >= 78d);
+        }
+
+        host.Main.CompleteOnboarding(InnvtContractBackupProvider.LocalOnly, null, InnvtContractBackupCadence.Daily);
+        Settle(host.Window);
+        Assert.True(host.Main.IsWorkspaceShellVisible);
+        Assert.False(dragStrip.IsVisible);
+        Assert.False(dragStrip.IsHitTestVisible);
     }
 #endif
 
@@ -404,7 +555,8 @@ public sealed class Wave33_OnboardingBackupWhatsNewTests : IDisposable
     private static async Task<Wave33TestHost> CreateHostAsync(
         string directory,
         AquavelleOnboardingCoordinator coordinator,
-        bool completeInitializationImmediately)
+        bool completeInitializationImmediately,
+        bool reduceMotion = false)
     {
         Directory.CreateDirectory(directory);
         var initialization = new TestDatabaseInitialization();
@@ -438,7 +590,7 @@ public sealed class Wave33_OnboardingBackupWhatsNewTests : IDisposable
             await profile.InitializeCommand.ExecuteAsync(null);
         }
 
-        var appearance = new AppearanceViewModel(new NoopPreferences(), new ManualVisualEnvironment());
+        var appearance = new AppearanceViewModel(new NoopPreferences(reduceMotion), new ManualVisualEnvironment());
         await appearance.InitializeAsync();
         return new Wave33TestHost(initialization, workspace, profile, appearance, coordinator);
     }
@@ -629,9 +781,10 @@ public sealed class Wave33_OnboardingBackupWhatsNewTests : IDisposable
         public event EventHandler? FontScaleChanged { add { } remove { } }
     }
 
-    private sealed class NoopPreferences : IPresentationPreferenceStore
+    private sealed class NoopPreferences(bool reduceMotion = false) : IPresentationPreferenceStore
     {
-        public Task<PresentationPreferences> LoadAsync(CancellationToken ct = default) => Task.FromResult(new PresentationPreferences());
+        public Task<PresentationPreferences> LoadAsync(CancellationToken ct = default) =>
+            Task.FromResult(new PresentationPreferences(ReduceMotion: reduceMotion));
         public Task SaveAsync(PresentationPreferences preferences, CancellationToken ct = default) => Task.CompletedTask;
     }
 

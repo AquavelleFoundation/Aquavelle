@@ -29,6 +29,7 @@ public partial class MainView : UserControl
     private readonly InnvtStartupGateOverlayHost _startupGateHost;
 #else
     private readonly Grid _openSourceGateRoot;
+    private readonly Border _openSourceWindowDragStrip;
     private readonly ContentControl _openSourceWorkspaceLayer;
     private readonly ContentControl _openSourceRecoveryLayer;
     private readonly ContentControl _openSourceOnboardingLayer;
@@ -179,9 +180,15 @@ public partial class MainView : UserControl
         StartupGateHostSlot.Content = _startupGateHost;
 #else
         _openSourceWorkspaceLayer = CreateOpenSourceStageLayer("PART_WorkspaceLayer", workspaceLayer);
+        _openSourceWindowDragStrip = CreateOpenSourceWindowDragStrip();
         _openSourceRecoveryLayer = CreateOpenSourceStageLayer("PART_StartupRecoveryLayer");
         _openSourceOnboardingLayer = CreateOpenSourceStageLayer("PART_OnboardingLayer");
         _openSourceWhatsNewLayer = CreateOpenSourceStageLayer("PART_WhatsNewLayer");
+        _openSourceWorkspaceLayer.ZIndex = 0;
+        _openSourceWindowDragStrip.ZIndex = 1;
+        _openSourceRecoveryLayer.ZIndex = 2;
+        _openSourceOnboardingLayer.ZIndex = 2;
+        _openSourceWhatsNewLayer.ZIndex = 2;
         _openSourceGateRoot = new Grid
         {
             Name = "PART_StartupGateRoot",
@@ -190,6 +197,7 @@ public partial class MainView : UserControl
             Children =
             {
                 _openSourceWorkspaceLayer,
+                _openSourceWindowDragStrip,
                 _openSourceRecoveryLayer,
                 _openSourceOnboardingLayer,
                 _openSourceWhatsNewLayer,
@@ -425,6 +433,29 @@ public partial class MainView : UserControl
         IsEnabled = content is not null,
     };
 
+    private static Border CreateOpenSourceWindowDragStrip()
+    {
+        var strip = new Border
+        {
+            Name = "PART_WindowDragStrip",
+            Height = 44d,
+            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch,
+            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top,
+            Margin = new Thickness(OperatingSystem.IsMacOS() ? 78d : 0d, 0d, 0d, 0d),
+            Background = global::Avalonia.Media.Brushes.Transparent,
+            IsHitTestVisible = false,
+            IsVisible = false,
+        };
+        strip.PointerPressed += static (sender, e) =>
+        {
+            if (sender is Visual visual && e.GetCurrentPoint(visual).Properties.IsLeftButtonPressed)
+            {
+                (TopLevel.GetTopLevel(visual) as Window)?.BeginMoveDrag(e);
+            }
+        };
+        return strip;
+    }
+
     private void ApplyOpenSourceStage(AquavelleStartupStage stage)
     {
         var showWorkspace = stage == AquavelleStartupStage.Workspace;
@@ -434,6 +465,8 @@ public partial class MainView : UserControl
 
         _openSourceWorkspaceLayer.IsVisible = showWorkspace;
         _openSourceWorkspaceLayer.IsEnabled = showWorkspace;
+        _openSourceWindowDragStrip.IsVisible = !showWorkspace;
+        _openSourceWindowDragStrip.IsHitTestVisible = !showWorkspace;
         _openSourceRecoveryLayer.IsVisible = showRecovery;
         _openSourceRecoveryLayer.IsEnabled = showRecovery;
         _openSourceOnboardingLayer.IsVisible = showOnboarding;
