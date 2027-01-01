@@ -50,6 +50,8 @@ public sealed class MainViewModel : WorkspaceShellViewModel
     private Action? _quitHandler;
     private Func<CancellationToken, Task<string>>? _archiveAndResetOverride;
     private Func<CancellationToken, Task>? _legacyMigrationOverride;
+    private Func<CancellationToken, Task<bool>>? _restoreFromBackupOverride;
+    private string? _backupSummaryOverride;
     private bool _disposed;
     private bool _stopping;
     private bool _refreshPending;
@@ -232,6 +234,9 @@ public sealed class MainViewModel : WorkspaceShellViewModel
 
     public bool CanMigrateLegacyStartupWorkspace =>
         StartupRecoveryReason == InnvtStartupRecoveryReason.LegacyMigrationAvailable;
+
+    public bool CanRetryStartupRecovery =>
+        StartupRecoveryReason != InnvtStartupRecoveryReason.DowngradeRequired;
 #else
     public AquavelleStartupStage ActiveStartupStage =>
         ShowStartupRecovery
@@ -247,6 +252,9 @@ public sealed class MainViewModel : WorkspaceShellViewModel
 
     public bool CanMigrateLegacyStartupWorkspace =>
         StartupRecoveryReason == AquavelleStartupRecoveryReason.LegacyMigrationAvailable;
+
+    public bool CanRetryStartupRecovery =>
+        StartupRecoveryReason != AquavelleStartupRecoveryReason.DowngradeRequired;
 #endif
 
     public string? StartupRecoveryDiagnostics =>
@@ -254,6 +262,12 @@ public sealed class MainViewModel : WorkspaceShellViewModel
 
     public string? StartupRecoveryArchivePreview =>
         Onboarding is null ? null : AquavelleStartupRecovery.GetArchiveDestinationPreview(Onboarding.StorageIdentity);
+
+    public string? StartupRecoveryBackupSummary =>
+        _backupSummaryOverride ?? AquavelleStartupRecovery.TryDiscoverLatestBackupSummary(Onboarding);
+
+    public bool CanRestoreFromBackup =>
+        _restoreFromBackupOverride is not null || !string.IsNullOrWhiteSpace(StartupRecoveryBackupSummary);
 
     public bool CanArchiveAndStartFresh => Onboarding is not null || _archiveAndResetOverride is not null;
 
@@ -295,6 +309,7 @@ public sealed class MainViewModel : WorkspaceShellViewModel
 
     public IAsyncRelayCommand RetryStartupRecoveryCommand { get; }
     public IAsyncRelayCommand MigrateLegacyStartupWorkspaceCommand { get; }
+    public IAsyncRelayCommand RestoreFromBackupCommand { get; }
     public IAsyncRelayCommand ArchiveAndStartFreshCommand { get; }
     public IRelayCommand QuitStartupRecoveryCommand { get; }
 
@@ -307,6 +322,14 @@ public sealed class MainViewModel : WorkspaceShellViewModel
     }
 
     internal void AttachLegacyMigrationHandler(Func<CancellationToken, Task>? handler) => _legacyMigrationOverride = handler;
+
+    internal void AttachRestoreFromBackupHandler(Func<CancellationToken, Task<bool>>? handler, string? summaryPreview = null)
+    {
+        _restoreFromBackupOverride = handler;
+        _backupSummaryOverride = summaryPreview;
+        OnPropertyChanged(nameof(StartupRecoveryBackupSummary));
+        OnPropertyChanged(nameof(CanRestoreFromBackup));
+    }
 
     public bool ShowBackupPreferencesSheet
     {
@@ -413,6 +436,7 @@ public sealed class MainViewModel : WorkspaceShellViewModel
         });
         RetryStartupRecoveryCommand = new AsyncRelayCommand(RetryStartupRecoveryAsync);
         MigrateLegacyStartupWorkspaceCommand = new AsyncRelayCommand(MigrateLegacyStartupWorkspaceAsync);
+        RestoreFromBackupCommand = new AsyncRelayCommand(RestoreFromBackupAsync);
         ArchiveAndStartFreshCommand = new AsyncRelayCommand(ArchiveAndStartFreshAsync);
         QuitStartupRecoveryCommand = new RelayCommand(QuitStartupRecovery);
 
@@ -757,11 +781,7 @@ public sealed class MainViewModel : WorkspaceShellViewModel
                 }
 
                 if (_disposed || _stopping) return;
-                OnPropertyChanged(nameof(StartupRecoveryReason));
-                if (_disposed || _stopping) return;
-                OnPropertyChanged(nameof(StartupRecoveryDiagnostics));
-                if (_disposed || _stopping) return;
-                OnPropertyChanged(nameof(CanMigrateLegacyStartupWorkspace));
+                NotifyStartupRecoveryMetadataChanged();
             }
         }
         if (_disposed || _stopping) return;
@@ -808,9 +828,7 @@ public sealed class MainViewModel : WorkspaceShellViewModel
         {
             await Profile.InitializeCommand.ExecuteAsync(null);
             if (_disposed || _stopping) return;
-            OnPropertyChanged(nameof(StartupRecoveryReason));
-            OnPropertyChanged(nameof(StartupRecoveryDiagnostics));
-            OnPropertyChanged(nameof(CanMigrateLegacyStartupWorkspace));
+            NotifyStartupRecoveryMetadataChanged();
             if (!Profile.HasError)
             {
                 StartupRecoveryStatusMessage = null;
@@ -844,9 +862,7 @@ public sealed class MainViewModel : WorkspaceShellViewModel
             if (_disposed || _stopping) return;
             await Profile.InitializeCommand.ExecuteAsync(null);
             if (_disposed || _stopping) return;
-            OnPropertyChanged(nameof(StartupRecoveryReason));
-            OnPropertyChanged(nameof(StartupRecoveryDiagnostics));
-            OnPropertyChanged(nameof(CanMigrateLegacyStartupWorkspace));
+            NotifyStartupRecoveryMetadataChanged();
             if (!Profile.HasError)
             {
                 StartupRecoveryStatusMessage = null;
@@ -859,8 +875,64 @@ public sealed class MainViewModel : WorkspaceShellViewModel
             if (!_disposed && !_stopping)
             {
                 StartupRecoveryStatusMessage = "Your existing files are untouched. Try again or safely archive them to start fresh.";
-                OnPropertyChanged(nameof(StartupRecoveryReason));
-                OnPropertyChanged(nameof(StartupRecoveryDiagnostics));
+                NotifyStartupRecoveryMetadataChanged();
+            }
+        }
+        finally
+        {
+            if (!_disposed && !_stopping)
+            {
+                IsStartupRecoveryBusy = false;
+                StartupRecoveryBusyMessage = null;
+            }
+        }
+    }
+
+    private async Task RestoreFromBackupAsync()
+    {
+        if (_disposed || _stopping || !CanRestoreFromBackup) return;
+        IsStartupRecoveryBusy = true;
+        StartupRecoveryBusyMessage = "Restoring your saved workspace backup…";
+        StartupRecoveryStatusMessage = null;
+        try
+        {
+            var restored = false;
+            if (_restoreFromBackupOverride is not null)
+            {
+                restored = await _restoreFromBackupOverride(CancellationToken.None);
+            }
+            else if (Onboarding is not null)
+            {
+                restored = await Task.Run(() =>
+                    AquavelleStartupRecovery.TryRestoreLatestVerifiedMigrationSnapshot(Onboarding.StorageIdentity));
+            }
+
+            if (_disposed || _stopping) return;
+            if (!restored)
+            {
+                StartupRecoveryStatusMessage = "Your existing files remain untouched. We couldn't restore a verified local snapshot automatically.";
+                return;
+            }
+
+            EvaluateAndApplyOnboardingRoute();
+            await Profile.InitializeCommand.ExecuteAsync(null);
+            if (_disposed || _stopping) return;
+            NotifyStartupRecoveryMetadataChanged();
+            if (!Profile.HasError)
+            {
+                StartupRecoveryStatusMessage = null;
+                ShowStartupRecovery = false;
+            }
+            else
+            {
+                StartupRecoveryStatusMessage = "We restored your latest backup snapshot, though opening the workspace needs another look.";
+            }
+        }
+        catch (Exception)
+        {
+            if (!_disposed && !_stopping)
+            {
+                StartupRecoveryStatusMessage = "Your existing files remain untouched. We couldn't finish restoring from backup right now.";
             }
         }
         finally
@@ -897,9 +969,7 @@ public sealed class MainViewModel : WorkspaceShellViewModel
             EvaluateAndApplyOnboardingRoute();
             await Profile.InitializeCommand.ExecuteAsync(null);
             if (_disposed || _stopping) return;
-            OnPropertyChanged(nameof(StartupRecoveryReason));
-            OnPropertyChanged(nameof(StartupRecoveryDiagnostics));
-            OnPropertyChanged(nameof(CanMigrateLegacyStartupWorkspace));
+            NotifyStartupRecoveryMetadataChanged();
             if (!Profile.HasError)
             {
                 StartupRecoveryStatusMessage = null;
@@ -926,6 +996,21 @@ public sealed class MainViewModel : WorkspaceShellViewModel
                 StartupRecoveryBusyMessage = null;
             }
         }
+    }
+
+    private void NotifyStartupRecoveryMetadataChanged()
+    {
+        OnPropertyChanged(nameof(StartupRecoveryReason));
+        if (_disposed || _stopping) return;
+        OnPropertyChanged(nameof(StartupRecoveryDiagnostics));
+        if (_disposed || _stopping) return;
+        OnPropertyChanged(nameof(CanMigrateLegacyStartupWorkspace));
+        if (_disposed || _stopping) return;
+        OnPropertyChanged(nameof(CanRetryStartupRecovery));
+        if (_disposed || _stopping) return;
+        OnPropertyChanged(nameof(StartupRecoveryBackupSummary));
+        if (_disposed || _stopping) return;
+        OnPropertyChanged(nameof(CanRestoreFromBackup));
     }
 
     private void QuitStartupRecovery()

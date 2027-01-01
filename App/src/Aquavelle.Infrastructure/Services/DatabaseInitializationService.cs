@@ -1,25 +1,53 @@
 // SPDX-License-Identifier: MPL-2.0
+using System.Data.Common;
 using Aquavelle.Application.Exceptions;
 using Aquavelle.Application.Interfaces;
 using Aquavelle.Infrastructure.Data;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
-using System.Data.Common;
 using Innvt.Framework.Abstractions.Lifecycle;
+#if !INNVT_FRAMEWORK_OPENSOURCE
+using Innvt.Framework.Core.Recovery;
+#else
+using Innvt.Framework.Contracts.Storage;
+#endif
 
 namespace Aquavelle.Infrastructure.Services;
 
-public sealed class DatabaseInitializationService(LocalDatabaseFactory factory) : IDatabaseInitializationService
+public sealed class DatabaseInitializationService : IDatabaseInitializationService
 {
     private const int CurrentSchemaVersion = 3;
+    private readonly LocalDatabaseFactory factory;
+    private readonly Func<DbConnection, int, CancellationToken, ValueTask>? _postStepHook;
+
+    public DatabaseInitializationService(LocalDatabaseFactory factory)
+        : this(factory, null)
+    {
+    }
+
+    internal DatabaseInitializationService(
+        LocalDatabaseFactory factory,
+        Func<DbConnection, int, CancellationToken, ValueTask>? postStepHook)
+    {
+        this.factory = factory ?? throw new ArgumentNullException(nameof(factory));
+        _postStepHook = postStepHook;
+    }
+
+    internal string? LastPreMigrationSnapshotPath { get; private set; }
+    internal string? LastPreMigrationSnapshotSha384 { get; private set; }
 
     public async Task InitializeAsync(CancellationToken ct = default)
     {
+        LastPreMigrationSnapshotPath = null;
+        LastPreMigrationSnapshotSha384 = null;
+
         await using var db = await factory.CreateAsync(ct).ConfigureAwait(false);
         await db.Database.OpenConnectionAsync(ct).ConfigureAwait(false);
-        using var command = db.Database.GetDbConnection().CreateCommand();
+        var connection = db.Database.GetDbConnection();
 
         if (factory.UsesEncryption)
         {
+            using var command = connection.CreateCommand();
             command.CommandText = CipherVersionSql;
             var cipherVersion = await command.ExecuteScalarAsync(ct).ConfigureAwait(false);
             if (cipherVersion is not string { Length: > 0 })
@@ -28,43 +56,176 @@ public sealed class DatabaseInitializationService(LocalDatabaseFactory factory) 
 
         // A version marker alone does not establish a recognized App layout. Classify
         // this same open store before any migration SQL, including versioned stores.
-        var observation = await LocalDatabaseSchemaObserver.ObserveAsync(db.Database.GetDbConnection(), ct).ConfigureAwait(false);
+        var observation = await LocalDatabaseSchemaObserver.ObserveAsync(connection, ct).ConfigureAwait(false);
         var version = observation.UserVersion;
 
+        if (observation.Disposition == LocalDatabaseSchemaDisposition.ObservedEmpty)
+        {
+            await ApplyPendingSchemaStepsAsync(connection, version, runHook: false, ct).ConfigureAwait(false);
+            await ExecuteProjectionChecksAsync(connection, ct).ConfigureAwait(false);
+            return;
+        }
+
+        if (observation.Disposition == LocalDatabaseSchemaDisposition.UpgradeRequired)
+        {
+            await RunProtectedUpgradeAsync(connection, version, ct).ConfigureAwait(false);
+            return;
+        }
+
+        // Even a versioned database must have the expected table before startup is declared ready.
+        await ExecuteProjectionChecksAsync(connection, ct).ConfigureAwait(false);
+    }
+
+    private async Task RunProtectedUpgradeAsync(DbConnection connection, int baselineVersion, CancellationToken ct)
+    {
+        var appVersion = typeof(DatabaseInitializationService).Assembly.GetName().Version?.ToString(3) ?? "0.4.4";
+#if !INNVT_FRAMEWORK_OPENSOURCE
+        var options = new InnvtDatabaseMigrationOptions
+        {
+            ApplicationId = "com.innvt.aquavelle",
+            CurrentAppVersion = appVersion,
+            DatabaseFilePath = factory.DatabasePath,
+            MaxRetainedSnapshots = InnvtDatabaseMigrationOptions.DefaultMaxRetainedSnapshots,
+            RequireIntegrityCheckBeforeAndAfter = true,
+            LegacyBaselineVersionProbeAsync = (_, _) => ValueTask.FromResult(baselineVersion),
+            PrepareDatabaseFileReplacementAsync = _ =>
+            {
+                SqliteConnection.ClearAllPools();
+                return ValueTask.CompletedTask;
+            },
+        };
+
+        var report = await InnvtDatabaseMigrationSnapshotGuard.ExecuteProtectedUpgradeAsync(
+            connection,
+            options,
+            CurrentSchemaVersion,
+            (conn, innerCt) => ApplyProtectedUpgradeStepsAsync(conn, baselineVersion, innerCt),
+            ct).ConfigureAwait(false);
+
+        LastPreMigrationSnapshotPath = report.PreMigrationSnapshotPath;
+        LastPreMigrationSnapshotSha384 = report.PreMigrationSnapshotSha384;
+
+        switch (report.Outcome)
+        {
+            case InnvtMigrationOutcome.Migrated:
+            case InnvtMigrationOutcome.UpToDate:
+                return;
+            case InnvtMigrationOutcome.RestoredPreMigrationSnapshotAfterFailure:
+                throw new LocalStorageException(
+                    $"Database update paused and automatically restored your pre-update snapshot with zero data loss. {report.DiagnosticMessage}");
+            case InnvtMigrationOutcome.IntegrityCheckFailedBeforeMigration:
+                throw new LocalStorageException(
+                    $"Pre-migration database integrity check failed; no changes were made. {report.DiagnosticMessage}");
+            case InnvtMigrationOutcome.DowngradeDetected:
+                throw new LocalStorageException(
+                    $"Your local data was saved by a newer version of Aquavelle. {report.DiagnosticMessage}");
+            default:
+                throw new LocalStorageException(
+                    $"Database update could not finish cleanly. {report.DiagnosticMessage}");
+        }
+#else
+        var options = new InnvtContractDatabaseMigrationOptions
+        {
+            ApplicationId = "com.innvt.aquavelle",
+            CurrentAppVersion = appVersion,
+            DatabaseFilePath = factory.DatabasePath,
+            MaxRetainedSnapshots = InnvtContractDatabaseMigrationOptions.DefaultMaxRetainedSnapshots,
+            RequireIntegrityCheckBeforeAndAfter = true,
+            LegacyBaselineVersionProbeAsync = (_, _) => ValueTask.FromResult(baselineVersion),
+            PrepareDatabaseFileReplacementAsync = _ =>
+            {
+                SqliteConnection.ClearAllPools();
+                return ValueTask.CompletedTask;
+            },
+        };
+
+        var report = await InnvtContractDatabaseMigrationSnapshotGuard.ExecuteProtectedUpgradeAsync(
+            connection,
+            options,
+            CurrentSchemaVersion,
+            (conn, innerCt) => ApplyProtectedUpgradeStepsAsync(conn, baselineVersion, innerCt),
+            ct).ConfigureAwait(false);
+
+        LastPreMigrationSnapshotPath = report.PreMigrationSnapshotPath;
+        LastPreMigrationSnapshotSha384 = report.PreMigrationSnapshotSha384;
+
+        switch (report.Outcome)
+        {
+            case InnvtContractMigrationOutcome.Migrated:
+            case InnvtContractMigrationOutcome.UpToDate:
+                return;
+            case InnvtContractMigrationOutcome.RestoredPreMigrationSnapshotAfterFailure:
+                throw new LocalStorageException(
+                    $"Database update paused and automatically restored your pre-update snapshot with zero data loss. {report.DiagnosticMessage}");
+            case InnvtContractMigrationOutcome.IntegrityCheckFailedBeforeMigration:
+                throw new LocalStorageException(
+                    $"Pre-migration database integrity check failed; no changes were made. {report.DiagnosticMessage}");
+            case InnvtContractMigrationOutcome.DowngradeDetected:
+                throw new LocalStorageException(
+                    $"Your local data was saved by a newer version of Aquavelle. {report.DiagnosticMessage}");
+            default:
+                throw new LocalStorageException(
+                    $"Database update could not finish cleanly. {report.DiagnosticMessage}");
+        }
+#endif
+    }
+
+    private async ValueTask<int> ApplyProtectedUpgradeStepsAsync(DbConnection connection, int startVersion, CancellationToken ct)
+    {
+        await ApplyPendingSchemaStepsAsync(connection, startVersion, runHook: true, ct).ConfigureAwait(false);
+        await ExecuteProjectionChecksAsync(connection, ct).ConfigureAwait(false);
+        return CurrentSchemaVersion;
+    }
+
+    private async Task ApplyPendingSchemaStepsAsync(DbConnection connection, int version, bool runHook, CancellationToken ct)
+    {
         if (version == 0)
         {
             // The same observation already validated empty or recognized legacy metadata.
             // The factory has opened the connection; this is not pre-open ownership admission.
-            await using var transaction = await db.Database.BeginTransactionAsync(ct).ConfigureAwait(false);
-            await db.Database.ExecuteSqlRawAsync(CreateProfilesSql, ct).ConfigureAwait(false);
-
-            // Validate the original EnsureCreated schema before adopting it; never recreate user tables.
-            await db.Database.ExecuteSqlRawAsync(ProfileProjectionSql, ct).ConfigureAwait(false);
-            await db.Database.ExecuteSqlRawAsync(ProfileVersionSql, ct).ConfigureAwait(false);
+            await using var transaction = await connection.BeginTransactionAsync(ct).ConfigureAwait(false);
+            await ExecuteSqlAsync(connection, transaction, CreateProfilesSql, ct).ConfigureAwait(false);
+            await ExecuteSqlAsync(connection, transaction, ProfileProjectionSql, ct).ConfigureAwait(false);
+            await ExecuteSqlAsync(connection, transaction, ProfileVersionSql, ct).ConfigureAwait(false);
             await transaction.CommitAsync(ct).ConfigureAwait(false);
             version = 1;
         }
 
         if (version == 1)
         {
-            await using var transaction = await db.Database.BeginTransactionAsync(ct).ConfigureAwait(false);
-            await db.Database.ExecuteSqlRawAsync(CreateWorkspaceSql, ct).ConfigureAwait(false);
+            await using var transaction = await connection.BeginTransactionAsync(ct).ConfigureAwait(false);
+            await ExecuteSqlAsync(connection, transaction, CreateWorkspaceSql, ct).ConfigureAwait(false);
             await transaction.CommitAsync(ct).ConfigureAwait(false);
             version = 2;
         }
 
         if (version == 2)
         {
-            await using var transaction = await db.Database.BeginTransactionAsync(ct).ConfigureAwait(false);
-            await db.Database.ExecuteSqlRawAsync(CreateAttachmentsSql, ct).ConfigureAwait(false);
+            await using var transaction = await connection.BeginTransactionAsync(ct).ConfigureAwait(false);
+            await ExecuteSqlAsync(connection, transaction, CreateAttachmentsSql, ct).ConfigureAwait(false);
             await transaction.CommitAsync(ct).ConfigureAwait(false);
         }
 
-        // Even a versioned database must have the expected table before startup is declared ready.
-        await db.Database.ExecuteSqlRawAsync(ProfileProjectionSql, ct).ConfigureAwait(false);
-        await db.Database.ExecuteSqlRawAsync(ProjectProjectionSql, ct).ConfigureAwait(false);
-        await db.Database.ExecuteSqlRawAsync(EntryProjectionSql, ct).ConfigureAwait(false);
-        await db.Database.ExecuteSqlRawAsync(AttachmentProjectionSql, ct).ConfigureAwait(false);
+        if (runHook && _postStepHook is not null)
+        {
+            await _postStepHook(connection, CurrentSchemaVersion, ct).ConfigureAwait(false);
+        }
+    }
+
+    private static async Task ExecuteProjectionChecksAsync(DbConnection connection, CancellationToken ct)
+    {
+        await ExecuteSqlAsync(connection, null, ProfileProjectionSql, ct).ConfigureAwait(false);
+        await ExecuteSqlAsync(connection, null, ProjectProjectionSql, ct).ConfigureAwait(false);
+        await ExecuteSqlAsync(connection, null, EntryProjectionSql, ct).ConfigureAwait(false);
+        await ExecuteSqlAsync(connection, null, AttachmentProjectionSql, ct).ConfigureAwait(false);
+    }
+
+    private static async Task ExecuteSqlAsync(DbConnection connection, DbTransaction? transaction, string sql, CancellationToken ct)
+    {
+        await using var cmd = connection.CreateCommand();
+        cmd.Transaction = transaction;
+        cmd.CommandText = sql;
+        await cmd.ExecuteNonQueryAsync(ct).ConfigureAwait(false);
     }
     /// <summary>Runs the canonical App migration SQL in the caller's already-open, still-owned transaction.</summary>
     /// <remarks>The caller must invoke this inside its actual admitted synchronous store scope.

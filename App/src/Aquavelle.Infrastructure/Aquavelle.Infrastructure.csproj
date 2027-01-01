@@ -18,7 +18,13 @@
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
   </ItemGroup>
 
-  <ItemGroup Condition="'$(InnvtFrameworkMode)' != 'LocalSource'">
+  <ItemGroup Condition="'$(InnvtFrameworkMode)' == 'OfficialPackage'">
+    <PackageReference Include="Innvt.Framework.Contracts" />
+    <PackageReference Include="Innvt.Framework.Contracts.Crypto" />
+    <PackageReference Include="Innvt.Framework.Core" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(InnvtFrameworkMode)' == 'OpenSource'">
     <PackageReference Include="Innvt.Framework.Contracts" />
     <PackageReference Include="Innvt.Framework.Contracts.Crypto" />
   </ItemGroup>
@@ -26,6 +32,7 @@
   <ItemGroup Condition="'$(InnvtFrameworkMode)' == 'LocalSource'">
     <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Contracts/Innvt.Framework.Contracts.csproj" />
     <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Contracts.Crypto/Innvt.Framework.Contracts.Crypto.csproj" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Core/Innvt.Framework.Core.csproj" />
   </ItemGroup>
 
   <ItemGroup>

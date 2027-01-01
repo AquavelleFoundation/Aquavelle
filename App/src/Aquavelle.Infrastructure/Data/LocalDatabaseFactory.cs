@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 using Aquavelle.Application.Exceptions;
 using Aquavelle.Application.Services;
+using System.Data;
 using System.Data.Common;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
@@ -49,6 +50,7 @@ public sealed class LocalDatabaseFactory(string databasePath, bool useEncryption
     }
 
     public bool UsesEncryption => useEncryption;
+    internal string DatabasePath => Path.GetFullPath(databasePath);
 
     // Read an existing store without initializing storage or creating a device key.
     // Read-only WAL access can still require SQLite's coordination files; this is not
@@ -127,6 +129,17 @@ public sealed class LocalDatabaseFactory(string databasePath, bool useEncryption
             command.CommandText = "PRAGMA key = " + quotedKey + ";";
             await command.ExecuteNonQueryAsync(ct).ConfigureAwait(false);
             ct.ThrowIfCancellationRequested();
+
+            // Re-apply SQLCipher key if a guard (e.g. pre-migration snapshot capture/restore) closes and reopens this connection.
+            connection.StateChange += (_, args) =>
+            {
+                if (args.OriginalState != ConnectionState.Open && args.CurrentState == ConnectionState.Open)
+                {
+                    using var rekey = connection.CreateCommand();
+                    rekey.CommandText = "PRAGMA key = " + quotedKey + ";";
+                    rekey.ExecuteNonQuery();
+                }
+            };
 
             var options = new DbContextOptionsBuilder<AquavelleDbContext>()
                 .UseSqlite(connection, contextOwnsConnection: true).Options;

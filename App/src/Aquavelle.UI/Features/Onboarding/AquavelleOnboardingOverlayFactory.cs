@@ -44,6 +44,7 @@ public static class AquavelleOnboardingOverlayFactory
                 VerticalAlignment = VerticalAlignment.Center,
             },
             RetryCommand = vm.RetryStartupRecoveryCommand,
+            RestoreFromBackupCommand = vm.RestoreFromBackupCommand,
             MigrateLegacyCommand = vm.MigrateLegacyStartupWorkspaceCommand,
             ArchiveAndStartFreshCommand = vm.ArchiveAndStartFreshCommand,
             QuitCommand = vm.QuitStartupRecoveryCommand,
@@ -66,7 +67,9 @@ public static class AquavelleOnboardingOverlayFactory
         host.ErrorSummary = null;
         host.DetailDiagnostics = vm.StartupRecoveryDiagnostics;
         host.ArchiveDestinationPreview = vm.StartupRecoveryArchivePreview;
-        host.CanRetry = true;
+        host.CanRetry = vm.CanRetryStartupRecovery;
+        host.CanRestoreFromBackup = vm.CanRestoreFromBackup;
+        host.BackupSummaryPreview = vm.StartupRecoveryBackupSummary;
         host.CanMigrateLegacyKey = vm.CanMigrateLegacyStartupWorkspace;
         host.CanArchiveAndStartFresh = vm.CanArchiveAndStartFresh;
         host.IsSolid = vm.Appearance.EffectiveSolid;
@@ -465,12 +468,35 @@ public static class AquavelleOnboardingOverlayFactory
             IsVisible = false,
             TextWrapping = TextWrapping.Wrap,
         };
+        private readonly Border _backupSummaryBanner = new()
+        {
+            Name = "PART_BackupSummaryBanner",
+            IsVisible = false,
+            CornerRadius = new CornerRadius(12),
+            BorderThickness = new Thickness(1),
+            BorderBrush = new SolidColorBrush(Color.FromArgb(90, 20, 148, 176)),
+            Padding = new Thickness(12, 8),
+        };
+        private readonly TextBlock _backupSummaryText = new()
+        {
+            Name = "PART_BackupSummaryText",
+            FontSize = 12,
+            TextWrapping = TextWrapping.Wrap,
+        };
         private readonly Button _retryButton = new()
         {
             Name = "PART_RetryButton",
             Content = "Try Again",
             Classes = { "primary" },
             MinHeight = 44,
+        };
+        private readonly Button _restoreBackupButton = new()
+        {
+            Name = "PART_RestoreBackupButton",
+            Content = "Restore from Backup",
+            Classes = { "secondary" },
+            MinHeight = 44,
+            IsVisible = false,
         };
         private readonly Button _migrateButton = new()
         {
@@ -524,6 +550,13 @@ public static class AquavelleOnboardingOverlayFactory
                     vm.RetryStartupRecoveryCommand.Execute(null);
                 }
             };
+            _restoreBackupButton.Click += (_, _) =>
+            {
+                if (!_isBusy && vm.RestoreFromBackupCommand.CanExecute(null))
+                {
+                    vm.RestoreFromBackupCommand.Execute(null);
+                }
+            };
             _migrateButton.Click += (_, _) =>
             {
                 if (!_isBusy && vm.MigrateLegacyStartupWorkspaceCommand.CanExecute(null))
@@ -575,6 +608,8 @@ public static class AquavelleOnboardingOverlayFactory
                 },
             };
 
+            _backupSummaryBanner.Child = _backupSummaryText;
+
             _surface.Child = new StackPanel
             {
                 Spacing = 12,
@@ -589,6 +624,7 @@ public static class AquavelleOnboardingOverlayFactory
                     _errorTitleText,
                     _errorSummaryText,
                     _technicalCard,
+                    _backupSummaryBanner,
                     _statusText,
                     _archiveConfirmBanner,
                     _busyText,
@@ -598,7 +634,7 @@ public static class AquavelleOnboardingOverlayFactory
                         Orientation = Orientation.Horizontal,
                         ItemSpacing = 8,
                         LineSpacing = 8,
-                        Children = { _retryButton, _migrateButton, _archiveButton, _quitButton },
+                        Children = { _retryButton, _restoreBackupButton, _migrateButton, _archiveButton, _quitButton },
                     },
                 },
             };
@@ -645,7 +681,27 @@ public static class AquavelleOnboardingOverlayFactory
             _busyText.Text = string.IsNullOrWhiteSpace(vm.StartupRecoveryBusyMessage) ? "Working…" : vm.StartupRecoveryBusyMessage;
             _busyText.IsVisible = _isBusy;
 
+            var canRetry = vm.CanRetryStartupRecovery;
+            var canRestore = vm.CanRestoreFromBackup;
+            var backupSummary = vm.StartupRecoveryBackupSummary;
+            var hasBackupPreview = canRestore && !string.IsNullOrWhiteSpace(backupSummary);
+            _backupSummaryText.Text = hasBackupPreview ? $"Latest encrypted backup: {backupSummary!.Trim()}" : string.Empty;
+            _backupSummaryBanner.IsVisible = hasBackupPreview;
+
+            var preferRestorePrimary = canRestore
+                && (!canRetry || vm.StartupRecoveryReason is AquavelleStartupRecoveryReason.ProfileCorruptOrLocked or AquavelleStartupRecoveryReason.BackupAvailable);
+            _retryButton.Classes.Set("primary", canRetry && !preferRestorePrimary);
+            _retryButton.Classes.Set("secondary", !canRetry || preferRestorePrimary);
+            _restoreBackupButton.Classes.Set("primary", preferRestorePrimary);
+            _restoreBackupButton.Classes.Set("secondary", !preferRestorePrimary);
+            _archiveButton.Classes.Set("primary", false);
+            _archiveButton.Classes.Set("destructive", false);
+            _archiveButton.Classes.Set("secondary", true);
+
+            _retryButton.IsVisible = canRetry;
             _retryButton.IsEnabled = !_isBusy;
+            _restoreBackupButton.IsVisible = canRestore;
+            _restoreBackupButton.IsEnabled = !_isBusy;
             _migrateButton.IsVisible = vm.CanMigrateLegacyStartupWorkspace;
             _migrateButton.IsEnabled = !_isBusy;
             _archiveButton.IsVisible = _canArchiveAndStartFresh;
