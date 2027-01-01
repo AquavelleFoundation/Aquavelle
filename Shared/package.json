@@ -3,10 +3,14 @@
   "private": true,
   "version": "0.1.0",
   "description": "Build-time exports of the unchanged Aquavelle logo for native app icons",
-  "engines": { "node": ">=20.9.0" },
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
     "generate:app-icons": "node scripts/generate-app-icons.mjs",
     "check:app-icons": "node scripts/generate-app-icons.mjs --check"
   },
-  "devDependencies": { "sharp": "0.35.4" }
+  "devDependencies": {
+    "sharp": "0.35.6"
+  }
 }
