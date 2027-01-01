@@ -48,7 +48,6 @@ public sealed class MainViewModel : WorkspaceShellViewModel
     private string? _startupRecoveryBusyMessage;
     private string? _startupRecoveryStatusMessage;
     private Action? _quitHandler;
-    private Func<CancellationToken, Task<string>>? _archiveAndResetOverride;
     private Func<CancellationToken, Task>? _legacyMigrationOverride;
     private Func<CancellationToken, Task<bool>>? _restoreFromBackupOverride;
     private string? _backupSummaryOverride;
@@ -260,16 +259,11 @@ public sealed class MainViewModel : WorkspaceShellViewModel
     public string? StartupRecoveryDiagnostics =>
         AquavelleStartupRecovery.BuildSafeDiagnostics(Profile.StartupRecoveryDetails, Profile.LastInitializationException);
 
-    public string? StartupRecoveryArchivePreview =>
-        Onboarding is null ? null : AquavelleStartupRecovery.GetArchiveDestinationPreview(Onboarding.StorageIdentity);
-
     public string? StartupRecoveryBackupSummary =>
         _backupSummaryOverride ?? AquavelleStartupRecovery.TryDiscoverLatestBackupSummary(Onboarding);
 
     public bool CanRestoreFromBackup =>
         _restoreFromBackupOverride is not null || !string.IsNullOrWhiteSpace(StartupRecoveryBackupSummary);
-
-    public bool CanArchiveAndStartFresh => Onboarding is not null || _archiveAndResetOverride is not null;
 
     public bool IsStartupRecoveryBusy
     {
@@ -310,16 +304,9 @@ public sealed class MainViewModel : WorkspaceShellViewModel
     public IAsyncRelayCommand RetryStartupRecoveryCommand { get; }
     public IAsyncRelayCommand MigrateLegacyStartupWorkspaceCommand { get; }
     public IAsyncRelayCommand RestoreFromBackupCommand { get; }
-    public IAsyncRelayCommand ArchiveAndStartFreshCommand { get; }
     public IRelayCommand QuitStartupRecoveryCommand { get; }
 
     internal void AttachQuitHandler(Action? quitHandler) => _quitHandler = quitHandler;
-
-    internal void AttachArchiveAndResetHandler(Func<CancellationToken, Task<string>>? handler)
-    {
-        _archiveAndResetOverride = handler;
-        OnPropertyChanged(nameof(CanArchiveAndStartFresh));
-    }
 
     internal void AttachLegacyMigrationHandler(Func<CancellationToken, Task>? handler) => _legacyMigrationOverride = handler;
 
@@ -437,7 +424,6 @@ public sealed class MainViewModel : WorkspaceShellViewModel
         RetryStartupRecoveryCommand = new AsyncRelayCommand(RetryStartupRecoveryAsync);
         MigrateLegacyStartupWorkspaceCommand = new AsyncRelayCommand(MigrateLegacyStartupWorkspaceAsync);
         RestoreFromBackupCommand = new AsyncRelayCommand(RestoreFromBackupAsync);
-        ArchiveAndStartFreshCommand = new AsyncRelayCommand(ArchiveAndStartFreshAsync);
         QuitStartupRecoveryCommand = new RelayCommand(QuitStartupRecovery);
 
         if (workspace is not null)
@@ -874,7 +860,7 @@ public sealed class MainViewModel : WorkspaceShellViewModel
         {
             if (!_disposed && !_stopping)
             {
-                StartupRecoveryStatusMessage = "Your existing files are untouched. Try again or safely archive them to start fresh.";
+                StartupRecoveryStatusMessage = "Your existing files are untouched. Try again, restore from a backup, or quit safely.";
                 NotifyStartupRecoveryMetadataChanged();
             }
         }
@@ -933,59 +919,6 @@ public sealed class MainViewModel : WorkspaceShellViewModel
             if (!_disposed && !_stopping)
             {
                 StartupRecoveryStatusMessage = "Your existing files remain untouched. We couldn't finish restoring from backup right now.";
-            }
-        }
-        finally
-        {
-            if (!_disposed && !_stopping)
-            {
-                IsStartupRecoveryBusy = false;
-                StartupRecoveryBusyMessage = null;
-            }
-        }
-    }
-
-    private async Task ArchiveAndStartFreshAsync()
-    {
-        if (_disposed || _stopping || !CanArchiveAndStartFresh) return;
-        IsStartupRecoveryBusy = true;
-        StartupRecoveryBusyMessage = "Archiving your existing workspace safely…";
-        StartupRecoveryStatusMessage = null;
-        string? archivedFolder = null;
-        try
-        {
-            if (_archiveAndResetOverride is not null)
-            {
-                archivedFolder = await _archiveAndResetOverride(CancellationToken.None);
-                Onboarding?.ResetForFreshStart();
-            }
-            else if (Onboarding is not null)
-            {
-                archivedFolder = await Task.Run(() =>
-                    AquavelleStartupRecovery.ArchiveWorkspaceAndReset(Onboarding.StorageIdentity, Onboarding));
-            }
-
-            if (_disposed || _stopping) return;
-            EvaluateAndApplyOnboardingRoute();
-            await Profile.InitializeCommand.ExecuteAsync(null);
-            if (_disposed || _stopping) return;
-            NotifyStartupRecoveryMetadataChanged();
-            if (!Profile.HasError)
-            {
-                StartupRecoveryStatusMessage = null;
-                ShowStartupRecovery = false;
-            }
-            else
-            {
-                var folderLabel = string.IsNullOrWhiteSpace(archivedFolder) ? "recovery-archives" : Path.GetFileName(archivedFolder);
-                StartupRecoveryStatusMessage = $"Previous data was safely archived under {folderLabel}, though opening the new workspace needs another look.";
-            }
-        }
-        catch (Exception)
-        {
-            if (!_disposed && !_stopping)
-            {
-                StartupRecoveryStatusMessage = "Your existing files remain untouched. We couldn't finish archiving right now.";
             }
         }
         finally

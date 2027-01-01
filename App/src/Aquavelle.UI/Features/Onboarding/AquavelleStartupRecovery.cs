@@ -40,19 +40,13 @@ public enum AquavelleStartupRecoveryReason
 #endif
 
 /// <summary>
-/// Cross-platform Wave 34 calm startup-recovery classifier, sanitizer, and non-destructive
-/// archive-and-start-fresh helper.
+/// Cross-platform Wave 34–36 calm startup-recovery classifier, sanitizer, and verified
+/// backup/snapshot recovery helper.
 /// </summary>
 public static partial class AquavelleStartupRecovery
 {
     [GeneratedRegex(@"(?i)(?:password|pragma\s+key|token|secret)\s*=\s*[^\s;]+", RegexOptions.CultureInvariant)]
     private static partial Regex SensitiveAssignmentPattern();
-
-    public static string GetArchiveDestinationPreview(LocalStorageIdentity identity)
-    {
-        ArgumentNullException.ThrowIfNull(identity);
-        return Path.Combine(identity.DataDirectory, "recovery-archives");
-    }
 
     public static string? BuildSafeDiagnostics(string? explicitDetails, Exception? error)
     {
@@ -114,16 +108,16 @@ public static partial class AquavelleStartupRecovery
         {
             AquavelleStartupRecoveryReason.KeychainDenied => (
                 $"{displayName} needs permission to open your saved workspace",
-                "Access to your saved security key was declined. Try again after granting permission, keep your existing workspace, or safely archive it to start fresh."),
+                "Access to your saved security key was declined. Try again after granting permission, restore from a backup, or quit safely."),
             AquavelleStartupRecoveryReason.KeychainUnavailable => (
                 "We couldn't open your saved workspace",
-                $"{displayName} couldn't unlock your saved workspace on this device right now. Your files are safe and unchanged. Try again, safely archive them to start fresh, or quit."),
+                $"{displayName} couldn't unlock your saved workspace on this device right now. Your files are safe and unchanged. Try again, restore from a backup, or quit."),
             AquavelleStartupRecoveryReason.ProfileCorruptOrLocked => (
                 "We couldn't open your saved workspace",
-                $"Another copy of {displayName} may still be closing, or saved data needs recovery. Your existing files remain untouched — restore from a backup or safely archive them to start fresh."),
+                $"Another copy of {displayName} may still be closing, or saved data needs recovery. Your existing files remain untouched — restore from a backup, try again, or quit."),
             AquavelleStartupRecoveryReason.LegacyMigrationAvailable => (
                 "Previous workspace update ready",
-                $"{displayName} found an earlier workspace on this device that needs a one-time update. Keep your existing data with one click, or safely archive it to start fresh."),
+                $"{displayName} found an earlier workspace on this device that needs a one-time update. Keep your existing data with one click or quit safely."),
             AquavelleStartupRecoveryReason.DowngradeRequired => (
                 $"Update {displayName} to open this workspace",
                 $"This local data was saved by a newer version of {displayName}. Your files are safe and untouched — install the latest version to continue without losing any data."),
@@ -263,53 +257,6 @@ public static partial class AquavelleStartupRecovery
         }
 
         return false;
-    }
-
-    public static string ArchiveWorkspaceAndReset(
-        LocalStorageIdentity identity,
-        AquavelleOnboardingCoordinator? onboarding)
-    {
-        ArgumentNullException.ThrowIfNull(identity);
-
-        var dataDir = Path.GetFullPath(identity.DataDirectory);
-        EnsureDirectoryChainNotSymlink(dataDir);
-        Directory.CreateDirectory(dataDir);
-        EnsurePathNotSymlink(dataDir);
-
-        var archiveRoot = GetArchiveDestinationPreview(identity);
-        EnsurePathNotSymlink(archiveRoot);
-        Directory.CreateDirectory(archiveRoot);
-        EnsurePathNotSymlink(archiveRoot);
-
-        var stamp = $"{DateTimeOffset.UtcNow:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}"[..24];
-        var bundleDir = Path.Combine(archiveRoot, $"workspace-{stamp}");
-        Directory.CreateDirectory(bundleDir);
-        EnsurePathNotSymlink(bundleDir);
-
-        var dbPath = Path.GetFullPath(identity.DatabasePath);
-        string[] candidateFiles =
-        [
-            dbPath,
-            dbPath + "-wal",
-            dbPath + "-shm",
-            dbPath + "-journal",
-            Path.Combine(dataDir, "onboarding-state.v1.json"),
-        ];
-
-        foreach (var candidate in candidateFiles)
-        {
-            if (!File.Exists(candidate))
-            {
-                continue;
-            }
-
-            EnsurePathNotSymlink(candidate);
-            var target = Path.Combine(bundleDir, Path.GetFileName(candidate));
-            File.Move(candidate, target, overwrite: false);
-        }
-
-        onboarding?.ResetForFreshStart();
-        return bundleDir;
     }
 
     private static int ClassifyIndex(Exception? error, string? details)

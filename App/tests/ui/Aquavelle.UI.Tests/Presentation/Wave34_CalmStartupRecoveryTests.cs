@@ -122,14 +122,16 @@ public sealed class Wave34_CalmStartupRecoveryTests : IDisposable
                 Assert.InRange(Math.Abs(center - (width / 2.0)), 0, 4.0);
             }
 
-            // Verify zero technical jargon in visible copy across all recovery reasons.
+            // Verify zero technical jargon or archive prompts in visible copy across all recovery reasons.
+            Assert.Null(FindOptionalByName<Button>(recoveryHost, "PART_ArchiveButton"));
+            Assert.Null(FindOptionalByName<Border>(recoveryHost, "PART_ArchiveConfirmBanner"));
             foreach (var reason in Enum.GetValues<InnvtStartupRecoveryReason>())
             {
                 recoveryHost.Reason = reason;
                 Settle(host.Window);
                 var title = FindByName<TextBlock>(recoveryHost, "PART_ErrorTitle").Text ?? string.Empty;
                 var summary = FindByName<TextBlock>(recoveryHost, "PART_ErrorSummary").Text ?? string.Empty;
-                foreach (var forbidden in new[] { "keychain", "sqlcipher", "sqlite", "vault" })
+                foreach (var forbidden in new[] { "keychain", "sqlcipher", "sqlite", "vault", "archive", "start fresh" })
                 {
                     Assert.DoesNotContain(forbidden, title, StringComparison.OrdinalIgnoreCase);
                     Assert.DoesNotContain(forbidden, summary, StringComparison.OrdinalIgnoreCase);
@@ -162,23 +164,19 @@ public sealed class Wave34_CalmStartupRecoveryTests : IDisposable
     }
 
     [AvaloniaFact]
-    public async Task StartupRecovery_ArchiveAndStartFresh_ArchivesExistingFiles_ResetsOnboarding_And_EntersFirstRun()
+    public async Task StartupRecovery_ZeroGarbage_HasNoArchiveControls_And_RetryRecoversWithoutArchiveDirectory()
     {
-        var identity = LocalStorageIdentity.ForDevelopmentAtRoot(_rootDir, "w34-archive-reset");
+        var identity = LocalStorageIdentity.ForDevelopmentAtRoot(_rootDir, "w34-zero-garbage-retry");
         Directory.CreateDirectory(identity.DataDirectory);
-        await File.WriteAllTextAsync(identity.DatabasePath, "corrupted-db-payload");
-        await File.WriteAllTextAsync(identity.DatabasePath + "-wal", "wal-payload");
 
         var coordinator = new AquavelleOnboardingCoordinator(identity);
         coordinator.CompleteOnboarding(InnvtBackupProvider.LocalOnly, null, InnvtBackupCadence.Daily);
-        var statePath = new InnvtOnboardingStateStore(identity.DataDirectory).StateFilePath!;
-        Assert.True(File.Exists(statePath));
 
         var init = new ScriptedDatabaseInitialization();
         init.EnqueueFailure(new LocalStorageException("The profile database is corrupted or has an unsupported layout."));
         init.EnqueueSuccess();
 
-        using var host = await CreateHostAsync(Path.Combine(_rootDir, "host-archive"), coordinator, init, 1280, 800, ThemeVariant.Dark);
+        using var host = await CreateHostAsync(Path.Combine(_rootDir, "host-retry"), coordinator, init, 1280, 800, ThemeVariant.Dark);
         await host.Main.InitializeAsync();
         host.Window.Show();
         Settle(host.Window);
@@ -187,33 +185,16 @@ public sealed class Wave34_CalmStartupRecoveryTests : IDisposable
         Assert.Equal(InnvtStartupRecoveryReason.ProfileCorruptOrLocked, host.Main.StartupRecoveryReason);
 
         var recoveryHost = Assert.Single(host.Window.GetVisualDescendants().OfType<InnvtStartupRecoveryHost>());
-        var confirmBanner = FindByName<Border>(recoveryHost, "PART_ArchiveConfirmBanner");
-        Assert.False(confirmBanner.IsVisible);
+        Assert.Null(FindOptionalByName<Button>(recoveryHost, "PART_ArchiveButton"));
+        Assert.Null(FindOptionalByName<Border>(recoveryHost, "PART_ArchiveConfirmBanner"));
 
-        FindByName<Button>(recoveryHost, "PART_ArchiveButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-        Settle(host.Window);
-        Assert.True(confirmBanner.IsVisible);
-        Assert.Contains("NOT be deleted", FindByName<TextBlock>(recoveryHost, "PART_ArchiveConfirmText").Text ?? string.Empty, StringComparison.Ordinal);
-
-        FindByName<Button>(recoveryHost, "PART_ConfirmArchiveButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        FindByName<Button>(recoveryHost, "PART_RetryButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         await WaitUntilAsync(() => !host.Main.ShowStartupRecovery && !host.Main.IsStartupRecoveryBusy, host.Window);
 
-        // Original files moved intact into recovery-archives/workspace-*, not deleted.
-        var archiveRoot = AquavelleStartupRecovery.GetArchiveDestinationPreview(identity);
-        var archiveBundles = Directory.GetDirectories(archiveRoot, "workspace-*");
-        var bundle = Assert.Single(archiveBundles);
-        Assert.True(File.Exists(Path.Combine(bundle, "aquavelle.db")));
-        Assert.True(File.Exists(Path.Combine(bundle, "aquavelle.db-wal")));
-        Assert.True(File.Exists(Path.Combine(bundle, "onboarding-state.v1.json")));
-        Assert.Equal("corrupted-db-payload", await File.ReadAllTextAsync(Path.Combine(bundle, "aquavelle.db")));
-
-        Assert.False(File.Exists(statePath));
-        Assert.False(coordinator.CurrentState.OnboardingCompleted);
-        Assert.False(host.Main.ShowStartupRecovery);
-        Assert.True(host.Main.ShowOnboarding);
-        Assert.Equal(InnvtStartupStage.FirstTimeOnboarding, host.Main.ActiveStartupStage);
-        Assert.False(host.Main.IsWorkspaceShellVisible);
+        Assert.False(Directory.Exists(Path.Combine(identity.DataDirectory, "recovery-archives")));
         Assert.True(host.Main.Profile.IsReady);
+        Assert.False(host.Main.ShowStartupRecovery);
+        Assert.True(host.Main.IsWorkspaceShellVisible);
     }
 
     [AvaloniaFact]
@@ -254,12 +235,12 @@ public sealed class Wave34_CalmStartupRecoveryTests : IDisposable
     }
 #else
     [AvaloniaFact]
-    public async Task OpenSource_StartupRecovery_ArchiveAndStartFresh_ResetForFreshStart_And_LegacyTerms_WorkCleanly()
+    public async Task OpenSource_StartupRecovery_ZeroGarbage_Retry_And_LegacyTerms_WorkCleanly()
     {
         foreach (var reason in Enum.GetValues<AquavelleStartupRecoveryReason>())
         {
             var (title, summary) = AquavelleStartupRecovery.ResolvePlainEnglishCopy("Aquavelle", reason);
-            foreach (var forbidden in new[] { "keychain", "sqlcipher", "sqlite", "vault" })
+            foreach (var forbidden in new[] { "keychain", "sqlcipher", "sqlite", "vault", "archive", "start fresh" })
             {
                 Assert.DoesNotContain(forbidden, title, StringComparison.OrdinalIgnoreCase);
                 Assert.DoesNotContain(forbidden, summary, StringComparison.OrdinalIgnoreCase);
@@ -299,6 +280,8 @@ public sealed class Wave34_CalmStartupRecoveryTests : IDisposable
         Assert.True(host.Main.ShowStartupRecovery);
         Assert.Equal(AquavelleStartupStage.StartupRecovery, host.Main.ActiveStartupStage);
         Assert.False(host.Main.IsWorkspaceShellVisible);
+        Assert.Null(FindOptionalByName<Button>(host.Window, "PART_ArchiveButton"));
+        Assert.Null(FindOptionalByName<Border>(host.Window, "PART_ArchiveConfirmBanner"));
 
         var techToggle = FindByName<ToggleButton>(host.Window, "PART_TechnicalDetailsToggle");
         var techBody = FindByName<Border>(host.Window, "PART_TechnicalDetailsBody");
@@ -312,17 +295,12 @@ public sealed class Wave34_CalmStartupRecoveryTests : IDisposable
         quitBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         Assert.Equal(1, quitInvoked);
 
-        FindByName<Button>(host.Window, "PART_ArchiveButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-        Settle(host.Window);
-        Assert.True(FindByName<Border>(host.Window, "PART_ArchiveConfirmBanner").IsVisible);
-
-        FindByName<Button>(host.Window, "PART_ConfirmArchiveButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        FindByName<Button>(host.Window, "PART_RetryButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         await WaitUntilAsync(() => !host.Main.ShowStartupRecovery && !host.Main.IsStartupRecoveryBusy, host.Window);
 
-        Assert.False(legacyCoordinator.CurrentState.HasCompletedOnboarding);
-        Assert.True(host.Main.ShowOnboarding);
-        Assert.Equal(AquavelleStartupStage.FirstTimeOnboarding, host.Main.ActiveStartupStage);
-        Assert.Single(Directory.GetDirectories(AquavelleStartupRecovery.GetArchiveDestinationPreview(identity), "workspace-*"));
+        Assert.True(host.Main.Profile.IsReady);
+        Assert.True(host.Main.IsWorkspaceShellVisible);
+        Assert.False(Directory.Exists(Path.Combine(identity.DataDirectory, "recovery-archives")));
     }
 #endif
 
@@ -385,7 +363,11 @@ public sealed class Wave34_CalmStartupRecoveryTests : IDisposable
         window.UpdateLayout();
     }
 
-    private static T FindByName<T>(Control root, string name) where T : Control
+    private static T FindByName<T>(Control root, string name) where T : Control =>
+        FindOptionalByName<T>(root, name)
+        ?? throw new InvalidOperationException($"Unable to find control '{name}' of type {typeof(T).Name}.");
+
+    private static T? FindOptionalByName<T>(Control root, string name) where T : Control
     {
         foreach (var candidate in root.GetVisualDescendants())
         {
@@ -395,7 +377,7 @@ public sealed class Wave34_CalmStartupRecoveryTests : IDisposable
             }
         }
 
-        throw new InvalidOperationException($"Unable to find control '{name}' of type {typeof(T).Name}.");
+        return null;
     }
 
     private static void AssertNoHorizontalOverflow(Control root, double viewportWidth)

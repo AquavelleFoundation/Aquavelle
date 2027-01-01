@@ -47,7 +47,7 @@ public sealed class Wave35_ZeroLossMigrationAndKeyContinuityTests : IDisposable
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public async Task Upgrade_CreatesPreMigrationSha384Snapshot_PrunesRollingThree_And_PreservesData(bool useEncryption)
+    public async Task Upgrade_VerifiesPreMigrationSha384Snapshot_DeletesTemporarySnapshotAfterSuccess_And_PreservesData(bool useEncryption)
     {
         var dbDir = Path.Combine(_rootDir, useEncryption ? "upgrade-enc" : "upgrade-plain");
         Directory.CreateDirectory(dbDir);
@@ -74,32 +74,15 @@ public sealed class Wave35_ZeroLossMigrationAndKeyContinuityTests : IDisposable
             await db.Database.ExecuteSqlRawAsync("PRAGMA user_version = 1;");
         }
 
-        // Seed 3 historical snapshot manifests so the guard prunes the oldest down to MaxRetainedSnapshots = 3.
-        var snapshotDir = Path.Combine(dbDir, "migration-snapshots");
-        Directory.CreateDirectory(snapshotDir);
-        for (var i = 1; i <= 3; i++)
-        {
-            var oldName = $"aquavelle.db.pre-v3.20260101-00000{i}000Z";
-            var oldBak = Path.Combine(snapshotDir, oldName + ".bak");
-            var oldManifest = Path.Combine(snapshotDir, oldName + ".sha384.json");
-            await File.WriteAllBytesAsync(oldBak, [(byte)i]);
-            await File.WriteAllTextAsync(oldManifest, JsonSerializer.Serialize(new { snapshotFileName = Path.GetFileName(oldBak) }));
-            File.SetCreationTimeUtc(oldManifest, new DateTime(2026, 1, 1, 0, 0, i, DateTimeKind.Utc));
-        }
-
         var initializer = new DatabaseInitializationService(factory);
         await initializer.InitializeAsync();
 
-        Assert.NotNull(initializer.LastPreMigrationSnapshotPath);
+        // Wave 36 zero-garbage rule: temporary snapshot and empty migration-snapshots directory are removed once verified.
+        Assert.Null(initializer.LastPreMigrationSnapshotPath);
         Assert.NotNull(initializer.LastPreMigrationSnapshotSha384);
-        Assert.True(File.Exists(initializer.LastPreMigrationSnapshotPath));
-
-        var snapshotBytes = await File.ReadAllBytesAsync(initializer.LastPreMigrationSnapshotPath!);
-        var actualSha = Convert.ToHexStringLower(SHA384.HashData(snapshotBytes));
-        Assert.Equal(initializer.LastPreMigrationSnapshotSha384, actualSha);
-
-        var retainedManifests = Directory.GetFiles(snapshotDir, "aquavelle.db.pre-v*.sha384.json");
-        Assert.Equal(3, retainedManifests.Length);
+        Assert.Equal(96, initializer.LastPreMigrationSnapshotSha384!.Length);
+        Assert.False(Directory.Exists(Path.Combine(dbDir, "migration-snapshots")));
+        Assert.False(Directory.Exists(Path.Combine(dbDir, "recovery-archives")));
 
         await using var reopened = await factory.CreateAsync();
         var loaded = await reopened.AppProfiles.SingleAsync();

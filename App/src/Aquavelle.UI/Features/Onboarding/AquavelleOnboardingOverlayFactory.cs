@@ -46,7 +46,6 @@ public static class AquavelleOnboardingOverlayFactory
             RetryCommand = vm.RetryStartupRecoveryCommand,
             RestoreFromBackupCommand = vm.RestoreFromBackupCommand,
             MigrateLegacyCommand = vm.MigrateLegacyStartupWorkspaceCommand,
-            ArchiveAndStartFreshCommand = vm.ArchiveAndStartFreshCommand,
             QuitCommand = vm.QuitStartupRecoveryCommand,
         };
 
@@ -66,12 +65,10 @@ public static class AquavelleOnboardingOverlayFactory
         host.ErrorTitle = null;
         host.ErrorSummary = null;
         host.DetailDiagnostics = vm.StartupRecoveryDiagnostics;
-        host.ArchiveDestinationPreview = vm.StartupRecoveryArchivePreview;
         host.CanRetry = vm.CanRetryStartupRecovery;
         host.CanRestoreFromBackup = vm.CanRestoreFromBackup;
         host.BackupSummaryPreview = vm.StartupRecoveryBackupSummary;
         host.CanMigrateLegacyKey = vm.CanMigrateLegacyStartupWorkspace;
-        host.CanArchiveAndStartFresh = vm.CanArchiveAndStartFresh;
         host.IsSolid = vm.Appearance.EffectiveSolid;
         host.IsBusy = vm.IsStartupRecoveryBusy;
         host.BusyMessage = vm.StartupRecoveryBusyMessage;
@@ -437,31 +434,6 @@ public static class AquavelleOnboardingOverlayFactory
             IsVisible = false,
             TextWrapping = TextWrapping.Wrap,
         };
-        private readonly Border _archiveConfirmBanner = new()
-        {
-            Name = "PART_ArchiveConfirmBanner",
-            IsVisible = false,
-            CornerRadius = new CornerRadius(12),
-            BorderThickness = new Thickness(1),
-            Padding = new Thickness(12),
-        };
-        private readonly TextBlock _archiveConfirmText = new()
-        {
-            Name = "PART_ArchiveConfirmText",
-            TextWrapping = TextWrapping.Wrap,
-        };
-        private readonly Button _confirmArchiveButton = new()
-        {
-            Name = "PART_ConfirmArchiveButton",
-            Content = "Confirm Archive & Start Fresh",
-            MinHeight = 44,
-        };
-        private readonly Button _cancelArchiveButton = new()
-        {
-            Name = "PART_CancelArchiveButton",
-            Content = "Cancel",
-            MinHeight = 44,
-        };
         private readonly TextBlock _busyText = new()
         {
             Name = "PART_BusyText",
@@ -504,12 +476,6 @@ public static class AquavelleOnboardingOverlayFactory
             Content = "Keep Existing Workspace",
             MinHeight = 44,
         };
-        private readonly Button _archiveButton = new()
-        {
-            Name = "PART_ArchiveButton",
-            Content = "Archive & Start Fresh",
-            MinHeight = 44,
-        };
         private readonly Button _quitButton = new()
         {
             Name = "PART_QuitButton",
@@ -518,9 +484,7 @@ public static class AquavelleOnboardingOverlayFactory
             IsEnabled = true,
         };
         private bool _isTechnicalDetailsExpanded;
-        private bool _isArchiveConfirmationOpen;
         private bool _isBusy;
-        private bool _canArchiveAndStartFresh = true;
 
         public OpenSourceStartupRecoveryView(MainViewModel vm)
         {
@@ -536,7 +500,7 @@ public static class AquavelleOnboardingOverlayFactory
             _technicalToggle.Click += (_, _) =>
             {
                 _isTechnicalDetailsExpanded = !_isTechnicalDetailsExpanded;
-                SyncDisclosureAndConfirm();
+                SyncDisclosure();
             };
             AutomationProperties.SetName(_technicalToggle, "Toggle technical details");
 
@@ -564,48 +528,12 @@ public static class AquavelleOnboardingOverlayFactory
                     vm.MigrateLegacyStartupWorkspaceCommand.Execute(null);
                 }
             };
-            _archiveButton.Click += (_, _) =>
-            {
-                if (_isBusy) return;
-                _isArchiveConfirmationOpen = true;
-                SyncDisclosureAndConfirm();
-            };
-            _confirmArchiveButton.Click += (_, _) =>
-            {
-                _isArchiveConfirmationOpen = false;
-                SyncDisclosureAndConfirm();
-                if (vm.ArchiveAndStartFreshCommand.CanExecute(null))
-                {
-                    vm.ArchiveAndStartFreshCommand.Execute(null);
-                }
-            };
-            _cancelArchiveButton.Click += (_, _) =>
-            {
-                _isArchiveConfirmationOpen = false;
-                SyncDisclosureAndConfirm();
-            };
             _quitButton.Click += (_, _) =>
             {
                 if (vm.QuitStartupRecoveryCommand.CanExecute(null))
                 {
                     vm.QuitStartupRecoveryCommand.Execute(null);
                 }
-            };
-
-            _archiveConfirmBanner.Child = new StackPanel
-            {
-                Spacing = 8,
-                Children =
-                {
-                    _archiveConfirmText,
-                    new WrapPanel
-                    {
-                        Orientation = Orientation.Horizontal,
-                        ItemSpacing = 8,
-                        LineSpacing = 8,
-                        Children = { _confirmArchiveButton, _cancelArchiveButton },
-                    },
-                },
             };
 
             _backupSummaryBanner.Child = _backupSummaryText;
@@ -626,7 +554,6 @@ public static class AquavelleOnboardingOverlayFactory
                     _technicalCard,
                     _backupSummaryBanner,
                     _statusText,
-                    _archiveConfirmBanner,
                     _busyText,
                     new WrapPanel
                     {
@@ -634,7 +561,7 @@ public static class AquavelleOnboardingOverlayFactory
                         Orientation = Orientation.Horizontal,
                         ItemSpacing = 8,
                         LineSpacing = 8,
-                        Children = { _retryButton, _restoreBackupButton, _migrateButton, _archiveButton, _quitButton },
+                        Children = { _retryButton, _restoreBackupButton, _migrateButton, _quitButton },
                     },
                 },
             };
@@ -667,17 +594,10 @@ public static class AquavelleOnboardingOverlayFactory
             _detailText.Text = diagnostics ?? string.Empty;
             _technicalCard.IsVisible = hasDetails;
 
-            var destination = string.IsNullOrWhiteSpace(vm.StartupRecoveryArchivePreview)
-                ? "a timestamped recovery-archives subfolder"
-                : $"'{vm.StartupRecoveryArchivePreview}'";
-            _archiveConfirmText.Text =
-                $"Your existing data will NOT be deleted — it will be safely moved to {destination} before creating a clean profile.";
-
             _statusText.Text = vm.StartupRecoveryStatusMessage ?? string.Empty;
             _statusText.IsVisible = !string.IsNullOrWhiteSpace(vm.StartupRecoveryStatusMessage);
 
             _isBusy = vm.IsStartupRecoveryBusy;
-            _canArchiveAndStartFresh = vm.CanArchiveAndStartFresh;
             _busyText.Text = string.IsNullOrWhiteSpace(vm.StartupRecoveryBusyMessage) ? "Working…" : vm.StartupRecoveryBusyMessage;
             _busyText.IsVisible = _isBusy;
 
@@ -694,9 +614,6 @@ public static class AquavelleOnboardingOverlayFactory
             _retryButton.Classes.Set("secondary", !canRetry || preferRestorePrimary);
             _restoreBackupButton.Classes.Set("primary", preferRestorePrimary);
             _restoreBackupButton.Classes.Set("secondary", !preferRestorePrimary);
-            _archiveButton.Classes.Set("primary", false);
-            _archiveButton.Classes.Set("destructive", false);
-            _archiveButton.Classes.Set("secondary", true);
 
             _retryButton.IsVisible = canRetry;
             _retryButton.IsEnabled = !_isBusy;
@@ -704,9 +621,6 @@ public static class AquavelleOnboardingOverlayFactory
             _restoreBackupButton.IsEnabled = !_isBusy;
             _migrateButton.IsVisible = vm.CanMigrateLegacyStartupWorkspace;
             _migrateButton.IsEnabled = !_isBusy;
-            _archiveButton.IsVisible = _canArchiveAndStartFresh;
-            _confirmArchiveButton.IsEnabled = !_isBusy;
-            _cancelArchiveButton.IsEnabled = !_isBusy;
             _quitButton.IsVisible = true;
             _quitButton.IsEnabled = true;
 
@@ -720,15 +634,13 @@ public static class AquavelleOnboardingOverlayFactory
                 mark.ReduceMotion = vm.Appearance.EffectiveReduceMotion;
             }
 
-            SyncDisclosureAndConfirm();
+            SyncDisclosure();
         }
 
-        private void SyncDisclosureAndConfirm()
+        private void SyncDisclosure()
         {
             _technicalBody.IsVisible = _technicalCard.IsVisible && _isTechnicalDetailsExpanded;
             _technicalToggle.IsChecked = _isTechnicalDetailsExpanded;
-            _archiveConfirmBanner.IsVisible = _canArchiveAndStartFresh && _isArchiveConfirmationOpen && !_isBusy;
-            _archiveButton.IsEnabled = !_isBusy && !_isArchiveConfirmationOpen;
         }
     }
 

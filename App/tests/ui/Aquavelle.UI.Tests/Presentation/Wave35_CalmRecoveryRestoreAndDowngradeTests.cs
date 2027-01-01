@@ -64,7 +64,7 @@ public sealed class Wave35_CalmRecoveryRestoreAndDowngradeTests : IDisposable
 
 #if !INNVT_FRAMEWORK_OPENSOURCE
     [AvaloniaFact]
-    public async Task RestoreFromBackup_ShowsBanner_PromotesRestorePrimary_KeepsArchiveCalmSecondary_And_RecoversWorkspace()
+    public async Task RestoreFromBackup_ShowsBanner_PromotesRestorePrimary_HasNoArchiveButton_And_RecoversWorkspace()
     {
         var ct = TestContext.Current.CancellationToken;
         var identity = LocalStorageIdentity.ForDevelopmentAtRoot(_rootDir, "w35-restore-flow");
@@ -110,15 +110,14 @@ public sealed class Wave35_CalmRecoveryRestoreAndDowngradeTests : IDisposable
         var backupBanner = FindByName<Border>(recoveryHost, "PART_BackupSummaryBanner");
         var restoreBtn = FindByName<Button>(recoveryHost, "PART_RestoreBackupButton");
         var retryBtn = FindByName<Button>(recoveryHost, "PART_RetryButton");
-        var archiveBtn = FindByName<Button>(recoveryHost, "PART_ArchiveButton");
 
         Assert.True(backupBanner.IsVisible);
         Assert.Contains("Latest encrypted backup:", FindByName<TextBlock>(recoveryHost, "PART_BackupSummaryText").Text ?? string.Empty, StringComparison.Ordinal);
         Assert.True(restoreBtn.IsVisible);
         Assert.Contains("primary", restoreBtn.Classes);
         Assert.Contains("secondary", retryBtn.Classes);
-        Assert.Contains("secondary", archiveBtn.Classes);
-        Assert.DoesNotContain("destructive", archiveBtn.Classes);
+        Assert.Null(FindOptionalByName<Button>(recoveryHost, "PART_ArchiveButton"));
+        Assert.Null(FindOptionalByName<Border>(recoveryHost, "PART_ArchiveConfirmBanner"));
 
         restoreBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         await WaitUntilAsync(() => !host.Main.ShowStartupRecovery && !host.Main.IsStartupRecoveryBusy, host.Window);
@@ -127,6 +126,7 @@ public sealed class Wave35_CalmRecoveryRestoreAndDowngradeTests : IDisposable
         Assert.True(host.Main.IsWorkspaceShellVisible);
         Assert.Equal(restoredBytes, await File.ReadAllBytesAsync(identity.DatabasePath, ct));
         Assert.False(File.Exists(identity.DatabasePath + "-wal"));
+        Assert.False(Directory.Exists(Path.Combine(identity.DataDirectory, "recovery-archives")));
     }
 
     [AvaloniaFact]
@@ -227,15 +227,14 @@ public sealed class Wave35_CalmRecoveryRestoreAndDowngradeTests : IDisposable
 
         var retryBtn = FindByName<Button>(host.Window, "PART_RetryButton");
         var restoreBtn = FindByName<Button>(host.Window, "PART_RestoreBackupButton");
-        var archiveBtn = FindByName<Button>(host.Window, "PART_ArchiveButton");
         var banner = FindByName<Border>(host.Window, "PART_BackupSummaryBanner");
 
         Assert.False(retryBtn.IsVisible);
         Assert.True(banner.IsVisible);
         Assert.True(restoreBtn.IsVisible);
         Assert.Contains("primary", restoreBtn.Classes);
-        Assert.Contains("secondary", archiveBtn.Classes);
-        Assert.DoesNotContain("destructive", archiveBtn.Classes);
+        Assert.Null(FindOptionalByName<Button>(host.Window, "PART_ArchiveButton"));
+        Assert.Null(FindOptionalByName<Border>(host.Window, "PART_ArchiveConfirmBanner"));
 
         restoreBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         await WaitUntilAsync(() => !host.Main.ShowStartupRecovery && !host.Main.IsStartupRecoveryBusy, host.Window);
@@ -243,12 +242,13 @@ public sealed class Wave35_CalmRecoveryRestoreAndDowngradeTests : IDisposable
         Assert.True(host.Main.Profile.IsReady);
         Assert.True(host.Main.IsWorkspaceShellVisible);
         Assert.Equal(restoredBytes, await File.ReadAllBytesAsync(identity.DatabasePath, ct));
+        Assert.False(Directory.Exists(Path.Combine(identity.DataDirectory, "recovery-archives")));
     }
 #endif
 
     private static void AssertCalmCopy(string title, string summary)
     {
-        foreach (var forbidden in new[] { "keychain", "sqlcipher", "sqlite", "vault" })
+        foreach (var forbidden in new[] { "keychain", "sqlcipher", "sqlite", "vault", "archive", "start fresh" })
         {
             Assert.DoesNotContain(forbidden, title, StringComparison.OrdinalIgnoreCase);
             Assert.DoesNotContain(forbidden, summary, StringComparison.OrdinalIgnoreCase);
@@ -314,7 +314,11 @@ public sealed class Wave35_CalmRecoveryRestoreAndDowngradeTests : IDisposable
         window.UpdateLayout();
     }
 
-    private static T FindByName<T>(Control root, string name) where T : Control
+    private static T FindByName<T>(Control root, string name) where T : Control =>
+        FindOptionalByName<T>(root, name)
+        ?? throw new InvalidOperationException($"Unable to find control '{name}' of type {typeof(T).Name}.");
+
+    private static T? FindOptionalByName<T>(Control root, string name) where T : Control
     {
         foreach (var candidate in root.GetVisualDescendants())
         {
@@ -324,7 +328,7 @@ public sealed class Wave35_CalmRecoveryRestoreAndDowngradeTests : IDisposable
             }
         }
 
-        throw new InvalidOperationException($"Unable to find control '{name}' of type {typeof(T).Name}.");
+        return null;
     }
 
     private sealed class Wave35TestHost : IDisposable

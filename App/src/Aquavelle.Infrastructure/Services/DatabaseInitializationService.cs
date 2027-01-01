@@ -87,6 +87,7 @@ public sealed class DatabaseInitializationService : IDatabaseInitializationServi
             DatabaseFilePath = factory.DatabasePath,
             MaxRetainedSnapshots = InnvtDatabaseMigrationOptions.DefaultMaxRetainedSnapshots,
             RequireIntegrityCheckBeforeAndAfter = true,
+            DeleteTemporarySnapshotAfterVerifiedSuccess = true,
             LegacyBaselineVersionProbeAsync = (_, _) => ValueTask.FromResult(baselineVersion),
             PrepareDatabaseFileReplacementAsync = _ =>
             {
@@ -131,6 +132,7 @@ public sealed class DatabaseInitializationService : IDatabaseInitializationServi
             DatabaseFilePath = factory.DatabasePath,
             MaxRetainedSnapshots = InnvtContractDatabaseMigrationOptions.DefaultMaxRetainedSnapshots,
             RequireIntegrityCheckBeforeAndAfter = true,
+            DeleteTemporarySnapshotAfterVerifiedSuccess = true,
             LegacyBaselineVersionProbeAsync = (_, _) => ValueTask.FromResult(baselineVersion),
             PrepareDatabaseFileReplacementAsync = _ =>
             {

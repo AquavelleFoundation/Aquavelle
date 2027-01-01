@@ -300,7 +300,6 @@ public partial class MainView : UserControl
             or nameof(MainViewModel.CanRestoreFromBackup)
             or nameof(MainViewModel.StartupRecoveryBackupSummary)
             or nameof(MainViewModel.CanMigrateLegacyStartupWorkspace)
-            or nameof(MainViewModel.CanArchiveAndStartFresh)
             or nameof(MainViewModel.IsStartupRecoveryBusy)
             or nameof(MainViewModel.StartupRecoveryBusyMessage)
             or nameof(MainViewModel.StartupRecoveryStatusMessage)
