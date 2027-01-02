@@ -16,7 +16,13 @@ public partial class MainWindow : Window
         // The unchanged XAML Content is exactly this single MainView, never a tree search.
         if (Content is not MainView view) throw new InvalidOperationException("The original main view is unavailable.");
         _chromeSource = source;
-        InnvtWindowChrome.ApplyForMaterial(this, source.Appearance.EffectiveSolid);
+        InnvtWindowChrome.ApplyDesktopWindowDefaults(
+            this,
+            defaultWidth: 1280d,
+            defaultHeight: 800d,
+            minWidth: 360d,
+            minHeight: 480d,
+            allowTransparency: !source.Appearance.EffectiveSolid);
         _chromeEffectsChanged = (_, _) =>
         {
             if (_chromeSource is not { } current) return;
@@ -38,6 +44,13 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        InnvtWindowChrome.ApplyDesktopWindowDefaults(
+            this,
+            defaultWidth: 1280d,
+            defaultHeight: 800d,
+            minWidth: 360d,
+            minHeight: 480d,
+            allowTransparency: true);
     }
 
     private void OnChromeWindowClosed(object? sender, EventArgs args)

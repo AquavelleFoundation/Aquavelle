@@ -13,6 +13,7 @@ using CommunityToolkit.Mvvm.Input;
 #if !INNVT_FRAMEWORK_OPENSOURCE
 using Innvt.Framework.Abstractions.Onboarding;
 using Innvt.Framework.Avalonia.Controls;
+using Innvt.Framework.Avalonia.Presentation;
 #else
 using Avalonia.Automation;
 using Innvt.Framework.Contracts.Avalonia;
@@ -455,7 +456,11 @@ public static class AquavelleOnboardingOverlayFactory
 
     private static Control WrapModalGlassSurface(bool isSolid, Control content)
     {
-        var scrim = new Border { Background = new SolidColorBrush(Color.FromArgb(140, 6, 18, 28)) };
+        var scrim = new Border
+        {
+            Name = "PART_ModalBackdropScrim",
+            Background = new SolidColorBrush(Color.FromArgb(140, 6, 18, 28)),
+        };
         var surface = new GlassSurface
         {
             IsSolid = isSolid,
@@ -478,7 +483,9 @@ public static class AquavelleOnboardingOverlayFactory
                 Children = { surface },
             },
         };
-        return new Grid { Children = { scrim, scroller } };
+        var root = new Grid { Children = { scrim, scroller } };
+        InnvtOverlayDragHelper.AttachBackdropWindowDrag(root);
+        return root;
     }
 #else
     public static Control BuildStartupRecoveryHost(MainViewModel vm)

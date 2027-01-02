@@ -180,7 +180,9 @@ public partial class MainView : UserControl
         StartupGateHostSlot.Content = _startupGateHost;
 #else
         _openSourceWorkspaceLayer = CreateOpenSourceStageLayer("PART_WorkspaceLayer", workspaceLayer);
-        _openSourceWindowDragStrip = CreateOpenSourceWindowDragStrip();
+        _openSourceWindowDragStrip = InnvtOverlayDragHelper.CreateWindowDragStrip();
+        _openSourceWindowDragStrip.IsHitTestVisible = false;
+        _openSourceWindowDragStrip.IsVisible = false;
         _openSourceRecoveryLayer = CreateOpenSourceStageLayer("PART_StartupRecoveryLayer");
         _openSourceOnboardingLayer = CreateOpenSourceStageLayer("PART_OnboardingLayer");
         _openSourceWhatsNewLayer = CreateOpenSourceStageLayer("PART_WhatsNewLayer");
@@ -203,6 +205,7 @@ public partial class MainView : UserControl
                 _openSourceWhatsNewLayer,
             },
         };
+        InnvtOverlayDragHelper.AttachBackdropWindowDrag(_openSourceGateRoot);
         StartupGateHostSlot.Content = _openSourceGateRoot;
 #endif
         _welcomeCommands = PresentationCommandScope.ForHost(this);
@@ -433,29 +436,6 @@ public partial class MainView : UserControl
         IsVisible = content is not null,
         IsEnabled = content is not null,
     };
-
-    private static Border CreateOpenSourceWindowDragStrip()
-    {
-        var strip = new Border
-        {
-            Name = "PART_WindowDragStrip",
-            Height = 44d,
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch,
-            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top,
-            Margin = new Thickness(OperatingSystem.IsMacOS() ? 78d : 0d, 0d, 0d, 0d),
-            Background = global::Avalonia.Media.Brushes.Transparent,
-            IsHitTestVisible = false,
-            IsVisible = false,
-        };
-        strip.PointerPressed += static (sender, e) =>
-        {
-            if (sender is Visual visual && e.GetCurrentPoint(visual).Properties.IsLeftButtonPressed)
-            {
-                (TopLevel.GetTopLevel(visual) as Window)?.BeginMoveDrag(e);
-            }
-        };
-        return strip;
-    }
 
     private void ApplyOpenSourceStage(AquavelleStartupStage stage)
     {

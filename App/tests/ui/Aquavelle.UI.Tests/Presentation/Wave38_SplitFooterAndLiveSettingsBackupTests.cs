@@ -21,8 +21,11 @@ using Aquavelle.UI.Shell;
 using Aquavelle.UI.Views;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Chrome;
 using Avalonia.Headless.XUnit;
+using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Platform;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -30,6 +33,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 #if !INNVT_FRAMEWORK_OPENSOURCE
 using Innvt.Framework.Abstractions.Onboarding;
 using Innvt.Framework.Avalonia.Controls;
+using Innvt.Framework.Avalonia.Presentation;
 using Innvt.Framework.Core.Onboarding;
 #else
 using Innvt.Framework.Contracts.Onboarding;
@@ -269,6 +273,56 @@ public sealed class Wave38_SplitFooterAndLiveSettingsBackupTests : IDisposable
         }
     }
 
+    [AvaloniaFact]
+    public async Task LocalSource_Wave38_1_MainWindow_DesktopDefaults_And_PublicOverlayDragHelper_InteractiveGuards()
+    {
+        var identity = LocalStorageIdentity.ForDevelopmentAtRoot(_rootDir, "w381-chrome");
+        var coordinator = new AquavelleOnboardingCoordinator(
+            identity,
+            new StubPqcWorkspaceArchiveService(),
+            localFallbackRoot: Path.Combine(_rootDir, "w381-fallback"));
+
+        using var host = await CreateHostAsync(
+            Path.Combine(_rootDir, "host-w381"),
+            coordinator,
+            completeInitializationImmediately: true);
+
+        var mainWindow = new MainWindow(host.Main);
+        try
+        {
+            mainWindow.Show();
+            Settle(mainWindow);
+
+            Assert.True(mainWindow.CanResize);
+            Assert.Equal(360d, mainWindow.MinWidth);
+            Assert.Equal(480d, mainWindow.MinHeight);
+            Assert.True(mainWindow.MinWidth <= InnvtWindowChrome.MaxTilingSafeMinWidth);
+            Assert.True(mainWindow.MinHeight <= InnvtWindowChrome.MaxTilingSafeMinHeight);
+            Assert.Equal(1280d, mainWindow.Width);
+            Assert.Equal(800d, mainWindow.Height);
+            Assert.Equal(WindowDecorations.Full, mainWindow.WindowDecorations);
+            Assert.True(mainWindow.ExtendClientAreaToDecorationsHint);
+            Assert.Equal(InnvtWindowChrome.DefaultTitleBarHeight, mainWindow.ExtendClientAreaTitleBarHeightHint);
+
+            var strip = FindByName<Border>(mainWindow, "PART_WindowDragStrip");
+            Assert.Equal(WindowDecorationsElementRole.TitleBar, WindowDecorationProperties.GetElementRole(strip));
+
+            host.Main.CompleteOnboarding(new InnvtOnboardingCompletionArgs(InnvtBackupProvider.LocalOnly, null, InnvtBackupCadence.Daily, TermsAccepted: true));
+            Settle(mainWindow);
+            host.Main.OpenBackupPreferencesCommand.Execute(null);
+            Settle(mainWindow);
+
+            var settingsView = Assert.Single(mainWindow.GetVisualDescendants().OfType<InnvtBackupDestinationSettingsView>());
+            var backupNow = FindByName<Button>(settingsView, "PART_BackupNowButton");
+            Assert.True(InnvtOverlayDragHelper.IsFromInteractiveDescendant(backupNow));
+            Assert.False(InnvtOverlayDragHelper.IsFromInteractiveDescendant(FindByName<Border>(mainWindow, "PART_ModalBackdropScrim")));
+        }
+        finally
+        {
+            mainWindow.Close();
+        }
+    }
+
     private sealed class ConstrainedSpaceProbe(long freeBytes) : IBackupDestinationProbe
     {
         public string NormalizeCanonicalPath(string path) => FileSystemBackupDestinationProbe.Instance.NormalizeCanonicalPath(path);
@@ -370,6 +424,44 @@ public sealed class Wave38_SplitFooterAndLiveSettingsBackupTests : IDisposable
         FindByName<Button>(settingsRoot, "PART_CloseBackupSettingsButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         Settle(host.Window);
         Assert.False(host.Main.ShowBackupPreferencesSheet);
+    }
+
+    [AvaloniaFact]
+    public async Task OpenSource_Wave38_1_MainWindow_DesktopDefaults_And_DragStripTitleBarRole()
+    {
+        var identity = LocalStorageIdentity.ForDevelopmentAtRoot(_rootDir, "w381-oss-chrome");
+        var coordinator = new AquavelleOnboardingCoordinator(
+            identity,
+            new StubPqcWorkspaceArchiveService(),
+            localFallbackRoot: Path.Combine(_rootDir, "w381-oss-fallback"));
+
+        using var host = await CreateHostAsync(
+            Path.Combine(_rootDir, "host-oss-w381"),
+            coordinator,
+            completeInitializationImmediately: true);
+
+        var mainWindow = new MainWindow(host.Main);
+        try
+        {
+            mainWindow.Show();
+            Settle(mainWindow);
+
+            Assert.True(mainWindow.CanResize);
+            Assert.Equal(360d, mainWindow.MinWidth);
+            Assert.Equal(480d, mainWindow.MinHeight);
+            Assert.Equal(1280d, mainWindow.Width);
+            Assert.Equal(800d, mainWindow.Height);
+            Assert.Equal(WindowDecorations.Full, mainWindow.WindowDecorations);
+            Assert.True(mainWindow.ExtendClientAreaToDecorationsHint);
+
+            var strip = FindByName<Border>(mainWindow, "PART_WindowDragStrip");
+            Assert.True(strip.IsVisible);
+            Assert.Equal(WindowDecorationsElementRole.TitleBar, WindowDecorationProperties.GetElementRole(strip));
+        }
+        finally
+        {
+            mainWindow.Close();
+        }
     }
 #endif
 
