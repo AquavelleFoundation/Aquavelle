@@ -33,6 +33,9 @@ public static class DependencyInjection
                 provider.GetRequiredService<IPqcCryptoProvider>()));
         services.AddSingleton<IWorkspaceArchiveService>(provider => provider.GetRequiredService<WorkspaceArchiveService>());
         services.AddSingleton<IPqcWorkspaceArchiveService>(provider => provider.GetRequiredService<WorkspaceArchiveService>());
+        services.AddSingleton<IBackupSnapshotVaultService>(provider => new SqliteBackupSnapshotVaultService(
+            provider.GetRequiredService<LocalDatabaseFactory>(),
+            provider.GetService<ISecureStorageService>()));
 
         return services;
     }

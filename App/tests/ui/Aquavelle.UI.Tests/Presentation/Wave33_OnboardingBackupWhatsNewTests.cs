@@ -230,11 +230,27 @@ public sealed class Wave33_OnboardingBackupWhatsNewTests : IDisposable
         Assert.True(steadyHost.Main.ShowBackupPreferencesSheet);
         Assert.True(steadyHost.Main.HasSettingsSheet);
 
-        var sheetStep = Assert.Single(steadyHost.Window.GetVisualDescendants().OfType<InnvtBackupPreferenceStep>());
-        sheetStep.SelectedProvider = InnvtBackupProvider.CustomFolder;
-        sheetStep.CustomFolderPath = customDir;
-        sheetStep.SelectedCadence = InnvtBackupCadence.Weekly;
-        FindByName<Button>(sheetStep, "PART_BackupContinueButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        var settingsView = Assert.Single(steadyHost.Window.GetVisualDescendants().OfType<InnvtBackupDestinationSettingsView>());
+        FindByName<Button>(settingsView, "PART_ChangeDestinationButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Settle(steadyHost.Window);
+        FindByName<Button>(settingsView, "PART_SettingsTile_CustomFolder").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        FindByName<TextBox>(settingsView, "PART_SettingsCustomFolderPathBox").Text = customDir;
+        FindByName<Button>(settingsView, "PART_SettingsCadence_Weekly").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Settle(steadyHost.Window);
+        FindByName<Button>(settingsView, "PART_ApplyDestinationButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        for (var i = 0; i < 80; i++)
+        {
+            Settle(steadyHost.Window);
+            if (settingsView.StatusResult is { IsSuccess: true } && !settingsView.MigrationSheet.IsOpen)
+            {
+                break;
+            }
+
+            await Task.Delay(25, TestContext.Current.CancellationToken);
+        }
+
+        Assert.True(settingsView.StatusResult?.IsSuccess, settingsView.StatusResult?.Message);
+        FindByName<Button>(steadyHost.Window, "PART_CloseBackupSettingsButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         Settle(steadyHost.Window);
 
         Assert.False(steadyHost.Main.ShowBackupPreferencesSheet);

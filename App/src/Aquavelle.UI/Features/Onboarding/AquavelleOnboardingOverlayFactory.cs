@@ -169,24 +169,33 @@ public static class AquavelleOnboardingOverlayFactory
     public static Control BuildBackupPreferencesSheet(
         AquavelleOnboardingCoordinator coordinator,
         AppearanceViewModel appearance,
-        Action onSavedOrClosed)
+        Action onSavedOrClosed,
+        Action? onWorkspaceRestored = null)
     {
         ArgumentNullException.ThrowIfNull(coordinator);
         ArgumentNullException.ThrowIfNull(appearance);
         ArgumentNullException.ThrowIfNull(onSavedOrClosed);
 
         var state = coordinator.CurrentState;
-        var step = new InnvtBackupPreferenceStep
+        var activeProvider = state.BackupProvider == InnvtBackupProvider.InnvtOneFuture
+            ? InnvtBackupProvider.LocalOnly
+            : state.BackupProvider;
+        var activeDirectory = ResolveBackupDirectorySafely(coordinator, activeProvider, state.BackupCustomPath);
+        var backupStatus = coordinator.ReadBackupStatus();
+        var migrationCoordinator = coordinator.CreateBackupMigrationCoordinator();
+        var pendingRestoreRefresh = false;
+
+        var settingsView = new InnvtBackupDestinationSettingsView
         {
+            Name = "PART_AquavelleBackupSettingsView",
+            MinHeight = 440,
             DetectedLocations = coordinator.DetectBackupLocations(),
-            SelectedProvider = state.BackupProvider == InnvtBackupProvider.InnvtOneFuture
-                ? InnvtBackupProvider.LocalOnly
-                : state.BackupProvider,
-            CustomFolderPath = state.BackupCustomPath,
-            SelectedCadence = state.BackupCadence,
-            ShowBackButton = false,
-            ContinueButtonText = "Save Backup Destination",
-            SetupLaterButtonText = "Cancel",
+            ActiveProvider = activeProvider,
+            ActiveDirectoryPath = activeDirectory,
+            ActiveCadence = state.BackupCadence,
+            LastBackupUtc = backupStatus.LastBackupUtc,
+            LastBackupSizeBytes = backupStatus.LastBackupSizeBytes,
+            IsSolid = appearance.EffectiveSolid,
             IsReducedMotion = appearance.EffectiveReduceMotion,
         };
 
@@ -198,38 +207,145 @@ public static class AquavelleOnboardingOverlayFactory
             Foreground = Brushes.IndianRed,
         };
 
-        step.BrowseFolderCommand = new AsyncRelayCommand(async () =>
+        settingsView.ConflictResolutionSelected += (_, resolution) =>
+        {
+            pendingRestoreRefresh = resolution == InnvtBackupTargetConflictResolution.RestoreFromExistingTarget;
+        };
+
+        settingsView.PropertyChanged += (_, args) =>
+        {
+            if (args.Property != InnvtBackupDestinationSettingsView.StatusResultProperty)
+            {
+                return;
+            }
+
+            var result = settingsView.StatusResult;
+            if (result is null)
+            {
+                return;
+            }
+
+            if (result.IsSuccess)
+            {
+                var updated = coordinator.ReadBackupStatus();
+                settingsView.LastBackupUtc = updated.LastBackupUtc;
+                settingsView.LastBackupSizeBytes = updated.LastBackupSizeBytes;
+                if (pendingRestoreRefresh)
+                {
+                    pendingRestoreRefresh = false;
+                    onWorkspaceRestored?.Invoke();
+                }
+            }
+            else if (result.Status != InnvtBackupMigrationStatus.TargetBackupConflict)
+            {
+                pendingRestoreRefresh = false;
+            }
+        };
+
+        settingsView.BrowseFolderCommand = new AsyncRelayCommand(async () =>
         {
             var picked = await coordinator.PickCustomFolderAsync().ConfigureAwait(true);
             if (!string.IsNullOrWhiteSpace(picked))
             {
-                step.SelectedProvider = InnvtBackupProvider.CustomFolder;
-                step.CustomFolderPath = picked;
+                settingsView.PendingProvider = InnvtBackupProvider.CustomFolder;
+                settingsView.PendingCustomFolderPath = picked;
                 errorText.IsVisible = false;
             }
         });
 
-        step.ContinueRequested += (_, _) =>
+        settingsView.BackupNowCommand = new AsyncRelayCommand(async () =>
         {
-            if (step.SelectedProvider == InnvtBackupProvider.CustomFolder
-                && string.IsNullOrWhiteSpace(step.CustomFolderPath))
+            errorText.IsVisible = false;
+            var result = await coordinator.RunBackupNowAsync().ConfigureAwait(true);
+            settingsView.StatusResult = result;
+            if (result.IsSuccess)
             {
-                errorText.Text = "Please choose or enter a backup folder path before saving.";
+                var updated = coordinator.ReadBackupStatus();
+                settingsView.LastBackupUtc = updated.LastBackupUtc;
+                settingsView.LastBackupSizeBytes = updated.LastBackupSizeBytes;
+                if (result.ActiveEndpoint is { } active)
+                {
+                    settingsView.ActiveProvider = active.Provider;
+                    settingsView.ActiveDirectoryPath = active.DirectoryPath;
+                    settingsView.ActiveCadence = active.Cadence;
+                }
+            }
+        });
+
+        settingsView.StartMigrationCommand = new AsyncRelayCommand<InnvtBackupDestinationChangeRequestedArgs?>(async req =>
+        {
+            var targetProvider = req?.TargetProvider ?? settingsView.PendingProvider;
+            var targetCustomPath = req?.CustomFolderPath ?? settingsView.PendingCustomFolderPath;
+            var targetCadence = req?.Cadence ?? settingsView.PendingCadence;
+            var oldDisposition = req?.OldDisposition ?? settingsView.OldDisposition;
+
+            if (targetProvider == InnvtBackupProvider.CustomFolder && string.IsNullOrWhiteSpace(targetCustomPath))
+            {
+                errorText.Text = "Please choose or enter a backup folder path before switching.";
                 errorText.IsVisible = true;
                 return;
             }
 
             errorText.IsVisible = false;
-            coordinator.UpdateBackupPreference(step.SelectedProvider, step.CustomFolderPath, step.SelectedCadence);
-            onSavedOrClosed();
-        };
-        step.SetupLaterRequested += (_, _) => onSavedOrClosed();
-
-        return WrapModalGlassSurface(appearance.EffectiveSolid, new StackPanel
-        {
-            Spacing = 10,
-            Children = { step, errorText },
+            try
+            {
+                var migrationRequest = await coordinator.BuildMigrationRequestAsync(
+                    targetProvider,
+                    targetCustomPath,
+                    targetCadence,
+                    oldDisposition,
+                    InnvtBackupTargetConflictResolution.Prompt).ConfigureAwait(true);
+                await settingsView.RunMigrationAsync(migrationCoordinator, migrationRequest).ConfigureAwait(true);
+            }
+            catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or UnauthorizedAccessException or IOException)
+            {
+                errorText.Text = ex.Message;
+                errorText.IsVisible = true;
+                settingsView.StatusResult = new InnvtBackupMigrationResult
+                {
+                    Status = InnvtBackupMigrationStatus.InvalidNestedOrLiveVaultPath,
+                    Message = ex.Message,
+                };
+            }
         });
+
+        var doneButton = new Button
+        {
+            Name = "PART_CloseBackupSettingsButton",
+            Content = "Done",
+            Classes = { "secondary" },
+            HorizontalAlignment = HorizontalAlignment.Right,
+            MinWidth = 104,
+            MinHeight = 40,
+            Padding = new Thickness(18, 8),
+        };
+        doneButton.Click += (_, _) => onSavedOrClosed();
+
+        var container = new StackPanel
+        {
+            Spacing = 12,
+            Children = { settingsView, errorText, doneButton },
+        };
+        var wrapped = WrapModalGlassSurface(appearance.EffectiveSolid, container);
+        wrapped.Unloaded += (_, _) => migrationCoordinator.Dispose();
+        return wrapped;
+    }
+
+    private static string ResolveBackupDirectorySafely(
+        AquavelleOnboardingCoordinator coordinator,
+        InnvtBackupProvider provider,
+        string? customPath)
+    {
+        try
+        {
+            return coordinator.ResolveBackupDirectoryFor(provider, customPath);
+        }
+        catch (Exception ex) when (ex is ArgumentException or InvalidOperationException)
+        {
+            return string.IsNullOrWhiteSpace(customPath)
+                ? coordinator.ResolveBackupDirectoryFor(InnvtBackupProvider.LocalOnly, null)
+                : customPath.Trim();
+        }
     }
 
     public static Control BuildTermsReviewSheet(
@@ -715,21 +831,449 @@ public static class AquavelleOnboardingOverlayFactory
     public static Control BuildBackupPreferencesSheet(
         AquavelleOnboardingCoordinator coordinator,
         AppearanceViewModel appearance,
-        Action onSavedOrClosed)
+        Action onSavedOrClosed,
+        Action? onWorkspaceRestored = null)
     {
-        var box = new TextBox { Text = coordinator.CurrentState.CustomBackupDirectory ?? string.Empty, PlaceholderText = "Optional custom folder path" };
-        var save = new Button { Content = "Save Backup Destination" };
-        save.Click += (_, _) =>
+        ArgumentNullException.ThrowIfNull(coordinator);
+        ArgumentNullException.ThrowIfNull(appearance);
+        ArgumentNullException.ThrowIfNull(onSavedOrClosed);
+
+        var contractCoordinator = coordinator.CreateContractBackupMigrationCoordinator();
+        var state = coordinator.CurrentState;
+        var activeProvider = state.SelectedBackupProvider == InnvtContractBackupProvider.InnvtOneFuture
+            ? InnvtContractBackupProvider.LocalOnly
+            : state.SelectedBackupProvider;
+        var activePath = ResolveContractDirectorySafely(coordinator, activeProvider, state.CustomBackupDirectory);
+
+        var pendingProvider = activeProvider;
+        var pendingCadence = state.BackupCadence;
+        var pendingDisposition = InnvtContractBackupOldDestinationDisposition.RemoveAfterVerifiedCommit;
+        InnvtContractBackupMigrationRequest? pendingConflictRequest = null;
+
+        var activeProviderText = new TextBlock
         {
-            var provider = string.IsNullOrWhiteSpace(box.Text)
-                ? InnvtContractBackupProvider.LocalOnly
-                : InnvtContractBackupProvider.CustomFolder;
-            coordinator.UpdateBackupPreference(provider, box.Text, InnvtContractBackupCadence.Daily);
-            onSavedOrClosed();
+            Name = "PART_ActiveProviderLabel",
+            FontSize = 16,
+            FontWeight = FontWeight.SemiBold,
         };
-        var cancel = new Button { Content = "Cancel" };
-        cancel.Click += (_, _) => onSavedOrClosed();
-        return new StackPanel { Spacing = 10, Margin = new Thickness(24), MaxWidth = 560, Children = { new TextBlock { Text = "Backup Destination" }, box, save, cancel } };
+        var activePathText = new TextBlock
+        {
+            Name = "PART_ActivePathLabel",
+            FontSize = 12,
+            Opacity = 0.85,
+            TextWrapping = TextWrapping.Wrap,
+        };
+        var lastBackupMetaText = new TextBlock
+        {
+            Name = "PART_LastBackupMeta",
+            FontSize = 12,
+            Opacity = 0.78,
+            TextWrapping = TextWrapping.Wrap,
+        };
+
+        void RefreshActiveSummary()
+        {
+            var cur = coordinator.CurrentState;
+            var curProv = cur.SelectedBackupProvider == InnvtContractBackupProvider.InnvtOneFuture
+                ? InnvtContractBackupProvider.LocalOnly
+                : cur.SelectedBackupProvider;
+            var curPath = ResolveContractDirectorySafely(coordinator, curProv, cur.CustomBackupDirectory);
+            activeProviderText.Text = $"Active destination: {FormatContractProviderName(curProv)} ({cur.BackupCadence})";
+            activePathText.Text = curPath;
+            var status = coordinator.ReadBackupStatus();
+            lastBackupMetaText.Text = status.LastBackupUtc is { } lastUtc
+                ? $"Last verified backup: {lastUtc:yyyy-MM-dd HH:mm 'UTC'} ({FormatByteCount(status.LastBackupSizeBytes ?? 0)})"
+                : "No verified backup snapshot recorded yet.";
+        }
+        RefreshActiveSummary();
+
+        var backupNowButton = new Button
+        {
+            Name = "PART_BackupNowButton",
+            Content = "Back up now",
+            Classes = { "primary" },
+            MinHeight = 40,
+            Padding = new Thickness(16, 8),
+        };
+        var changeDestinationButton = new Button
+        {
+            Name = "PART_ChangeDestinationButton",
+            Content = "Change destination",
+            Classes = { "secondary" },
+            MinHeight = 40,
+            Padding = new Thickness(16, 8),
+        };
+
+        var customBox = new TextBox
+        {
+            Name = "PART_SettingsCustomFolderPathBox",
+            Text = state.CustomBackupDirectory ?? string.Empty,
+            PlaceholderText = "Enter or browse a custom folder path",
+            MinHeight = 38,
+        };
+        var browseButton = new Button
+        {
+            Name = "PART_SettingsBrowseFolderButton",
+            Content = "Choose folder",
+            MinHeight = 38,
+            Padding = new Thickness(14, 6),
+        };
+
+        var dailyButton = new Button { Name = "PART_SettingsCadence_Daily", Content = "Daily", MinHeight = 36, Padding = new Thickness(12, 6) };
+        var weeklyButton = new Button { Name = "PART_SettingsCadence_Weekly", Content = "Weekly", MinHeight = 36, Padding = new Thickness(12, 6) };
+        var manualButton = new Button { Name = "PART_SettingsCadence_Manual", Content = "Manual", MinHeight = 36, Padding = new Thickness(12, 6) };
+        var moveButton = new Button { Name = "PART_DispositionMoveButton", Content = "Move backup (clean old copy)", MinHeight = 36, Padding = new Thickness(12, 6) };
+        var keepButton = new Button { Name = "PART_DispositionKeepButton", Content = "Copy & keep old backup", MinHeight = 36, Padding = new Thickness(12, 6) };
+
+        var providerButtons = new Dictionary<InnvtContractBackupProvider, Button>();
+        var providerRow = new WrapPanel { Orientation = Orientation.Horizontal, ItemSpacing = 8, LineSpacing = 8 };
+
+        void UpdateSelectionStyles()
+        {
+            foreach (var (prov, btn) in providerButtons)
+            {
+                btn.Classes.Set("primary", prov == pendingProvider);
+                btn.Classes.Set("secondary", prov != pendingProvider);
+            }
+            dailyButton.Classes.Set("primary", pendingCadence == InnvtContractBackupCadence.Daily);
+            weeklyButton.Classes.Set("primary", pendingCadence == InnvtContractBackupCadence.Weekly);
+            manualButton.Classes.Set("primary", pendingCadence == InnvtContractBackupCadence.Manual);
+            moveButton.Classes.Set("primary", pendingDisposition == InnvtContractBackupOldDestinationDisposition.RemoveAfterVerifiedCommit);
+            keepButton.Classes.Set("primary", pendingDisposition == InnvtContractBackupOldDestinationDisposition.KeepOldCopy);
+            customBox.IsEnabled = pendingProvider == InnvtContractBackupProvider.CustomFolder;
+        }
+
+        foreach (var (provider, label, enabled) in new (InnvtContractBackupProvider Provider, string Label, bool Enabled)[]
+        {
+            (InnvtContractBackupProvider.LocalOnly, "On This Device", true),
+            (InnvtContractBackupProvider.AppleICloudDrive, "iCloud Drive", true),
+            (InnvtContractBackupProvider.GoogleDrive, "Google Drive", true),
+            (InnvtContractBackupProvider.OneDrive, "OneDrive", true),
+            (InnvtContractBackupProvider.CustomFolder, "Custom Folder", true),
+            (InnvtContractBackupProvider.InnvtOneFuture, "Innvt One (Coming Soon)", false),
+        })
+        {
+            var tile = new Button
+            {
+                Name = $"PART_SettingsTile_{provider}",
+                Content = label,
+                IsEnabled = enabled,
+                MinHeight = 38,
+                Padding = new Thickness(12, 8),
+            };
+            tile.Click += (_, _) =>
+            {
+                pendingProvider = provider;
+                UpdateSelectionStyles();
+            };
+            providerButtons[provider] = tile;
+            providerRow.Children.Add(tile);
+        }
+
+        dailyButton.Click += (_, _) => { pendingCadence = InnvtContractBackupCadence.Daily; UpdateSelectionStyles(); };
+        weeklyButton.Click += (_, _) => { pendingCadence = InnvtContractBackupCadence.Weekly; UpdateSelectionStyles(); };
+        manualButton.Click += (_, _) => { pendingCadence = InnvtContractBackupCadence.Manual; UpdateSelectionStyles(); };
+        moveButton.Click += (_, _) => { pendingDisposition = InnvtContractBackupOldDestinationDisposition.RemoveAfterVerifiedCommit; UpdateSelectionStyles(); };
+        keepButton.Click += (_, _) => { pendingDisposition = InnvtContractBackupOldDestinationDisposition.KeepOldCopy; UpdateSelectionStyles(); };
+        UpdateSelectionStyles();
+
+        var customGrid = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8 };
+        Grid.SetColumn(customBox, 0);
+        Grid.SetColumn(browseButton, 1);
+        customGrid.Children.Add(customBox);
+        customGrid.Children.Add(browseButton);
+
+        var applyButton = new Button
+        {
+            Name = "PART_ApplyDestinationButton",
+            Content = "Switch backup location",
+            Classes = { "primary" },
+            MinHeight = 40,
+            Padding = new Thickness(18, 8),
+        };
+        var pickerCancelButton = new Button
+        {
+            Name = "PART_PickerCancelButton",
+            Content = "Cancel",
+            Classes = { "secondary" },
+            MinHeight = 40,
+            Padding = new Thickness(16, 8),
+        };
+
+        var pickerPanel = new Border
+        {
+            Name = "PART_DestinationPickerPanel",
+            IsVisible = false,
+            CornerRadius = new CornerRadius(14),
+            BorderThickness = new Thickness(1),
+            BorderBrush = new SolidColorBrush(Color.FromArgb(80, 20, 148, 176)),
+            Padding = new Thickness(14),
+            Child = new StackPanel
+            {
+                Spacing = 10,
+                Children =
+                {
+                    new TextBlock { Text = "Choose backup destination", FontSize = 14, FontWeight = FontWeight.SemiBold },
+                    providerRow,
+                    customGrid,
+                    new TextBlock { Text = "Schedule", FontSize = 13, FontWeight = FontWeight.SemiBold },
+                    new WrapPanel { Orientation = Orientation.Horizontal, ItemSpacing = 8, Children = { dailyButton, weeklyButton, manualButton } },
+                    new TextBlock { Text = "Previous backup handling", FontSize = 13, FontWeight = FontWeight.SemiBold },
+                    new WrapPanel { Orientation = Orientation.Horizontal, ItemSpacing = 8, Children = { moveButton, keepButton } },
+                    new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { pickerCancelButton, applyButton } },
+                },
+            },
+        };
+
+        var statusTitle = new TextBlock
+        {
+            Name = "PART_MigrationStatusTitle",
+            TextWrapping = TextWrapping.Wrap,
+            FontSize = 13,
+        };
+        var statusBanner = new Border
+        {
+            Name = "PART_MigrationStatusBanner",
+            IsVisible = false,
+            CornerRadius = new CornerRadius(10),
+            BorderThickness = new Thickness(1),
+            BorderBrush = new SolidColorBrush(Color.FromArgb(90, 20, 148, 176)),
+            Padding = new Thickness(12, 8),
+            Child = statusTitle,
+        };
+
+        var conflictDetailsText = new TextBlock { Name = "PART_ConflictDetailsText", TextWrapping = TextWrapping.Wrap, FontSize = 13 };
+        var conflictOverwriteButton = new Button { Name = "PART_ConflictOverwriteButton", Content = "Use this device's data", Classes = { "secondary" }, MinHeight = 38 };
+        var conflictRestoreButton = new Button { Name = "PART_ConflictRestoreButton", Content = "Restore backup to this device", Classes = { "primary" }, MinHeight = 38 };
+        var conflictCancelButton = new Button { Name = "PART_ConflictCancelButton", Content = "Cancel switch", Classes = { "secondary" }, MinHeight = 38 };
+        var conflictPanel = new Border
+        {
+            Name = "PART_ConflictResolutionPanel",
+            IsVisible = false,
+            CornerRadius = new CornerRadius(14),
+            BorderThickness = new Thickness(1),
+            BorderBrush = new SolidColorBrush(Color.FromArgb(140, 232, 162, 54)),
+            Padding = new Thickness(14),
+            Child = new StackPanel
+            {
+                Spacing = 8,
+                Children =
+                {
+                    new TextBlock { Text = "Existing backup found at target destination", FontSize = 15, FontWeight = FontWeight.SemiBold },
+                    conflictDetailsText,
+                    new WrapPanel
+                    {
+                        Orientation = Orientation.Horizontal,
+                        ItemSpacing = 8,
+                        LineSpacing = 8,
+                        Children = { conflictOverwriteButton, conflictRestoreButton, conflictCancelButton },
+                    },
+                },
+            },
+        };
+
+        void ApplyResult(InnvtContractBackupMigrationResult result, bool invokedRestore)
+        {
+            statusTitle.Text = result.Message;
+            statusBanner.IsVisible = true;
+            if (result.Status == InnvtContractBackupMigrationStatus.TargetBackupConflict && result.Conflict is { } conflict)
+            {
+                conflictDetailsText.Text = conflict.SummaryDescription;
+                conflictRestoreButton.IsEnabled = conflict.IsVerifiedIntact && conflict.KeyFingerprintMatches;
+                conflictPanel.IsVisible = true;
+                return;
+            }
+
+            conflictPanel.IsVisible = false;
+            pendingConflictRequest = null;
+            if (result.IsSuccess)
+            {
+                pickerPanel.IsVisible = false;
+                RefreshActiveSummary();
+                if (invokedRestore)
+                {
+                    onWorkspaceRestored?.Invoke();
+                }
+            }
+        }
+
+        async Task ExecuteContractMigrationAsync(InnvtContractBackupMigrationRequest req, bool isRestore)
+        {
+            statusTitle.Text = "Preparing encrypted backup switch...";
+            statusBanner.IsVisible = true;
+            var result = await contractCoordinator.MigrateAsync(req).ConfigureAwait(true);
+            if (result.Status == InnvtContractBackupMigrationStatus.TargetBackupConflict)
+            {
+                pendingConflictRequest = req;
+            }
+            ApplyResult(result, isRestore);
+        }
+
+        changeDestinationButton.Click += (_, _) => pickerPanel.IsVisible = !pickerPanel.IsVisible;
+        pickerCancelButton.Click += (_, _) => pickerPanel.IsVisible = false;
+
+        browseButton.Click += async (_, _) =>
+        {
+            var picked = await coordinator.PickCustomFolderAsync().ConfigureAwait(true);
+            if (!string.IsNullOrWhiteSpace(picked))
+            {
+                pendingProvider = InnvtContractBackupProvider.CustomFolder;
+                customBox.Text = picked;
+                UpdateSelectionStyles();
+            }
+        };
+
+        backupNowButton.Click += async (_, _) =>
+        {
+            var res = await coordinator.RunBackupNowAsync().ConfigureAwait(true);
+            ApplyResult(res, invokedRestore: false);
+        };
+
+        applyButton.Click += async (_, _) =>
+        {
+            if (pendingProvider == InnvtContractBackupProvider.CustomFolder && string.IsNullOrWhiteSpace(customBox.Text))
+            {
+                statusTitle.Text = "Please choose or enter a backup folder path before switching.";
+                statusBanner.IsVisible = true;
+                return;
+            }
+
+            try
+            {
+                var req = await coordinator.BuildMigrationRequestAsync(
+                    pendingProvider,
+                    customBox.Text,
+                    pendingCadence,
+                    pendingDisposition,
+                    InnvtContractBackupTargetConflictResolution.Prompt).ConfigureAwait(true);
+                await ExecuteContractMigrationAsync(req, isRestore: false).ConfigureAwait(true);
+            }
+            catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or UnauthorizedAccessException or IOException)
+            {
+                statusTitle.Text = ex.Message;
+                statusBanner.IsVisible = true;
+            }
+        };
+
+        conflictOverwriteButton.Click += async (_, _) =>
+        {
+            if (pendingConflictRequest is null) return;
+            await ExecuteContractMigrationAsync(
+                pendingConflictRequest with { ConflictResolution = InnvtContractBackupTargetConflictResolution.OverwriteTargetWithCurrent },
+                isRestore: false).ConfigureAwait(true);
+        };
+
+        conflictRestoreButton.Click += async (_, _) =>
+        {
+            if (pendingConflictRequest is null) return;
+            await ExecuteContractMigrationAsync(
+                pendingConflictRequest with { ConflictResolution = InnvtContractBackupTargetConflictResolution.RestoreFromExistingTarget },
+                isRestore: true).ConfigureAwait(true);
+        };
+
+        conflictCancelButton.Click += async (_, _) =>
+        {
+            if (pendingConflictRequest is null)
+            {
+                conflictPanel.IsVisible = false;
+                return;
+            }
+
+            await ExecuteContractMigrationAsync(
+                pendingConflictRequest with { ConflictResolution = InnvtContractBackupTargetConflictResolution.Cancel },
+                isRestore: false).ConfigureAwait(true);
+        };
+
+        var doneButton = new Button
+        {
+            Name = "PART_CloseBackupSettingsButton",
+            Content = "Done",
+            Classes = { "secondary" },
+            HorizontalAlignment = HorizontalAlignment.Right,
+            MinHeight = 40,
+            MinWidth = 104,
+            Padding = new Thickness(18, 8),
+        };
+        doneButton.Click += (_, _) => onSavedOrClosed();
+
+        var card = new Border
+        {
+            Name = "PART_OpenSourceBackupSettingsRoot",
+            CornerRadius = new CornerRadius(20),
+            BorderThickness = new Thickness(1),
+            BorderBrush = new SolidColorBrush(Color.FromArgb(90, 20, 148, 176)),
+            Background = new SolidColorBrush(appearance.EffectiveSolid ? Color.FromRgb(18, 28, 38) : Color.FromArgb(228, 16, 28, 38)),
+            Padding = new Thickness(22),
+            MaxWidth = 720,
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+            VerticalAlignment = VerticalAlignment.Center,
+            Child = new StackPanel
+            {
+                Spacing = 12,
+                Children =
+                {
+                    new TextBlock { Text = "Backup Destination", FontSize = 20, FontWeight = FontWeight.SemiBold },
+                    activeProviderText,
+                    activePathText,
+                    lastBackupMetaText,
+                    new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, Children = { backupNowButton, changeDestinationButton } },
+                    statusBanner,
+                    pickerPanel,
+                    conflictPanel,
+                    doneButton,
+                },
+            },
+        };
+
+        var root = new Grid
+        {
+            Children =
+            {
+                new Border { Background = new SolidColorBrush(Color.FromArgb(140, 6, 18, 28)) },
+                new ScrollViewer
+                {
+                    HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+                    VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+                    Content = new Grid { Margin = new Thickness(16), Children = { card } },
+                },
+            },
+        };
+        root.Unloaded += (_, _) => contractCoordinator.Dispose();
+        return root;
+    }
+
+    private static string ResolveContractDirectorySafely(
+        AquavelleOnboardingCoordinator coordinator,
+        InnvtContractBackupProvider provider,
+        string? customPath)
+    {
+        try
+        {
+            return coordinator.ResolveBackupDirectoryFor(provider, customPath);
+        }
+        catch (Exception ex) when (ex is ArgumentException or InvalidOperationException)
+        {
+            return string.IsNullOrWhiteSpace(customPath)
+                ? coordinator.ResolveBackupDirectoryFor(InnvtContractBackupProvider.LocalOnly, null)
+                : customPath.Trim();
+        }
+    }
+
+    private static string FormatContractProviderName(InnvtContractBackupProvider provider) => provider switch
+    {
+        InnvtContractBackupProvider.LocalOnly => "On This Device",
+        InnvtContractBackupProvider.AppleICloudDrive => "iCloud Drive",
+        InnvtContractBackupProvider.GoogleDrive => "Google Drive",
+        InnvtContractBackupProvider.OneDrive => "OneDrive",
+        InnvtContractBackupProvider.CustomFolder => "Custom Folder",
+        _ => "Backup Folder",
+    };
+
+    private static string FormatByteCount(long bytes)
+    {
+        if (bytes < 1024) return $"{bytes} B";
+        if (bytes < 1024 * 1024) return $"{bytes / 1024.0:F1} KB";
+        return $"{bytes / (1024.0 * 1024.0):F2} MB";
     }
 
     public static Control BuildTermsReviewSheet(

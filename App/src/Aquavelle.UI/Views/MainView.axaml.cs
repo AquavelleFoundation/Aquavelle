@@ -405,7 +405,8 @@ public partial class MainView : UserControl
             SettingsSheetPresenter.Content = AquavelleOnboardingOverlayFactory.BuildBackupPreferencesSheet(
                 vm.Onboarding,
                 vm.Appearance,
-                () => vm.DismissSettingsSheetCommand.Execute(null));
+                () => vm.DismissSettingsSheetCommand.Execute(null),
+                onWorkspaceRestored: () => _ = vm.RefreshWorkspaceAfterBackupRestoreAsync());
         }
         else if (vm.ShowTermsSheet)
         {

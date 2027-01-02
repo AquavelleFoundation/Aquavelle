@@ -514,11 +514,28 @@ public sealed class MainViewModel : WorkspaceShellViewModel
         catch (Exception error) { publications.Attempt(() => System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(error).Throw()); }
         publications.ThrowIfFailed();
         if (_disposed || _stopping) return;
+        if (Onboarding is not null)
+            await Onboarding.RecoverInterruptedMigrationSafelyAsync();
+        if (_disposed || _stopping) return;
         if (Onboarding is null)
             ShowWelcome = workspace is not null && !Profile.IsReady;
         if (_disposed || _stopping) return;
         // Cloud discovery and restored sign-in never delay the local first usable view.
         if (workspace is not null) await workspace.Session.InitializeAsync();
+    }
+
+    internal async Task RefreshWorkspaceAfterBackupRestoreAsync()
+    {
+        if (_disposed || _stopping)
+        {
+            return;
+        }
+
+        await Profile.InitializeCommand.ExecuteAsync(null);
+        if (!_disposed && !_stopping && Workspace is not null)
+        {
+            await Workspace.Local.RefreshAsync();
+        }
     }
     private void ConfigureModules() => PublishShellBatch(ConfigureModulesCore);
     private void ConfigureModulesCore()

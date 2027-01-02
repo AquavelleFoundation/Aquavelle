@@ -153,7 +153,8 @@ public partial class App : Avalonia.Application
         services.AddSingleton(provider => new AquavelleOnboardingCoordinator(
             provider.GetRequiredService<LocalStorageIdentity>(),
             provider.GetService<IPqcWorkspaceArchiveService>(),
-            ct => provider.GetRequiredService<WorkspaceArchiveFiles>().PickBackupFolderAsync(ct)));
+            ct => provider.GetRequiredService<WorkspaceArchiveFiles>().PickBackupFolderAsync(ct),
+            snapshotVault: provider.GetService<IBackupSnapshotVaultService>()));
         var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
         _services = provider;
         var desktop = ApplicationLifetime as IClassicDesktopStyleApplicationLifetime;
