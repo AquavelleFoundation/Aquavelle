@@ -374,6 +374,16 @@ public sealed class Wave33_OnboardingBackupWhatsNewTests : IDisposable
 
             var flowHost = Assert.Single(host.Window.GetVisualDescendants().OfType<InnvtOnboardingFlowHost>());
 
+            // Wave 37.1 (49260f49): post-Show() live IsReducedMotion toggle (true -> false -> true)
+            // must update disclosure/reveal transitions cleanly without ControlTheme hot-swap InvalidOperationException.
+            Assert.True(flowHost.IsReducedMotion);
+            flowHost.IsReducedMotion = false;
+            Settle(host.Window);
+            Assert.False(flowHost.IsReducedMotion);
+            flowHost.IsReducedMotion = true;
+            Settle(host.Window);
+            Assert.True(flowHost.IsReducedMotion);
+
             var flowDragStrip = FindByName<Border>(flowHost, "PART_WindowDragStrip");
             Assert.True(flowDragStrip.IsHitTestVisible);
             Assert.True(flowDragStrip.Height >= 44d);
