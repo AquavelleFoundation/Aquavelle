@@ -20,13 +20,13 @@ public static class AquavelleOnboardingContent
     public const string AppDisplayName = "Aquavelle";
     public const string AppFolderName = "Aquavelle";
 
-    public const string WelcomeHeadline = "Clear water, sanctuaries & field science";
+    public const string WelcomeHeadline = "Clear water & living sanctuaries";
 
     public const string WelcomeSubtitle =
-        "Local-first and encrypted on your device by default — calm tools for aquaculture, living sanctuaries, and optional connected sharing when you choose.";
+        "Encrypted field notebooks for living water.";
 
     public const string TermsSummary =
-        "Local-first and encrypted on your device by default; optional Innvt One encrypted cloud sync and server features activate only when you choose them.";
+        "Encrypted on device. Optional Innvt One cloud sync.";
 
     public const string FullAgreementText =
         "Aquavelle Terms of Use, User Agreement & Privacy Promise (Effective 2026-12-30)\n\n" +
@@ -41,111 +41,110 @@ public static class AquavelleOnboardingContent
     [
         new InnvtTermsHighlight(
             "lock-filled",
-            "Encrypted on your device",
-            "Local-first and encrypted on your device by default so your research stays yours."),
+            "Encrypted on device",
+            "Your journals and keys stay yours."),
         new InnvtTermsHighlight(
             "devices",
-            "Optional cloud & server features",
-            "Optional Innvt One encrypted cloud sync and server features activate only when you choose them."),
+            "Optional cloud sync",
+            "Innvt One connects only when you choose."),
         new InnvtTermsHighlight(
             "verified-user-filled",
-            "Zero ads or hidden tracking",
-            "No ad profiling, hidden telemetry, or data brokers; optional cloud AI stays opt-in."),
+            "Zero hidden tracking",
+            "No ads, profiling, or background tracking."),
         new InnvtTermsHighlight(
             "save",
-            "Portable CNSA 2.0 backups",
-            "Export encrypted backups to This Device, iCloud Drive, Google Drive, OneDrive, or any folder."),
+            "Portable encrypted backups",
+            "Save locally or in any trusted folder."),
     ]);
 
     public static IReadOnlyList<InnvtOnboardingStoryItem> StoryItems { get; } = Array.AsReadOnly(
     [
         new InnvtOnboardingStoryItem(
             "droplet",
-            "Aquaculture & Field Science",
-            "Track water chemistry, biofilter tuning, and pond journals on your device by default."),
+            "Aquaculture & Science",
+            "Water chemistry, aeration, and pond notes"),
         new InnvtOnboardingStoryItem(
             "compass",
             "Living Sanctuaries",
-            "Document mangrove reserves, wetlands, and ecological havens — with optional connected sharing when you choose."),
+            "Document wetlands and reefs by choice"),
         new InnvtOnboardingStoryItem(
             "shield",
-            "Private Local Companion",
-            "Ask Ava runs locally by default; optional connected guidance activates only with your consent."),
+            "Private Companion",
+            "On-device Ask Ava with explicit consent"),
     ]);
 
     public static InnvtWhatsNewRelease CurrentRelease { get; } = new(
         CurrentAppVersion,
-        "Guided setup & post-quantum backups",
+        "Calm visual setup & backups",
         [
             new InnvtWhatsNewHighlight(
                 "sparkles",
-                "Zero-Flash Guided Setup",
-                "First-run onboarding waits until you finish, while returning launches open straight into your workspace."),
+                "Animated Setup",
+                "Clear visual steps that wait for you."),
             new InnvtWhatsNewHighlight(
                 "shield",
-                "WhatsApp-Style Backup Choice",
-                "Pick This Device, iCloud Drive, Google Drive, OneDrive, or a custom folder sealed with CNSA 2.0 encryption."),
+                "Flexible Backups",
+                "Local, cloud drive, or custom folder."),
             new InnvtWhatsNewHighlight(
                 "refresh",
-                "Settings Access Anytime",
-                "Revisit What's New, review Terms & Privacy, or switch your backup destination whenever you choose."),
+                "Easy Settings",
+                "Switch destinations or revisit Terms anytime."),
         ],
-        "Release 0.4.4 integrates Framework Wave 37 draggable overlay chrome, Google-style structured Terms highlights, " +
-        "InnvtBackupLocationResolver, and INNVTKE1 + ML-DSA-87 verified backup manifests.");
+        "Release 0.4.4 adds animated welcome halos, frosted icon medallions, single-action onboarding, and verified recovery.");
 #else
     public static IReadOnlyList<InnvtContractTermsHighlight> TermsHighlights { get; } = Array.AsReadOnly(
     [
         new InnvtContractTermsHighlight(
             "lock-filled",
-            "Encrypted on your device",
-            "Local-first and encrypted on your device by default so your research stays yours."),
+            "Encrypted on device",
+            "Your journals and keys stay yours."),
         new InnvtContractTermsHighlight(
             "devices",
-            "Optional cloud & server features",
-            "Optional Innvt One encrypted cloud sync and server features activate only when you choose them."),
+            "Optional cloud sync",
+            "Innvt One connects only when you choose."),
         new InnvtContractTermsHighlight(
             "verified-user-filled",
-            "Zero ads or hidden tracking",
-            "No ad profiling, hidden telemetry, or data brokers; optional cloud AI stays opt-in."),
+            "Zero hidden tracking",
+            "No ads, profiling, or background tracking."),
         new InnvtContractTermsHighlight(
             "save",
-            "Portable CNSA 2.0 backups",
-            "Export encrypted backups to This Device, iCloud Drive, Google Drive, OneDrive, or any folder."),
+            "Portable encrypted backups",
+            "Save locally or in any trusted folder."),
     ]);
 
     public static IReadOnlyList<InnvtContractStoryItem> StoryItems { get; } = Array.AsReadOnly(
     [
         new InnvtContractStoryItem(
-            "Aquaculture & Field Science",
-            "Track water chemistry, biofilter tuning, and pond journals on your device by default.",
+            "Aquaculture & Science",
+            "Water chemistry, aeration, and pond notes",
             "droplet"),
         new InnvtContractStoryItem(
             "Living Sanctuaries",
-            "Document mangrove reserves, wetlands, and ethical havens with optional connected sharing.",
+            "Document wetlands and reefs by choice",
             "compass"),
         new InnvtContractStoryItem(
-            "Private Local Companion",
-            "Local-first and encrypted on your device by default, with optional portable CNSA 2.0 backups.",
+            "Private Companion",
+            "On-device workspace with encrypted backups",
             "shield"),
     ]);
 
     public static InnvtContractWhatsNewRelease CurrentRelease { get; } = new(
         CurrentAppVersion,
-        "Guided setup & post-quantum backups",
+        "Calm visual setup & backups",
         [
             new InnvtContractWhatsNewHighlight(
-                "Zero-Flash Guided Setup",
-                "First-run onboarding stays visible until completed, while returning launches open straight into your workspace.",
+                "Animated Setup",
+                "Clear visual steps that wait for you.",
                 "sparkles"),
             new InnvtContractWhatsNewHighlight(
-                "Flexible Backup Destination",
-                "Pick This Device, iCloud Drive, Google Drive, OneDrive, or a custom folder sealed with CNSA 2.0 encryption.",
+                "Flexible Backups",
+                "Local, cloud drive, or custom folder.",
                 "shield"),
             new InnvtContractWhatsNewHighlight(
-                "Settings Access Anytime",
-                "Revisit What's New, review Terms & Privacy, or change your backup destination anytime in Settings.",
+                "Easy Settings",
+                "Switch destinations or revisit Terms anytime.",
                 "refresh"),
         ],
-        "Release 0.4.4 integrates the Apache-2.0 contract onboarding gate and CNSA 2.0 INNVTKE1 + ML-DSA-87 workspace backups.");
+        "Release 0.4.4 adds animated welcome halos, frosted icon medallions, single-action onboarding, and verified recovery.");
 #endif
 }

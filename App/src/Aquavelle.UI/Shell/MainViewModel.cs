@@ -231,6 +231,11 @@ public sealed class MainViewModel : WorkspaceShellViewModel
     public InnvtStartupRecoveryReason StartupRecoveryReason =>
         AquavelleStartupRecovery.ClassifyReason(Profile.LastInitializationException, Profile.StartupRecoveryDetails);
 
+    public string? StartupRecoveryDiagnosticCode =>
+        StartupRecoveryReason == InnvtStartupRecoveryReason.None
+            ? null
+            : InnvtStartupRecoveryHost.ResolveDefaultDiagnosticCode(StartupRecoveryReason);
+
     public bool CanMigrateLegacyStartupWorkspace =>
         StartupRecoveryReason == InnvtStartupRecoveryReason.LegacyMigrationAvailable;
 
@@ -248,6 +253,11 @@ public sealed class MainViewModel : WorkspaceShellViewModel
 
     public AquavelleStartupRecoveryReason StartupRecoveryReason =>
         AquavelleStartupRecovery.ClassifyReason(Profile.LastInitializationException, Profile.StartupRecoveryDetails);
+
+    public string? StartupRecoveryDiagnosticCode =>
+        StartupRecoveryReason == AquavelleStartupRecoveryReason.None
+            ? null
+            : AquavelleStartupRecovery.ResolveDiagnosticCode(StartupRecoveryReason);
 
     public bool CanMigrateLegacyStartupWorkspace =>
         StartupRecoveryReason == AquavelleStartupRecoveryReason.LegacyMigrationAvailable;
@@ -951,6 +961,8 @@ public sealed class MainViewModel : WorkspaceShellViewModel
     private void NotifyStartupRecoveryMetadataChanged()
     {
         OnPropertyChanged(nameof(StartupRecoveryReason));
+        if (_disposed || _stopping) return;
+        OnPropertyChanged(nameof(StartupRecoveryDiagnosticCode));
         if (_disposed || _stopping) return;
         OnPropertyChanged(nameof(StartupRecoveryDiagnostics));
         if (_disposed || _stopping) return;

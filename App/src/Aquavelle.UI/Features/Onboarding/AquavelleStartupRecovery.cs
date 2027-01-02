@@ -99,6 +99,18 @@ public static partial class AquavelleStartupRecovery
             _ => AquavelleStartupRecoveryReason.UnknownStartupFailure,
         };
 
+    public static string ResolveDiagnosticCode(AquavelleStartupRecoveryReason reason) => reason switch
+    {
+        AquavelleStartupRecoveryReason.KeychainDenied => "VAULT_KEY_ACCESS_DENIED",
+        AquavelleStartupRecoveryReason.KeychainUnavailable => "VAULT_KEY_MISSING",
+        AquavelleStartupRecoveryReason.ProfileCorruptOrLocked => "DATABASE_UNREADABLE",
+        AquavelleStartupRecoveryReason.LegacyMigrationAvailable => "MIGRATION_LEGACY_READY",
+        AquavelleStartupRecoveryReason.DowngradeRequired => "APP_UPDATE_REQUIRED",
+        AquavelleStartupRecoveryReason.MigrationFailedRestored => "MIGRATION_LOCKED",
+        AquavelleStartupRecoveryReason.BackupAvailable => "BACKUP_RECOVERY_READY",
+        _ => "STARTUP_INCOMPLETE",
+    };
+
     public static (string Title, string Summary) ResolvePlainEnglishCopy(
         string appName,
         AquavelleStartupRecoveryReason reason)
@@ -107,29 +119,29 @@ public static partial class AquavelleStartupRecovery
         return reason switch
         {
             AquavelleStartupRecoveryReason.KeychainDenied => (
-                $"{displayName} needs permission to open your saved workspace",
-                "Access to your saved security key was declined. Try again after granting permission, restore from a backup, or quit safely."),
+                $"{displayName} needs permission to unlock your workspace",
+                "Grant security permission and try again, restore from a backup, or quit safely."),
             AquavelleStartupRecoveryReason.KeychainUnavailable => (
                 "We couldn't open your saved workspace",
-                $"{displayName} couldn't unlock your saved workspace on this device right now. Your files are safe and unchanged. Try again, restore from a backup, or quit."),
+                "Your saved files are safe and unchanged. Try again, restore from a backup, or quit."),
             AquavelleStartupRecoveryReason.ProfileCorruptOrLocked => (
-                "We couldn't open your saved workspace",
-                $"Another copy of {displayName} may still be closing, or saved data needs recovery. Your existing files remain untouched — restore from a backup, try again, or quit."),
+                "Your saved workspace couldn't open",
+                "Your existing files remain untouched. Restore from a backup, try again, or quit."),
             AquavelleStartupRecoveryReason.LegacyMigrationAvailable => (
-                "Previous workspace update ready",
-                $"{displayName} found an earlier workspace on this device that needs a one-time update. Keep your existing data with one click or quit safely."),
+                "Workspace update ready",
+                $"Update your earlier {displayName} workspace in one click or quit safely."),
             AquavelleStartupRecoveryReason.DowngradeRequired => (
-                $"Update {displayName} to open this workspace",
-                $"This local data was saved by a newer version of {displayName}. Your files are safe and untouched — install the latest version to continue without losing any data."),
+                $"Update {displayName} to continue",
+                $"This workspace was saved by a newer version of {displayName}. Install the latest release cleanly."),
             AquavelleStartupRecoveryReason.MigrationFailedRestored => (
                 $"Update paused — your {displayName} data is safe",
-                $"A database update could not finish cleanly, so {displayName} automatically restored your pre-update snapshot with zero data loss. Try again or inspect technical details."),
+                $"{displayName} restored your previous snapshot with zero data loss. Try again or check details."),
             AquavelleStartupRecoveryReason.BackupAvailable => (
                 $"Restore your {displayName} workspace",
-                $"Your saved workspace couldn't be opened, but an encrypted backup is ready to restore. Your files remain safe and unchanged."),
+                "An encrypted backup is ready to restore cleanly. Existing files remain untouched."),
             _ => (
                 $"{displayName} couldn't finish starting",
-                "Your saved files have not been changed. Choose an option below or quit safely."),
+                "Your saved files are untouched. Pick an option below or quit safely."),
         };
     }
 #endif

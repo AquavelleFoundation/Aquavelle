@@ -65,12 +65,14 @@ public static class AquavelleOnboardingOverlayFactory
         host.Reason = vm.StartupRecoveryReason;
         host.ErrorTitle = null;
         host.ErrorSummary = null;
+        host.DiagnosticCode = vm.StartupRecoveryDiagnosticCode;
         host.DetailDiagnostics = vm.StartupRecoveryDiagnostics;
         host.CanRetry = vm.CanRetryStartupRecovery;
         host.CanRestoreFromBackup = vm.CanRestoreFromBackup;
         host.BackupSummaryPreview = vm.StartupRecoveryBackupSummary;
         host.CanMigrateLegacyKey = vm.CanMigrateLegacyStartupWorkspace;
         host.IsSolid = vm.Appearance.EffectiveSolid;
+        host.IsReducedMotion = vm.Appearance.EffectiveReduceMotion;
         host.IsBusy = vm.IsStartupRecoveryBusy;
         host.BusyMessage = vm.StartupRecoveryBusyMessage;
         host.StatusMessage = vm.StartupRecoveryStatusMessage;
@@ -119,9 +121,11 @@ public static class AquavelleOnboardingOverlayFactory
                 : state.BackupProvider,
             BackupCustomPath = state.BackupCustomPath,
             SelectedBackupCadence = state.BackupCadence,
-            QuickStartTitle = "Choose your Aquavelle perspective",
-            QuickStartSubtitle = "You can switch between Member and Vendor views anytime from the toolbar.",
+            QuickStartTitle = "Choose your view",
+            QuickStartSubtitle = "Switch between Member and Vendor anytime.",
             FinishButtonText = "Open Aquavelle",
+            IsFinishButtonSecondary = false,
+            HideStepBackWhenInlineBackActive = false,
             IsSolid = appearance.EffectiveSolid,
             IsReducedMotion = appearance.EffectiveReduceMotion,
             ProductQuickStartContent = BuildRoleQuickStart(isVendorMode, setVendorMode),
@@ -420,14 +424,14 @@ public static class AquavelleOnboardingOverlayFactory
         var memberRadio = new RadioButton
         {
             Name = "PART_OnboardingRoleMember",
-            Content = "Member — Stream, field research & sanctuaries",
+            Content = "Member — Field notes & sanctuaries",
             GroupName = "AquavelleOnboardingRole",
             IsChecked = !initialVendorMode,
         };
         var vendorRadio = new RadioButton
         {
             Name = "PART_OnboardingRoleVendor",
-            Content = "Vendor — Sustainable habitats & equipment offerings",
+            Content = "Vendor — Habitats & equipment",
             GroupName = "AquavelleOnboardingRole",
             IsChecked = initialVendorMode,
         };
@@ -570,6 +574,23 @@ public static class AquavelleOnboardingOverlayFactory
             IsVisible = false,
             Padding = new Thickness(6, 8, 6, 4),
         };
+        private readonly TextBlock _diagnosticCodeText = new()
+        {
+            Name = "PART_DiagnosticCodeText",
+            FontSize = 11,
+            FontWeight = FontWeight.SemiBold,
+        };
+        private readonly Border _diagnosticCodeTag = new()
+        {
+            Name = "PART_DiagnosticCodeTag",
+            CornerRadius = new CornerRadius(6),
+            BorderThickness = new Thickness(1),
+            BorderBrush = new SolidColorBrush(Color.FromArgb(90, 20, 148, 176)),
+            Background = new SolidColorBrush(Color.FromArgb(36, 20, 148, 176)),
+            Padding = new Thickness(8, 3),
+            HorizontalAlignment = HorizontalAlignment.Left,
+            IsVisible = false,
+        };
         private readonly TextBlock _detailText = new()
         {
             Name = "PART_DetailDiagnostics",
@@ -608,27 +629,40 @@ public static class AquavelleOnboardingOverlayFactory
             Name = "PART_RetryButton",
             Content = "Try Again",
             Classes = { "primary" },
-            MinHeight = 44,
+            MinHeight = 40,
+            Padding = new Thickness(18, 10),
+            CornerRadius = new CornerRadius(10),
         };
         private readonly Button _restoreBackupButton = new()
         {
             Name = "PART_RestoreBackupButton",
             Content = "Restore from Backup",
             Classes = { "secondary" },
-            MinHeight = 44,
+            MinHeight = 40,
+            Padding = new Thickness(18, 10),
+            CornerRadius = new CornerRadius(10),
             IsVisible = false,
         };
         private readonly Button _migrateButton = new()
         {
             Name = "PART_MigrateLegacyButton",
             Content = "Keep Existing Workspace",
-            MinHeight = 44,
+            Classes = { "secondary" },
+            MinHeight = 40,
+            Padding = new Thickness(18, 10),
+            CornerRadius = new CornerRadius(10),
         };
         private readonly Button _quitButton = new()
         {
             Name = "PART_QuitButton",
             Content = "Quit",
-            MinHeight = 44,
+            Classes = { "secondary" },
+            MinWidth = 96d,
+            MinHeight = 40d,
+            Padding = new Thickness(16, 10),
+            CornerRadius = new CornerRadius(10),
+            HorizontalContentAlignment = HorizontalAlignment.Center,
+            VerticalContentAlignment = VerticalAlignment.Center,
             IsEnabled = true,
         };
         private bool _isTechnicalDetailsExpanded;
@@ -652,7 +686,12 @@ public static class AquavelleOnboardingOverlayFactory
             };
             AutomationProperties.SetName(_technicalToggle, "Toggle technical details");
 
-            _technicalBody.Child = _detailText;
+            _diagnosticCodeTag.Child = _diagnosticCodeText;
+            _technicalBody.Child = new StackPanel
+            {
+                Spacing = 6,
+                Children = { _diagnosticCodeTag, _detailText },
+            };
             _technicalCard.Child = new StackPanel { Children = { _technicalToggle, _technicalBody } };
 
             _retryButton.Click += (_, _) =>
@@ -737,9 +776,14 @@ public static class AquavelleOnboardingOverlayFactory
             _errorTitleText.Text = title;
             _errorSummaryText.Text = summary;
 
+            var code = string.IsNullOrWhiteSpace(vm.StartupRecoveryDiagnosticCode) ? null : vm.StartupRecoveryDiagnosticCode.Trim();
             var diagnostics = vm.StartupRecoveryDiagnostics;
-            var hasDetails = !string.IsNullOrWhiteSpace(diagnostics);
+            var hasDiagText = !string.IsNullOrWhiteSpace(diagnostics);
+            var hasDetails = hasDiagText || code is not null;
+            _diagnosticCodeText.Text = code ?? string.Empty;
+            _diagnosticCodeTag.IsVisible = code is not null;
             _detailText.Text = diagnostics ?? string.Empty;
+            _detailText.IsVisible = hasDiagText;
             _technicalCard.IsVisible = hasDetails;
 
             _statusText.Text = vm.StartupRecoveryStatusMessage ?? string.Empty;
@@ -820,16 +864,34 @@ public static class AquavelleOnboardingOverlayFactory
         {
             Name = "PART_ContinueButton",
             Content = "Continue",
+            Classes = { "primary" },
+            MinHeight = 40,
+            Padding = new Thickness(20, 8),
             HorizontalAlignment = HorizontalAlignment.Center,
         };
         continueButton.Click += (_, _) => onContinue();
 
-        var stack = new StackPanel { Spacing = 12, Margin = new Thickness(24), MaxWidth = 560 };
+        var stack = new StackPanel { Spacing = 14, Margin = new Thickness(24), MaxWidth = 560 };
         stack.Children.Add(new TextBlock { Text = $"What's New in {AquavelleOnboardingContent.AppDisplayName} {release.Version}", FontSize = 22, FontWeight = FontWeight.SemiBold });
-        stack.Children.Add(new TextBlock { Text = release.Headline, TextWrapping = TextWrapping.Wrap });
+        stack.Children.Add(new TextBlock { Text = release.Headline, FontSize = 14, Opacity = 0.82, TextWrapping = TextWrapping.Wrap });
         foreach (var item in release.Highlights)
         {
-            stack.Children.Add(new TextBlock { Text = $"{item.Title}: {item.Summary}", TextWrapping = TextWrapping.Wrap });
+            stack.Children.Add(new Border
+            {
+                CornerRadius = new CornerRadius(12),
+                BorderThickness = new Thickness(1),
+                BorderBrush = new SolidColorBrush(Color.FromArgb(80, 20, 148, 176)),
+                Padding = new Thickness(14),
+                Child = new StackPanel
+                {
+                    Spacing = 4,
+                    Children =
+                    {
+                        new TextBlock { Text = item.Title, FontSize = 14, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap },
+                        new TextBlock { Text = item.Summary, FontSize = 12, Opacity = 0.82, TextWrapping = TextWrapping.Wrap },
+                    },
+                },
+            });
         }
         stack.Children.Add(continueButton);
         return new ScrollViewer { Content = stack };

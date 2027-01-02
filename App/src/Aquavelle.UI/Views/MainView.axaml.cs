@@ -306,6 +306,7 @@ public partial class MainView : UserControl
         if (args.PropertyName is nameof(MainViewModel.ShowStartupRecovery)
             or nameof(MainViewModel.ActiveStartupStage)
             or nameof(MainViewModel.StartupRecoveryReason)
+            or nameof(MainViewModel.StartupRecoveryDiagnosticCode)
             or nameof(MainViewModel.StartupRecoveryDiagnostics)
             or nameof(MainViewModel.CanRetryStartupRecovery)
             or nameof(MainViewModel.CanRestoreFromBackup)
